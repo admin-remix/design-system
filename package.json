@@ -1,0 +1,65 @@
+{
+  "name": "@adminremix/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AdminRemix design system: CSS tokens, Tailwind preset, base and component styles, and Astro components.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/admin-remix/design-system.git"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "components",
+    "scripts/build-tokens.ts",
+    "src",
+    "styles",
+    "tailwind",
+    "README.md"
+  ],
+  "exports": {
+    "./styles.css": "./styles/index.css",
+    "./fonts.css": "./styles/fonts.css",
+    "./tokens.css": "./styles/tokens.css",
+    "./base.css": "./styles/base.css",
+    "./components.css": "./styles/components.css",
+    "./tailwind-preset": "./tailwind/preset.js",
+    "./theme": "./src/theme.ts",
+    "./tokens": "./src/tokens.ts",
+    "./color": "./src/color.ts",
+    "./components/*": "./components/*"
+  },
+  "scripts": {
+    "tokens": "node scripts/build-tokens.ts",
+    "test": "vitest run",
+    "vendor:pstack": "bash scripts/vendor-pstack.sh"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0"
+  },
+  "peerDependencies": {
+    "astro": ">=5",
+    "tailwindcss": ">=3.4"
+  },
+  "peerDependenciesMeta": {
+    "astro": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "astro": "^7.4.11",
+    "vitest": "^5.1.0"
+  },
+  "homepage": "https://github.com/admin-remix/design-system#readme",
+  "license": "UNLICENSED"
+}
