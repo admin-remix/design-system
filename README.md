@@ -76,14 +76,14 @@ const mode = resolveMode(Astro.url.searchParams);
 </html>
 ```
 
-The `.ts` modules and `.astro` components ship as source. Astro and Vite compile them, so no build step runs on install. Plain Node needs 22.18 or later.
+The CSS works anywhere. `src/*.ts` and `components/*.astro` ship as source for a bundler to compile (Astro, Vite, or anything with a TypeScript loader). Plain `node` will not import them from `node_modules`, because Node does not strip types there.
 
 ## Theming
 
 | Attribute | Values | Effect |
 | --- | --- | --- |
-| `data-theme` | `light`, `dark` | Mode. Works on `<html>` or any container. Light is the default and needs no attribute. |
-| `data-accent` | `adminremix`, `assetremix`, `chromebook-getter`, `mes` | Product accent for primary buttons, eyebrows, badges, and CTA bands inside the element. |
+| `data-theme` | `light`, `dark` | Mode. Works on `<html>` or any container, and nests both ways (a light card inside a dark band works). Light is the default and needs no attribute. |
+| `data-accent` | `adminremix`, `assetremix`, `chromebook-getter`, `mes` | Product accent for primary buttons, eyebrows, badges, and CTA bands inside the element. The nearest accent wins, including across a nested `data-theme`. |
 
 `resolveMode(url.searchParams)` reads `?theme=dark` for review links. Mark those URLs `noindex`, because they are the same document restyled.
 

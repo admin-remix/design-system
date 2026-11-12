@@ -340,10 +340,8 @@
 }
 
 .ar-btn:focus-visible {
-  outline: none;
-  box-shadow:
-    0 0 0 2px var(--ar-bg),
-    0 0 0 4px var(--ar-focus);
+  outline: 2px solid var(--ar-focus);
+  outline-offset: 2px;
 }
 
 .ar-btn:active:not(:disabled) {
@@ -372,6 +370,13 @@
 
 .ar-btn--block {
   width: 100%;
+}
+
+@media (max-width: 480px) {
+  .ar-btn {
+    max-width: 100%;
+    white-space: normal;
+  }
 }
 
 .ar-btn--primary {
@@ -489,7 +494,8 @@
 
 .ar-input:focus,
 .ar-select select:focus {
-  outline: none;
+  /* Transparent rather than none so forced-colors mode still paints a ring. */
+  outline: 2px solid transparent;
   border-color: var(--ar-focus);
   box-shadow:
     0 0 0 3px color-mix(in oklab, var(--ar-focus) 22%, transparent),
@@ -634,10 +640,8 @@ a.ar-card:hover {
 }
 
 a.ar-card:focus-visible {
-  outline: none;
-  box-shadow:
-    0 0 0 2px var(--ar-bg),
-    0 0 0 4px var(--ar-focus);
+  outline: 2px solid var(--ar-focus);
+  outline-offset: 2px;
 }
 
 a.ar-card .ar-card__footer svg {
@@ -667,7 +671,7 @@ a.ar-card:hover .ar-card__footer svg {
 /* Stat tiles */
 .ar-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
   gap: var(--ar-space-3);
   margin: 0;
 }
@@ -908,9 +912,7 @@ a.ar-card:hover .ar-card__footer svg {
 }
 
 .ar-cta .ar-btn:focus-visible {
-  box-shadow:
-    0 0 0 2px var(--ar-inverse-bg),
-    0 0 0 4px var(--ar-inverse-text);
+  outline-color: var(--ar-inverse-text);
 }
 
 .ar-cta--stacked {

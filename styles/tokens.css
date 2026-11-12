@@ -55,7 +55,8 @@
   --ar-header-height: 64px;
 }
 
-:root {
+:root,
+[data-theme='light'] {
   color-scheme: light;
   --ar-bg: #f9fbfe;
   --ar-bg-subtle: #f2f6fc;
@@ -73,18 +74,18 @@
   --ar-inverse-text: #ffffff;
   --ar-inverse-muted: #bfc5cc;
   --ar-inverse-border: #2d3d56;
-  --ar-focus: #ac490f;
+  --ar-focus: #ac4a0f;
   --ar-brand: #f46d1f;
   --ar-brand-hover: #fd8a53;
   --ar-brand-on: #0b1a30;
-  --ar-brand-text: #ac490f;
+  --ar-brand-text: #ac4a0f;
   --ar-brand-soft: #feefe8;
   --ar-brand-soft-text: #b84b01;
   --ar-brand-border: #fcc2a8;
   --ar-product-adminremix: #f46d1f;
   --ar-product-adminremix-hover: #fd8a53;
   --ar-product-adminremix-on: #0b1a30;
-  --ar-product-adminremix-text: #ac490f;
+  --ar-product-adminremix-text: #ac4a0f;
   --ar-product-adminremix-soft: #feefe8;
   --ar-product-adminremix-soft-text: #b84b01;
   --ar-product-adminremix-border: #fcc2a8;
@@ -98,35 +99,35 @@
   --ar-product-chromebook-getter: #e94c50;
   --ar-product-chromebook-getter-hover: #ff6062;
   --ar-product-chromebook-getter-on: #0b1a30;
-  --ar-product-chromebook-getter-text: #d0323c;
+  --ar-product-chromebook-getter-text: #cc2e39;
   --ar-product-chromebook-getter-soft: #feeeed;
   --ar-product-chromebook-getter-soft-text: #cc2e39;
   --ar-product-chromebook-getter-border: #fcc0bc;
   --ar-product-mes: #0d9488;
   --ar-product-mes-hover: #30a79a;
   --ar-product-mes-on: #0b1a30;
-  --ar-product-mes-text: #177c72;
+  --ar-product-mes-text: #11796f;
   --ar-product-mes-soft: #dcfaf5;
-  --ar-product-mes-soft-text: #177c72;
+  --ar-product-mes-soft-text: #11796f;
   --ar-product-mes-border: #a7ded6;
   --ar-success: #16a34a;
   --ar-success-hover: #36b65c;
   --ar-success-on: #0b1a30;
-  --ar-success-text: #0c8138;
+  --ar-success-text: #037e35;
   --ar-success-soft: #e1fbe4;
-  --ar-success-soft-text: #0c8138;
+  --ar-success-soft-text: #037e35;
   --ar-success-border: #a8e2b1;
   --ar-warning: #d97706;
   --ar-warning-hover: #ee8a2c;
   --ar-warning-on: #0b1a30;
-  --ar-warning-text: #a75e18;
+  --ar-warning-text: #a45b13;
   --ar-warning-soft: #ffefe4;
   --ar-warning-soft-text: #a45b13;
   --ar-warning-border: #fdc498;
   --ar-danger: #dc2626;
   --ar-danger-hover: #c0191c;
   --ar-danger-on: #ffffff;
-  --ar-danger-text: #d82122;
+  --ar-danger-text: #d41b1e;
   --ar-danger-soft: #feeeec;
   --ar-danger-soft-text: #d41b1e;
   --ar-danger-border: #fcc0b8;
@@ -181,9 +182,9 @@
   --ar-product-assetremix: #6e56cf;
   --ar-product-assetremix-hover: #5e43bb;
   --ar-product-assetremix-on: #ffffff;
-  --ar-product-assetremix-text: #826ce7;
+  --ar-product-assetremix-text: #8872ee;
   --ar-product-assetremix-soft: #252142;
-  --ar-product-assetremix-soft-text: #8e79f5;
+  --ar-product-assetremix-soft-text: #917bf8;
   --ar-product-assetremix-border: #463d7a;
   --ar-product-chromebook-getter: #e94c50;
   --ar-product-chromebook-getter-hover: #ff6062;
@@ -216,16 +217,16 @@
   --ar-danger: #dc2626;
   --ar-danger-hover: #c0191c;
   --ar-danger-on: #ffffff;
-  --ar-danger-text: #ef3c36;
+  --ar-danger-text: #f34039;
   --ar-danger-soft: #3f1916;
   --ar-danger-soft-text: #fe4b43;
   --ar-danger-border: #742e28;
   --ar-info: #2563eb;
   --ar-info-hover: #124fd6;
   --ar-info-on: #ffffff;
-  --ar-info-text: #3e79f6;
+  --ar-info-text: #447ffd;
   --ar-info-soft: #162544;
-  --ar-info-soft-text: #5088fb;
+  --ar-info-soft-text: #538afe;
   --ar-info-border: #2a457d;
   --ar-glow-a: #f46d1f38;
   --ar-glow-b: #0d948829;
@@ -236,7 +237,95 @@
 }
 
 :root,
-[data-theme],
+[data-accent='adminremix'] {
+  --ar-accent-light: #f46d1f;
+  --ar-accent-light-hover: #fd8a53;
+  --ar-accent-light-on: #0b1a30;
+  --ar-accent-light-text: #ac4a0f;
+  --ar-accent-light-soft: #feefe8;
+  --ar-accent-light-soft-text: #b84b01;
+  --ar-accent-light-border: #fcc2a8;
+  --ar-accent-dark: #f46d1f;
+  --ar-accent-dark-hover: #fd8a53;
+  --ar-accent-dark-on: #0b1a30;
+  --ar-accent-dark-text: #f46d1f;
+  --ar-accent-dark-soft: #3e1b0b;
+  --ar-accent-dark-soft-text: #f46d1f;
+  --ar-accent-dark-border: #723311;
+}
+
+[data-accent='assetremix'] {
+  --ar-accent-light: #6e56cf;
+  --ar-accent-light-hover: #5e43bb;
+  --ar-accent-light-on: #ffffff;
+  --ar-accent-light-text: #6e56cf;
+  --ar-accent-light-soft: #f1f1ff;
+  --ar-accent-light-soft-text: #6e56cf;
+  --ar-accent-light-border: #cecafd;
+  --ar-accent-dark: #6e56cf;
+  --ar-accent-dark-hover: #5e43bb;
+  --ar-accent-dark-on: #ffffff;
+  --ar-accent-dark-text: #8872ee;
+  --ar-accent-dark-soft: #252142;
+  --ar-accent-dark-soft-text: #917bf8;
+  --ar-accent-dark-border: #463d7a;
+}
+
+[data-accent='chromebook-getter'] {
+  --ar-accent-light: #e94c50;
+  --ar-accent-light-hover: #ff6062;
+  --ar-accent-light-on: #0b1a30;
+  --ar-accent-light-text: #cc2e39;
+  --ar-accent-light-soft: #feeeed;
+  --ar-accent-light-soft-text: #cc2e39;
+  --ar-accent-light-border: #fcc0bc;
+  --ar-accent-dark: #e94c50;
+  --ar-accent-dark-hover: #ff6062;
+  --ar-accent-dark-on: #0b1a30;
+  --ar-accent-dark-text: #e94c50;
+  --ar-accent-dark-soft: #3f1918;
+  --ar-accent-dark-soft-text: #f45659;
+  --ar-accent-dark-border: #742e2d;
+}
+
+[data-accent='mes'] {
+  --ar-accent-light: #0d9488;
+  --ar-accent-light-hover: #30a79a;
+  --ar-accent-light-on: #0b1a30;
+  --ar-accent-light-text: #11796f;
+  --ar-accent-light-soft: #dcfaf5;
+  --ar-accent-light-soft-text: #11796f;
+  --ar-accent-light-border: #a7ded6;
+  --ar-accent-dark: #0d9488;
+  --ar-accent-dark-hover: #30a79a;
+  --ar-accent-dark-on: #0b1a30;
+  --ar-accent-dark-text: #0d9488;
+  --ar-accent-dark-soft: #012e29;
+  --ar-accent-dark-soft-text: #27a094;
+  --ar-accent-dark-border: #14524c;
+}
+
+:root,
+[data-theme='light'] {
+  --ar-accent: var(--ar-accent-light);
+  --ar-accent-hover: var(--ar-accent-light-hover);
+  --ar-accent-on: var(--ar-accent-light-on);
+  --ar-accent-text: var(--ar-accent-light-text);
+  --ar-accent-soft: var(--ar-accent-light-soft);
+  --ar-accent-soft-text: var(--ar-accent-light-soft-text);
+  --ar-accent-border: var(--ar-accent-light-border);
+}
+
+[data-theme='dark'] {
+  --ar-accent: var(--ar-accent-dark);
+  --ar-accent-hover: var(--ar-accent-dark-hover);
+  --ar-accent-on: var(--ar-accent-dark-on);
+  --ar-accent-text: var(--ar-accent-dark-text);
+  --ar-accent-soft: var(--ar-accent-dark-soft);
+  --ar-accent-soft-text: var(--ar-accent-dark-soft-text);
+  --ar-accent-border: var(--ar-accent-dark-border);
+}
+
 [data-accent='adminremix'] {
   --ar-accent: var(--ar-product-adminremix);
   --ar-accent-hover: var(--ar-product-adminremix-hover);

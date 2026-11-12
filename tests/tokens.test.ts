@@ -35,7 +35,7 @@ describe('design tokens', () => {
   it('ships Harbor only, as light on :root and dark under data-theme', () => {
     const css = renderTokensCss();
     expect(PALETTE.id).toBe('harbor');
-    expect(css).toContain(':root {\n  color-scheme: light;');
+    expect(css).toContain(":root,\n[data-theme='light'] {\n  color-scheme: light;");
     expect(css).toContain("[data-theme='dark'] {\n  color-scheme: dark;");
     expect(css).not.toContain('data-palette');
     for (const accent of ['assetremix', 'chromebook-getter', 'mes']) {
