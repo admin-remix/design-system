@@ -1,0 +1,39 @@
+name: Vendor pstack
+
+# The 500+ skill files are copied from cursor/plugins rather than pasted by hand, so the
+# vendored tree always matches the commit in .cursor/skills/PSTACK_VERSION.
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - .cursor/skills/PSTACK_VERSION
+      - scripts/vendor-pstack.sh
+      - .github/workflows/vendor-pstack.yml
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: cursor/plugins commit to vendor (blank keeps PSTACK_VERSION)
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/vendor-pstack.sh $SHA
+        env:
+          SHA: ${{ inputs.sha }}
+      - name: Commit if the tree changed
+        run: |
+          git add .cursor/skills
+          if git diff --cached --quiet; then
+            echo "pstack already matches PSTACK_VERSION"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Vendor pstack skills at $(cat .cursor/skills/PSTACK_VERSION)"
+          git push
