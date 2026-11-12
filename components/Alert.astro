@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'p'> & {
+  tone?: 'info' | 'success' | 'warning' | 'danger';
+};
+
+const { tone = 'info', class: className, ...rest } = Astro.props;
+---
+
+<p class:list={['ar-alert', `ar-alert--${tone}`, className]} {...rest}><slot /></p>

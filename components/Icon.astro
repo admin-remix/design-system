@@ -1,0 +1,39 @@
+---
+const paths = {
+  arrow: '<path d="M3.5 8h9M8.5 4l4 4-4 4"/>',
+  bell: '<path d="M4 6.5a4 4 0 1 1 8 0c0 3.5 1.5 4.5 1.5 4.5h-11S4 10 4 6.5Z"/><path d="M6.6 13.5a1.5 1.5 0 0 0 2.8 0"/>',
+  shield: '<path d="M8 1.75 13 3.5v4c0 3.2-2.1 5.6-5 6.75C5.1 13.1 3 10.7 3 7.5v-4L8 1.75Z"/><path d="m6 8 1.4 1.4L10.2 6.6"/>',
+  plus: '<path d="M8 3.5v9M3.5 8h9"/>',
+  check: '<path d="m3.5 8.5 3 3 6-7"/>',
+  search: '<circle cx="7" cy="7" r="4.25"/><path d="m10.25 10.25 3 3"/>',
+  tag: '<path d="M2.5 7.6V3a.5.5 0 0 1 .5-.5h4.6l5.9 5.9a.7.7 0 0 1 0 1l-4.1 4.1a.7.7 0 0 1-1 0L2.5 7.6Z"/><circle cx="5.5" cy="5.5" r="1"/>',
+  signal: '<path d="M2.5 13.5v-2M6 13.5v-5M9.5 13.5v-8M13 13.5v-11"/>',
+  calendar: '<rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/>',
+  sparkle: '<path d="M8 2.5 9.3 6.7 13.5 8 9.3 9.3 8 13.5 6.7 9.3 2.5 8l4.2-1.3L8 2.5Z"/>',
+} as const;
+
+export type IconName = keyof typeof paths;
+
+interface Props {
+  name: IconName;
+  class?: string;
+  label?: string;
+}
+
+const { name, class: className, label } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  set:html={paths[name]}
+/>

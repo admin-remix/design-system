@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { AccentId } from '../src/tokens.ts';
+import Icon, { type IconName } from './Icon.astro';
+
+type Props = Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'class'> & {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  block?: boolean;
+  accent?: AccentId;
+  /** Icon shown after the label. `arrow` nudges right on hover. */
+  trailingIcon?: IconName;
+  leadingIcon?: IconName;
+  class?: string;
+};
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  block = false,
+  accent,
+  trailingIcon,
+  leadingIcon,
+  class: className,
+  type = 'button',
+  ...rest
+} = Astro.props;
+
+const classes = [
+  'ar-btn',
+  `ar-btn--${variant}`,
+  size !== 'md' && `ar-btn--${size}`,
+  block && 'ar-btn--block',
+  className,
+];
+---
+
+{
+  href ? (
+    <a class:list={classes} href={href} data-accent={accent} {...rest}>
+      {leadingIcon && <Icon name={leadingIcon} class="ar-btn__icon" />}
+      <slot />
+      {trailingIcon && <Icon name={trailingIcon} class="ar-btn__icon ar-btn__icon--trail" />}
+    </a>
+  ) : (
+    <button class:list={classes} type={type} data-accent={accent} {...rest}>
+      {leadingIcon && <Icon name={leadingIcon} class="ar-btn__icon" />}
+      <slot />
+      {trailingIcon && <Icon name={trailingIcon} class="ar-btn__icon ar-btn__icon--trail" />}
+    </button>
+  )
+}

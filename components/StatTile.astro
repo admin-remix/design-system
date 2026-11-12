@@ -1,0 +1,14 @@
+---
+interface Props {
+  label: string;
+  meta?: string;
+}
+
+const { label, meta } = Astro.props;
+---
+
+<div class="ar-stat">
+  <dt class="ar-stat__label">{label}</dt>
+  <dd class="ar-stat__value"><slot /></dd>
+  {meta && <dd class="ar-stat__meta">{meta}</dd>}
+</div>

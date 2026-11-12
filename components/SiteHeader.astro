@@ -1,0 +1,56 @@
+---
+export interface NavLink {
+  href: string;
+  label: string;
+  current?: boolean;
+}
+
+interface Props {
+  brandName: string;
+  brandSub?: string;
+  brandMark?: string;
+  homeHref?: string;
+  links: NavLink[];
+  navLabel?: string;
+  skipTarget?: string;
+}
+
+const {
+  brandName,
+  brandSub,
+  brandMark = 'AR',
+  homeHref = '/',
+  links,
+  navLabel = 'Main',
+  skipTarget = '#content',
+} = Astro.props;
+---
+
+<a class="ar-skip" href={skipTarget}>Skip to content</a>
+<header class="ar-header">
+  <div class="ar-container ar-header__inner">
+    <a class="ar-brand" href={homeHref}>
+      <span class="ar-brand__mark" aria-hidden="true">{brandMark}</span>
+      <span class="ar-brand__text">
+        <span class="ar-brand__name">{brandName}</span>
+        {brandSub && <span class="ar-brand__sub">{brandSub}</span>}
+      </span>
+    </a>
+    <nav class="ar-nav" aria-label={navLabel}>
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={link.current ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    {
+      Astro.slots.has('actions') && (
+        <div class="ar-header__actions">
+          <slot name="actions" />
+        </div>
+      )
+    }
+  </div>
+</header>

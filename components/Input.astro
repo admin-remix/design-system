@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'input'>, 'id'> & {
+  id: string;
+  label: string;
+  hint?: string;
+  optional?: boolean;
+  /** Visually hide the label but keep it for screen readers. */
+  hideLabel?: boolean;
+  fieldClass?: string;
+};
+
+const { id, label, hint, optional = false, hideLabel = false, fieldClass, class: className, ...rest } = Astro.props;
+const hintId = hint ? `${id}-hint` : undefined;
+---
+
+<div class:list={['ar-field', fieldClass]}>
+  <label class:list={['ar-label', hideLabel && 'ar-sr-only']} for={id}>
+    <span>{label}</span>
+    {optional && <span class="ar-label__optional">Optional</span>}
+  </label>
+  <input id={id} class:list={['ar-input', className]} aria-describedby={hintId} {...rest} />
+  {hint && <p class="ar-hint" id={hintId}>{hint}</p>}
+</div>

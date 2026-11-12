@@ -1,0 +1,33 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+export interface SelectOption {
+  value: string;
+  label: string;
+  selected?: boolean;
+}
+
+type Props = Omit<HTMLAttributes<'select'>, 'id'> & {
+  id: string;
+  label: string;
+  hint?: string;
+  options?: SelectOption[];
+  placeholder?: string;
+  fieldClass?: string;
+};
+
+const { id, label, hint, options = [], placeholder, fieldClass, ...rest } = Astro.props;
+const hintId = hint ? `${id}-hint` : undefined;
+---
+
+<div class:list={['ar-field', fieldClass]}>
+  <label class="ar-label" for={id}><span>{label}</span></label>
+  <div class="ar-select">
+    <select id={id} aria-describedby={hintId} {...rest}>
+      {placeholder && <option value="">{placeholder}</option>}
+      {options.map((option) => <option value={option.value} selected={option.selected}>{option.label}</option>)}
+      <slot />
+    </select>
+  </div>
+  {hint && <p class="ar-hint" id={hintId}>{hint}</p>}
+</div>

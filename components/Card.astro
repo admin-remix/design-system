@@ -1,0 +1,60 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { AccentId } from '../src/tokens.ts';
+import Icon, { type IconName } from './Icon.astro';
+
+type Props = Omit<HTMLAttributes<'div'> & HTMLAttributes<'a'>, 'title'> & {
+  href?: string;
+  title?: string;
+  titleLevel?: 2 | 3;
+  body?: string;
+  icon?: IconName;
+  footer?: string;
+  accent?: AccentId;
+  variant?: 'default' | 'subtle' | 'raised' | 'flush';
+  as?: 'div' | 'section' | 'article';
+};
+
+const {
+  href,
+  title,
+  titleLevel = 3,
+  body,
+  icon,
+  footer,
+  accent,
+  variant = 'default',
+  as = 'div',
+  class: className,
+  ...rest
+} = Astro.props;
+
+const Tag = href ? 'a' : as;
+const Title = titleLevel === 2 ? 'h2' : 'h3';
+---
+
+<Tag
+  class:list={['ar-card', variant !== 'default' && `ar-card--${variant}`, className]}
+  href={href}
+  data-accent={accent}
+  {...rest}
+>
+  {
+    icon && (
+      <span class="ar-card__icon" aria-hidden="true">
+        <Icon name={icon} />
+      </span>
+    )
+  }
+  {title && <Title class="ar-card__title">{title}</Title>}
+  {body && <p class="ar-card__body">{body}</p>}
+  <slot />
+  {
+    footer && (
+      <span class="ar-card__footer">
+        {footer}
+        <Icon name="arrow" class="ar-btn__icon" />
+      </span>
+    )
+  }
+</Tag>

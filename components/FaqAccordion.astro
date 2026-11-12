@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FaqItem[];
+  heading?: string;
+  headingId?: string;
+  /** Open the first answer by default. */
+  openFirst?: boolean;
+}
+
+const { items, heading = 'Questions', headingId = 'faq-heading', openFirst = false } = Astro.props;
+---
+
+<section class="ar-faq-section" aria-labelledby={headingId}>
+  <h2 id={headingId} class="ar-faq-section__title">{heading}</h2>
+  <div class="ar-faq">
+    {
+      items.map((item, index) => (
+        <details class="ar-faq__item" open={openFirst && index === 0}>
+          <summary>
+            <span>{item.question}</span>
+            <span class="ar-faq__chevron" aria-hidden="true">
+              <Icon name="plus" />
+            </span>
+          </summary>
+          <p class="ar-faq__answer">{item.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

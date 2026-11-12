@@ -1,0 +1,61 @@
+---
+import type { AccentId } from '../src/tokens.ts';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  /** Wrap part of the title in a gradient. Must be a substring of `title`. */
+  highlight?: string;
+  lede?: string;
+  size?: 'default' | 'compact';
+  /** `narrow` aligns the hero with an `.ar-container--narrow` page body. */
+  width?: 'default' | 'narrow';
+  align?: 'start' | 'center';
+  accent?: AccentId;
+  headingLevel?: 1 | 2;
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  highlight,
+  lede,
+  size = 'default',
+  width = 'default',
+  align = 'start',
+  accent,
+  headingLevel = 1,
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel === 1 ? 'h1' : 'h2';
+const index = highlight ? title.indexOf(highlight) : -1;
+const before = index >= 0 ? title.slice(0, index) : title;
+const after = index >= 0 && highlight ? title.slice(index + highlight.length) : '';
+---
+
+<section
+  class:list={['ar-hero', size === 'compact' && 'ar-hero--compact', align === 'center' && 'ar-hero--center', className]}
+  data-accent={accent}
+>
+  <div class:list={['ar-container', width === 'narrow' && 'ar-container--narrow']}>
+    <div class="ar-hero__inner">
+      {eyebrow && <p class="ar-eyebrow ar-eyebrow--pill">{eyebrow}</p>}
+      <Heading class="ar-hero__title">
+        {before}
+        {index >= 0 && <em>{highlight}</em>}
+        {after}
+      </Heading>
+      {lede && <p class="ar-hero__lede">{lede}</p>}
+      <slot />
+      {
+        Astro.slots.has('actions') && (
+          <div class="ar-hero__actions">
+            <slot name="actions" />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

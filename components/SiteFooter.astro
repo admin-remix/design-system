@@ -1,0 +1,60 @@
+---
+import type { AccentId } from '../src/tokens.ts';
+
+export interface FooterLink {
+  href: string;
+  label: string;
+  accent?: AccentId;
+  attrs?: Record<string, string | boolean | undefined>;
+}
+
+export interface FooterColumn {
+  heading: string;
+  links: FooterLink[];
+}
+
+interface Props {
+  brandName: string;
+  brandMark?: string;
+  about: string;
+  note?: string;
+  columns: FooterColumn[];
+  legal?: string;
+}
+
+const { brandName, brandMark = 'AR', about, note, columns, legal } = Astro.props;
+---
+
+<footer class="ar-footer">
+  <div class="ar-container ar-footer__grid">
+    <div class="ar-footer__about">
+      <span class="ar-brand">
+        <span class="ar-brand__mark" aria-hidden="true">{brandMark}</span>
+        <span class="ar-brand__name">{brandName}</span>
+      </span>
+      <p>{about}</p>
+      {note && <p class="ar-hint">{note}</p>}
+    </div>
+    {
+      columns.map((column) => (
+        <nav aria-label={column.heading}>
+          <h2 class="ar-footer__heading">{column.heading}</h2>
+          <ul class="ar-footer__links">
+            {column.links.map((link) => (
+              <li>
+                <a href={link.href} {...link.attrs}>
+                  {link.accent && <span class="ar-footer__dot" data-accent={link.accent} aria-hidden="true" />}
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+  <div class="ar-container ar-footer__bottom">
+    <span>{legal ?? `© ${new Date().getFullYear()} ${brandName}`}</span>
+    <slot name="bottom" />
+  </div>
+</footer>
