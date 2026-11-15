@@ -191,5 +191,7 @@ describe('design tokens', () => {
     expect(read('motion.css')).toContain('.ar-reveal');
     expect(components).toContain('.ar-header__menu-btn');
     expect(components).toContain('.is-nav-open');
+    expect(components).toContain('html.ar-nav-locked');
+    expect(components).toMatch(/\.ar-header\.is-nav-open\s+\.ar-nav[\s\S]*background:\s*var\(--ar-surface\)/);
   });
 });
