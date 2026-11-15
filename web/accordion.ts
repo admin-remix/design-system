@@ -1,14 +1,24 @@
 import { accordion } from '@ui-sdk/core/accordion'
-import { createParts, wrappedButton } from '@ui-sdk/web'
+import { createParts } from '@ui-sdk/web'
+import { buttonPart, headingRole, headingTarget } from './register-helpers.ts'
 
 createParts(accordion, {
-  root: 'ar-accordion',
-  item: 'ar-accordion-item',
-  header: {
-    tag: 'ar-accordion-header',
-    target: (el) => el.querySelector('h3') ?? el,
-    display: 'contents',
+  root: {
+    tag: 'ar-accordion',
+    display: 'block',
+    api: ['getValue', 'setValue', 'isOpen', 'open', 'close', 'toggle', 'openAll', 'closeAll', 'focus'],
+    defaults: { collapsible: true },
+    state: {
+      value: {
+        get: (api) => api.getValue(),
+        set: (api, value) => {
+          api.setValue(value ?? [])
+        },
+      },
+    },
   },
-  trigger: { tag: 'ar-accordion-trigger', target: wrappedButton, display: 'contents' },
-  panel: 'ar-accordion-panel',
+  item: { tag: 'ar-accordion-item', display: 'block' },
+  header: { tag: 'ar-accordion-header', display: 'block', target: headingTarget, render: headingRole },
+  trigger: buttonPart('ar-accordion-trigger'),
+  panel: { tag: 'ar-accordion-panel', display: 'block' },
 })
