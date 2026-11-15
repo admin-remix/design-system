@@ -1,9 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import AssembleConsole from '@adminremix/design-system/components/AssembleConsole.astro';
 import BrowserFrame from '@adminremix/design-system/components/BrowserFrame.astro';
+import CursorGlow from '@adminremix/design-system/components/CursorGlow.astro';
+import LiveChart from '@adminremix/design-system/components/LiveChart.astro';
 import ProductTour from '@adminremix/design-system/components/ProductTour.astro';
 import ProductVideo from '@adminremix/design-system/components/ProductVideo.astro';
 import ScreenshotSpotlight from '@adminremix/design-system/components/ScreenshotSpotlight.astro';
+import ScrollStory from '@adminremix/design-system/components/ScrollStory.astro';
+import StatusChip from '@adminremix/design-system/components/StatusChip.astro';
 import {
   band,
   bento,
@@ -20,6 +25,7 @@ import {
   productTour,
   productVideo,
   quotes,
+  scrollStory,
   spotlight,
   stats,
 } from '../content.ts';
@@ -28,17 +34,22 @@ const year = new Date().getFullYear();
 ---
 
 <Base>
-  <section class="ar-hero">
+  <section class="ar-hero ar-hero--magic" data-cursor-stage>
     <div class="ar-mesh" aria-hidden="true">
       <span class="ar-mesh__blob ar-mesh__blob--a"></span>
       <span class="ar-mesh__blob ar-mesh__blob--b"></span>
       <span class="ar-mesh__blob ar-mesh__blob--c"></span>
+      <span class="ar-mesh__blob ar-mesh__blob--d"></span>
     </div>
+    <CursorGlow />
     <div class="ar-container ar-hero__grid">
       <div class="ar-hero__inner ar-reveal">
-        <p class="ar-eyebrow ar-eyebrow--pill">{hero.eyebrow}</p>
+        <div class="ar-hero__chips">
+          <p class="ar-eyebrow ar-eyebrow--pill">{hero.eyebrow}</p>
+          <StatusChip label="Live demo" tone="live" />
+        </div>
         <h1 class="ar-hero__title">
-          Build school IT products that <em>feel alive</em>
+          Build school IT products that <em class="ar-text-gradient">feel alive</em>
         </h1>
         <p class="ar-hero__lede">{hero.lede}</p>
         <div class="ar-hero__actions">
@@ -46,24 +57,18 @@ const year = new Date().getFullYear();
           <a class={`${buttonClass('secondary', 'lg')} ar-magnetic`} href={hero.secondary.href}>{hero.secondary.label}</a>
         </div>
       </div>
-      <div class="ar-hero__stage ar-reveal">
-        <ProductVideo
-          src={productVideo.src}
-          srcWebm={productVideo.srcWebm}
-          poster={productVideo.poster}
-          title={productVideo.title}
-          captions={productVideo.captions}
-          url={productVideo.url}
-          playLabel={productVideo.playLabel}
-          expandLabel={productVideo.expandLabel}
-          expandCloseLabel={productVideo.expandCloseLabel}
-          expandTitle={productVideo.expandTitle}
-        />
+      <div class="ar-hero__stage ar-hero__stage--magic ar-reveal" data-parallax data-parallax-speed="0.12">
+        <AssembleConsole />
         {
           floatCards.map((card) => (
-            <aside class={`ar-float-card ar-float-card--${card.position} ar-tilt`}>
-              <p class="ar-float-card__label">{card.label}</p>
-              <p class="ar-float-card__value">{card.value}</p>
+            <aside class={`ar-float-card ar-float-card--${card.position} ar-tilt`} data-parallax data-parallax-speed="0.22">
+              <p class="ar-float-card__label">
+                <span class="ar-pulse-dot ar-pulse-dot--sm" aria-hidden="true"></span>
+                {card.label}
+              </p>
+              <p class="ar-float-card__value" data-count={card.value.replace(/[^0-9.]/g, '')} data-suffix={card.value.replace(/[0-9.,]/g, '')}>
+                {card.value}
+              </p>
               <p class="ar-float-card__meta">{card.meta}</p>
             </aside>
           ))
@@ -79,13 +84,72 @@ const year = new Date().getFullYear();
         <div class="ar-logo-strip__row">
           {
             logos.map((logo) => (
-              <span class="ar-logo-strip__mark" data-accent={logo.accent}>
+              <span class="ar-logo-strip__mark ar-lift" data-accent={logo.accent}>
                 {logo.name}
               </span>
             ))
           }
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="ar-section ar-section--subtle ar-section--angled" id={ids.story}>
+    <div class="ar-container">
+      <ScrollStory
+        eyebrow={scrollStory.eyebrow}
+        title={scrollStory.title}
+        steps={[...scrollStory.steps]}
+      />
+    </div>
+  </section>
+
+  <section class="ar-section" id={ids.chart}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-reveal">
+        <p class="ar-eyebrow">Animated signal</p>
+        <h2>Data that draws itself</h2>
+        <p>Stroke, bars, and a typing status line — the chart feels live without a charting library.</p>
+      </div>
+      <div class="ar-grid ar-grid--2">
+        <LiveChart />
+        <div class="ar-reveal">
+          <ProductVideo
+            src={productVideo.src}
+            srcWebm={productVideo.srcWebm}
+            poster={productVideo.poster}
+            title={productVideo.title}
+            captions={productVideo.captions}
+            url={productVideo.url}
+            playLabel={productVideo.playLabel}
+            expandLabel={productVideo.expandLabel}
+            expandCloseLabel={productVideo.expandCloseLabel}
+            expandTitle={productVideo.expandTitle}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section ar-section--subtle" id={ids.stats}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-section-head--center ar-reveal">
+        <h2>Numbers that move with the scroll</h2>
+        <p>Monospace counters tick once when they enter the viewport.</p>
+      </div>
+      <dl class="ar-stats ar-stagger">
+        {
+          stats.map((stat) => (
+            <div class="ar-stat ar-reveal ar-lift">
+              <dt class="ar-stat__label">{stat.label}</dt>
+              <dd class="ar-stat__value" data-count={stat.count} data-suffix={stat.suffix}>
+                0{stat.suffix}
+              </dd>
+              <dd class="ar-stat__meta">{stat.meta}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
 
@@ -108,38 +172,12 @@ const year = new Date().getFullYear();
         <p>{spotlight.lede}</p>
       </div>
       <ScreenshotSpotlight
-        class="ar-reveal"
         src={spotlight.src}
         alt={spotlight.alt}
-        lens={spotlight.lens}
         hotspots={[...spotlight.hotspots]}
+        lens={spotlight.lens}
+        class="ar-reveal ar-lift"
       />
-    </div>
-  </section>
-
-  <section class="ar-section ar-section--subtle ar-section--angled" id={ids.stats}>
-    <div class="ar-container ar-stack">
-      <div class="ar-section-head ar-section-head--center ar-reveal">
-        <h2>Numbers that move with the scroll</h2>
-        <p>Monospace counters animate once when they enter the viewport.</p>
-      </div>
-      <dl class="ar-stats ar-stagger">
-        {
-          stats.map((stat) => (
-            <div class="ar-stat ar-reveal">
-              <dt class="ar-stat__label">{stat.label}</dt>
-              <dd
-                class="ar-stat__value"
-                data-count={stat.count}
-                data-suffix={stat.suffix}
-              >
-                0{stat.suffix}
-              </dd>
-              <dd class="ar-stat__meta">{stat.meta}</dd>
-            </div>
-          ))
-        }
-      </dl>
     </div>
   </section>
 
@@ -148,7 +186,7 @@ const year = new Date().getFullYear();
       <div class="ar-section-head ar-reveal">
         <p class="ar-eyebrow">Product-forward layout</p>
         <h2>A <span class="ar-text-gradient">bento</span> that sells the system</h2>
-        <p>Asymmetric tiles replace flat icon grids. Wide cells carry the story; small cells carry the craft.</p>
+        <p>Asymmetric tiles replace flat icon grids. Wide cells carry the story.</p>
       </div>
       <div class="ar-bento ar-stagger">
         {
@@ -157,11 +195,10 @@ const year = new Date().getFullYear();
               class:list={[
                 'ar-bento__item',
                 'ar-reveal',
+                'ar-lift',
                 item.wide && 'ar-bento__item--wide',
                 'accent' in item && item.accent && 'ar-bento__item--accent',
-                'mediaSrc' in item && item.mediaSrc && 'ar-bento__item--media',
               ]}
-              style={'mediaSrc' in item && item.mediaSrc ? `--ar-bento-media: url(${item.mediaSrc})` : undefined}
             >
               {'mediaSrc' in item && item.mediaSrc && (
                 <img class="ar-bento__thumb" src={item.mediaSrc} alt="" loading="lazy" decoding="async" />
@@ -180,7 +217,7 @@ const year = new Date().getFullYear();
       <div class="ar-section-head ar-reveal">
         <p class="ar-eyebrow">Feature rows</p>
         <h2>Alternating media, one job per band</h2>
-        <p>Each row pairs a device frame with a single headline and supporting line.</p>
+        <p>Each row pairs a device frame with a single headline.</p>
       </div>
       {
         featureRows.map((row) => (
@@ -191,7 +228,7 @@ const year = new Date().getFullYear();
               <p>{row.body}</p>
             </div>
             <div class="ar-feature-row__media">
-              <BrowserFrame src={row.mediaSrc} alt={row.mediaAlt} url={row.url} />
+              <BrowserFrame url={row.url} src={row.mediaSrc} alt={row.mediaAlt} class="ar-tilt" />
             </div>
           </section>
         ))
@@ -210,7 +247,7 @@ const year = new Date().getFullYear();
         {
           plans.map((plan) => (
             <article
-              class:list={['ar-price', 'ar-reveal', plan.featured && 'ar-price--featured']}
+              class:list={['ar-price', 'ar-reveal', 'ar-lift', plan.featured && 'ar-price--featured']}
               data-accent={plan.accent}
             >
               <p class="ar-price__name">{plan.name}</p>
@@ -222,7 +259,7 @@ const year = new Date().getFullYear();
                   <li>{feature}</li>
                 ))}
               </ul>
-              <a class={buttonClass(plan.variant)} href={plan.href}>
+              <a class={`${buttonClass(plan.variant)} ar-magnetic`} href={plan.href}>
                 {plan.action}
               </a>
             </article>
@@ -285,8 +322,8 @@ const year = new Date().getFullYear();
           <p class="ar-cta__body">{band.body}</p>
         </div>
         <div class="ar-cta__actions">
-          <a class={buttonClass('primary', 'lg')} href={band.primary.href}>{band.primary.label}</a>
-          <a class={buttonClass('secondary', 'lg')} href={band.secondary.href}>{band.secondary.label}</a>
+          <a class={`${buttonClass('primary', 'lg')} ar-magnetic`} href={band.primary.href}>{band.primary.label}</a>
+          <a class={`${buttonClass('secondary', 'lg')} ar-magnetic`} href={band.secondary.href}>{band.secondary.label}</a>
         </div>
       </div>
     </div>
@@ -326,3 +363,20 @@ const year = new Date().getFullYear();
     </div>
   </footer>
 </Base>
+
+<style is:global>
+  .ar-hero__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ar-space-3);
+  }
+
+  .ar-hero--magic .ar-mesh__blob--d {
+    width: min(32vw, 320px);
+    height: min(32vw, 320px);
+    right: 12%;
+    bottom: 8%;
+    background: var(--ar-mesh-d, var(--ar-glow-c));
+  }
+</style>

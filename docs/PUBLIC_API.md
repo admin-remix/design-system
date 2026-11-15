@@ -51,8 +51,15 @@ New Stripe-inspired pieces:
 | `ProductVideo` | `.ar-product-video`, `.ar-product-video__*` | In-frame autoplay teaser with optional expand dialog |
 | `ScreenshotSpotlight` | `.ar-spotlight`, `.ar-spotlight__hotspot`, `.ar-spotlight__lens` | Annotated screenshot with hotspots and magnifier lens |
 | `ProductTour` | `.ar-product-tour`, `.ar-product-tour__*` | Scroll-synced sticky media product tour |
+| `AssembleConsole` | `.ar-assemble`, `.ar-assemble__*` | Interactive Chromebook/console that assembles, syncs, and tags rows |
+| `CursorGlow` | `.ar-cursor-glow` | Pointer-reactive aurora glow overlay |
+| `ScrollStory` | `.ar-scroll-story`, `.ar-scroll-story__*` | Scroll-driven fragments that fly in and connect |
+| `LiveChart` | `.ar-live-chart`, `.ar-live-chart__*` | Animated SVG trend + bars with typing status |
+| `StatusChip` | `.ar-status-chip`, `.ar-pulse-dot` | Live status chip with blinking dot |
 
-Utility classes: `.ar-text-gradient`, `.ar-section--angled`, `.ar-card--glass`, `.ar-reveal`, `.ar-stagger`, `.ar-lift`, `.ar-tilt`, `.ar-magnetic`.
+Motion helpers (`@adminremix/design-system/motion`): `initHarborMotion`, `initAssembleConsole`, `initCursorGlow`, `initParallax`, `initScrollStory`, `initLiveChart`, `initTyping`, plus reveal/counters/magnetic/video/tour/tilt.
+
+Utility classes: `.ar-text-gradient`, `.ar-section--angled`, `.ar-card--glass`, `.ar-reveal`, `.ar-stagger`, `.ar-lift`, `.ar-tilt`, `.ar-magnetic`, `.ar-pulse-dot`, `.ar-typing-caret`.
 
 ## Rules that keep the seal
 

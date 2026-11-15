@@ -1,5 +1,7 @@
 export const ids = {
   logos: 'logos',
+  story: 'scroll-story',
+  chart: 'live-chart',
   stats: 'stats',
   tour: 'product-tour',
   spotlight: 'screenshot-spotlight',
@@ -33,7 +35,7 @@ export const lede =
 export const nav = {
   label: 'Page sections',
     links: [
-      { href: href(ids.features), label: 'Feature rows' },
+      { href: href(ids.story), label: 'Scroll story' },
       { href: href(ids.tour), label: 'Product tour band' },
       { href: href(ids.pricing), label: 'Plan table' },
       { href: '/components', label: 'Interactive kit' },
@@ -41,7 +43,7 @@ export const nav = {
     more: {
       label: 'More sections',
       links: [
-        { href: href(ids.bento), label: 'Bento grid' },
+        { href: href(ids.chart), label: 'Live chart card' },
         { href: href(ids.spotlight), label: 'Spotlight frame' },
         { href: href(ids.stats), label: 'Live stats' },
         { href: href(ids.faq), label: 'FAQ list' },
@@ -62,9 +64,34 @@ export const hero = {
   eyebrow: 'Harbor design system',
   title: 'Build school IT products that feel alive',
   highlight: 'feel alive',
-  lede: 'Bright mesh gradients, layered cards, and motion that respects reduced-motion — the visual language behind AdminRemix.',
-  primary: { href: href(ids.pricing), label: 'See sample plans' },
-  secondary: { href: '/components', label: 'Tour the kit' },
+  lede: 'Watch a Chromebook wave assemble itself — devices sync, tags snap on, status dots blink. Cursor-reactive glow, parallax depth, and scroll stories that earn the click.',
+  primary: { href: href(ids.story), label: 'Watch the story' },
+  secondary: { href: href(ids.pricing), label: 'See sample plans' },
+} as const;
+
+export const scrollStory = {
+  eyebrow: 'Scroll-driven craft',
+  title: 'UI fragments fly in and lock to the runtime',
+  steps: [
+    {
+      id: 'scan',
+      title: 'Scan arrives as a living card',
+      body: 'A cart fragment drifts in from the edge and docks to the Harbor hub — not a static mock.',
+      fragmentLabel: 'Cart scan',
+    },
+    {
+      id: 'policy',
+      title: 'Policy packs connect mid-scroll',
+      body: 'Connector lines light up as the policy fragment snaps into place beside assign.',
+      fragmentLabel: 'Policy pack',
+    },
+    {
+      id: 'ready',
+      title: 'Ready state seals the wave',
+      body: 'The final fragment lands with a live pulse — the story completes without a carousel.',
+      fragmentLabel: 'Ready wave',
+    },
+  ],
 } as const;
 
 export const productVideo = {
@@ -438,6 +465,8 @@ export function controlLabels(): string[] {
     ...nav.more.links.map((link) => link.label),
     hero.primary.label,
     hero.secondary.label,
+    'Replay assemble animation',
+    'Live demo',
     productVideo.playLabel,
     productVideo.expandLabel,
     productVideo.expandCloseLabel,

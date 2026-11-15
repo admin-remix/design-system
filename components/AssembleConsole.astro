@@ -1,0 +1,110 @@
+---
+/**
+ * Interactive Chromebook/console hero: device rows assemble, sync, and tag themselves.
+ * Behavior via initAssembleConsole() in @adminremix/design-system/motion.
+ */
+interface DeviceRow {
+  name: string;
+  model: string;
+  tag: string;
+  status: 'pending' | 'syncing' | 'ready';
+}
+
+interface Props {
+  title?: string;
+  url?: string;
+  devices?: DeviceRow[];
+  class?: string;
+}
+
+const {
+  title = 'Chromebook Getter · Live assign',
+  url = 'getter.adminremix.com/assign',
+  devices = [
+    { name: 'Cart A · 01', model: 'Lenovo 500e', tag: 'Grade 6', status: 'pending' },
+    { name: 'Cart A · 02', model: 'Lenovo 500e', tag: 'Grade 6', status: 'pending' },
+    { name: 'Cart B · 11', model: 'Acer Spin 511', tag: 'STEM Lab', status: 'pending' },
+    { name: 'Cart B · 12', model: 'Acer Spin 511', tag: 'STEM Lab', status: 'pending' },
+    { name: 'Loaner · 04', model: 'HP x360', tag: 'Loaner', status: 'pending' },
+  ],
+  class: className,
+} = Astro.props;
+---
+
+<div class:list={['ar-assemble', 'ar-tilt', className]} data-assemble-console>
+  <div class="ar-assemble__glow" aria-hidden="true"></div>
+  <figure class="ar-assemble__frame">
+    <div class="ar-assemble__bezel" aria-hidden="true">
+      <span class="ar-assemble__camera"></span>
+    </div>
+    <div class="ar-assemble__screen">
+      <header class="ar-assemble__toolbar">
+        <div class="ar-assemble__traffic" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="ar-assemble__url">{url}</p>
+        <span class="ar-assemble__live">
+          <span class="ar-pulse-dot" aria-hidden="true"></span>
+          <span data-typing data-typing-text="Live assign · North Campus" data-typing-loop>Live assign · North Campus</span>
+        </span>
+      </header>
+
+      <div class="ar-assemble__body">
+        <aside class="ar-assemble__rail" data-assemble-rail>
+          <p class="ar-assemble__rail-label">Wave</p>
+          <button type="button" class="ar-assemble__rail-item is-active" data-assemble-wave>Fall 2026</button>
+          <button type="button" class="ar-assemble__rail-item" data-assemble-wave>STEM cart</button>
+          <button type="button" class="ar-assemble__rail-item" data-assemble-wave>Loaners</button>
+          <div class="ar-assemble__meter" aria-hidden="true">
+            <span class="ar-assemble__meter-fill" data-assemble-meter></span>
+          </div>
+        </aside>
+
+        <div class="ar-assemble__main">
+          <div class="ar-assemble__heading">
+            <div>
+              <p class="ar-assemble__eyebrow">{title}</p>
+              <h3 class="ar-assemble__title">
+                <span data-assemble-count>0</span>
+                <span class="ar-assemble__title-rest"> devices in this wave</span>
+              </h3>
+            </div>
+            <button type="button" class="ar-assemble__replay ar-magnetic" data-assemble-replay aria-label="Replay assemble animation">
+              Replay
+            </button>
+          </div>
+
+          <ul class="ar-assemble__list" data-assemble-list>
+            {
+              devices.map((device, index) => (
+                <li
+                  class="ar-assemble__row"
+                  data-assemble-row
+                  data-status={device.status}
+                  style={`--ar-assemble-i: ${index}`}
+                >
+                  <span class="ar-assemble__check" aria-hidden="true"></span>
+                  <span class="ar-assemble__device">
+                    <strong>{device.name}</strong>
+                    <span>{device.model}</span>
+                  </span>
+                  <span class="ar-assemble__tag" data-assemble-tag>{device.tag}</span>
+                  <span class="ar-assemble__status">
+                    <span class="ar-pulse-dot ar-pulse-dot--sm" aria-hidden="true"></span>
+                    <span data-assemble-status-label>Waiting</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="ar-assemble__toast" data-assemble-toast hidden>
+            <span class="ar-pulse-dot" aria-hidden="true"></span>
+            <span data-assemble-toast-text>Policy pack applied</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+  <div class="ar-assemble__base" aria-hidden="true"></div>
+</div>

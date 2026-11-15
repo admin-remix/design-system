@@ -264,6 +264,348 @@ export function initMagnetic(root: ParentNode = document): () => void {
   return () => cleanups.forEach((fn) => fn());
 }
 
+export function initCursorGlow(root: ParentNode = document): () => void {
+  if (reduceMotion() || coarsePointer()) return () => undefined;
+  const hosts = [...root.querySelectorAll<HTMLElement>('[data-cursor-glow], .ar-cursor-glow')];
+  // Also allow a parent stage marked data-cursor-stage
+  const stages = [...root.querySelectorAll<HTMLElement>('[data-cursor-stage]')];
+  const targets = stages.length ? stages : hosts.length ? hosts.map((h) => h.parentElement).filter(Boolean) as HTMLElement[] : [];
+  if (!targets.length && !hosts.length) return () => undefined;
+
+  const cleanups: Array<() => void> = [];
+  const apply = (el: HTMLElement, x: number, y: number, active: boolean) => {
+    const rect = el.getBoundingClientRect();
+    const px = x - rect.left;
+    const py = y - rect.top;
+    const xPct = rect.width ? (px / rect.width) * 100 : 50;
+    const yPct = rect.height ? (py / rect.height) * 100 : 50;
+    el.style.setProperty('--ar-pointer-x', `${px.toFixed(1)}px`);
+    el.style.setProperty('--ar-pointer-y', `${py.toFixed(1)}px`);
+    el.style.setProperty('--ar-pointer-x-pct', `${xPct.toFixed(2)}`);
+    el.style.setProperty('--ar-pointer-y-pct', `${yPct.toFixed(2)}`);
+    el.classList.toggle('is-pointer-active', active);
+    el.querySelectorAll<HTMLElement>('[data-cursor-glow], .ar-cursor-glow').forEach((glow) => {
+      glow.classList.toggle('is-active', active);
+      glow.style.setProperty('--ar-pointer-x', `${px.toFixed(1)}px`);
+      glow.style.setProperty('--ar-pointer-y', `${py.toFixed(1)}px`);
+      glow.style.setProperty('--ar-pointer-x-pct', `${xPct.toFixed(2)}`);
+      glow.style.setProperty('--ar-pointer-y-pct', `${yPct.toFixed(2)}`);
+    });
+  };
+
+  for (const el of targets.length ? targets : hosts) {
+    const onMove = (event: PointerEvent) => apply(el, event.clientX, event.clientY, true);
+    const onLeave = () => el.classList.remove('is-pointer-active');
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerleave', onLeave);
+    cleanups.push(() => {
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerleave', onLeave);
+    });
+  }
+  return () => cleanups.forEach((fn) => fn());
+}
+
+export function initParallax(root: ParentNode = document): () => void {
+  if (reduceMotion()) return () => undefined;
+  const nodes = [...root.querySelectorAll<HTMLElement>('[data-parallax]')];
+  if (!nodes.length) return () => undefined;
+
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const vh = window.innerHeight || 1;
+    for (const el of nodes) {
+      const speed = Number(el.dataset.parallaxSpeed ?? 0.15);
+      const rect = el.getBoundingClientRect();
+      const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+      el.style.transform = `translate3d(0, ${(progress * speed * -80).toFixed(2)}px, 0)`;
+    }
+  };
+  const onScroll = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  return () => {
+    if (frame) cancelAnimationFrame(frame);
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
+  };
+}
+
+export function initScrollStory(root: ParentNode = document): () => void {
+  const stories = [...root.querySelectorAll<HTMLElement>('[data-scroll-story], .ar-scroll-story')];
+  if (!stories.length) return () => undefined;
+  if (typeof IntersectionObserver === 'undefined') return () => undefined;
+
+  const cleanups: Array<() => void> = [];
+  for (const story of stories) {
+    const steps = [...story.querySelectorAll<HTMLElement>('[data-story-step]')];
+    const fragments = [...story.querySelectorAll<HTMLElement>('[data-story-fragment]')];
+    const links = [...story.querySelectorAll<HTMLElement>('[data-story-link]')];
+
+    const activate = (id: string | null | undefined) => {
+      if (!id) return;
+      let activeIndex = -1;
+      steps.forEach((step, index) => {
+        const on = step.dataset.storyStep === id;
+        step.classList.toggle('is-active', on);
+        step.toggleAttribute('data-active', on);
+        if (on) activeIndex = index;
+      });
+      fragments.forEach((frag, index) => {
+        const on = frag.dataset.storyFragment === id;
+        const connected = activeIndex >= 0 && index <= activeIndex;
+        frag.classList.toggle('is-active', on);
+        frag.classList.toggle('is-connected', connected);
+        frag.toggleAttribute('data-active', on);
+        frag.toggleAttribute('data-connected', connected);
+      });
+      links.forEach((link, index) => {
+        link.classList.toggle('is-on', activeIndex > index);
+      });
+    };
+
+    if (reduceMotion()) {
+      activate(steps[steps.length - 1]?.dataset.storyStep);
+      continue;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        activate((visible[0]?.target as HTMLElement | undefined)?.dataset.storyStep);
+      },
+      { rootMargin: '-20% 0px -35% 0px', threshold: [0.3, 0.55, 0.8] },
+    );
+    steps.forEach((step) => observer.observe(step));
+    activate(steps[0]?.dataset.storyStep);
+    cleanups.push(() => observer.disconnect());
+  }
+  return () => cleanups.forEach((fn) => fn());
+}
+
+export function initLiveChart(root: ParentNode = document): () => void {
+  const charts = [...root.querySelectorAll<HTMLElement>('[data-live-chart], .ar-live-chart')];
+  if (!charts.length) return () => undefined;
+  const cleanups: Array<() => void> = [];
+
+  for (const chart of charts) {
+    const line = chart.querySelector<SVGPathElement>('[data-chart-line]');
+    const bars = [...chart.querySelectorAll<HTMLElement>('[data-chart-bar]')];
+    const paint = () => {
+      chart.classList.add('is-drawn');
+      if (line) {
+        const length = line.getTotalLength?.() ?? 800;
+        line.style.strokeDasharray = `${length}`;
+        line.style.strokeDashoffset = reduceMotion() ? '0' : `${length}`;
+        requestAnimationFrame(() => {
+          line.style.transition = reduceMotion() ? 'none' : 'stroke-dashoffset 1.4s var(--ar-ease-out)';
+          line.style.strokeDashoffset = '0';
+        });
+      }
+      bars.forEach((bar) => bar.classList.add('is-grown'));
+    };
+
+    if (reduceMotion() || typeof IntersectionObserver === 'undefined') {
+      paint();
+      continue;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          paint();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(chart);
+    cleanups.push(() => observer.disconnect());
+  }
+  return () => cleanups.forEach((fn) => fn());
+}
+
+export function initTyping(root: ParentNode = document): () => void {
+  const nodes = [...root.querySelectorAll<HTMLElement>('[data-typing]')];
+  if (!nodes.length) return () => undefined;
+  const cleanups: Array<() => void> = [];
+  const timers = new Set<number>();
+
+  for (const el of nodes) {
+    const full = el.dataset.typingText ?? el.textContent ?? '';
+    const loop = el.dataset.typingLoop !== undefined;
+    if (reduceMotion()) {
+      el.textContent = full;
+      continue;
+    }
+    let i = 0;
+    let deleting = false;
+    const tick = () => {
+      if (!deleting) {
+        i += 1;
+        el.textContent = full.slice(0, i);
+        if (i >= full.length) {
+          if (!loop) return;
+          deleting = true;
+          const id = window.setTimeout(tick, 1400);
+          timers.add(id);
+          return;
+        }
+      } else {
+        i -= 1;
+        el.textContent = full.slice(0, Math.max(i, 0));
+        if (i <= 0) deleting = false;
+      }
+      const id = window.setTimeout(tick, deleting ? 28 : 42);
+      timers.add(id);
+    };
+    el.textContent = '';
+    const start = window.setTimeout(tick, 400);
+    timers.add(start);
+  }
+
+  cleanups.push(() => timers.forEach((id) => window.clearTimeout(id)));
+  return () => cleanups.forEach((fn) => fn());
+}
+
+export function initAssembleConsole(root: ParentNode = document): () => void {
+  const consoles = [...root.querySelectorAll<HTMLElement>('[data-assemble-console]')];
+  if (!consoles.length) return () => undefined;
+
+  const reduced = reduceMotion();
+  const cleanups: Array<() => void> = [];
+  const timers = new Set<number>();
+
+  const wait = (ms: number) =>
+    new Promise<void>((resolve) => {
+      if (reduced) {
+        resolve();
+        return;
+      }
+      const id = window.setTimeout(() => {
+        timers.delete(id);
+        resolve();
+      }, ms);
+      timers.add(id);
+    });
+
+  for (const panel of consoles) {
+    const rows = [...panel.querySelectorAll<HTMLElement>('[data-assemble-row]')];
+    const countEl = panel.querySelector<HTMLElement>('[data-assemble-count]');
+    const meter = panel.querySelector<HTMLElement>('[data-assemble-meter]');
+    const toast = panel.querySelector<HTMLElement>('[data-assemble-toast]');
+    const toastText = panel.querySelector<HTMLElement>('[data-assemble-toast-text]');
+    const replay = panel.querySelector<HTMLButtonElement>('[data-assemble-replay]');
+    const waves = [...panel.querySelectorAll<HTMLElement>('[data-assemble-wave]')];
+    let running = false;
+
+    const setCount = (n: number) => {
+      if (countEl) countEl.textContent = String(n);
+      if (meter) meter.style.width = `${Math.round((n / Math.max(rows.length, 1)) * 100)}%`;
+    };
+
+    const reset = () => {
+      setCount(0);
+      for (const row of rows) {
+        row.classList.remove('is-in');
+        row.dataset.status = 'pending';
+        const tag = row.querySelector<HTMLElement>('[data-assemble-tag]');
+        const label = row.querySelector<HTMLElement>('[data-assemble-status-label]');
+        tag?.classList.remove('is-on');
+        if (label) label.textContent = 'Waiting';
+      }
+      if (toast) toast.hidden = true;
+    };
+
+    const run = async () => {
+      if (running) return;
+      running = true;
+      reset();
+
+      if (reduced) {
+        for (const [i, row] of rows.entries()) {
+          row.classList.add('is-in');
+          row.dataset.status = 'ready';
+          row.querySelector<HTMLElement>('[data-assemble-tag]')?.classList.add('is-on');
+          const label = row.querySelector<HTMLElement>('[data-assemble-status-label]');
+          if (label) label.textContent = 'Ready';
+          setCount(i + 1);
+        }
+        if (toast && toastText) {
+          toastText.textContent = 'All devices tagged';
+          toast.hidden = false;
+        }
+        running = false;
+        return;
+      }
+
+      for (const [i, row] of rows.entries()) {
+        row.classList.add('is-in');
+        await wait(90 + i * 40);
+        row.dataset.status = 'syncing';
+        const label = row.querySelector<HTMLElement>('[data-assemble-status-label]');
+        if (label) label.textContent = 'Syncing';
+        await wait(280);
+        row.dataset.status = 'ready';
+        if (label) label.textContent = 'Ready';
+        row.querySelector<HTMLElement>('[data-assemble-tag]')?.classList.add('is-on');
+        setCount(i + 1);
+        if (toast && toastText) {
+          toastText.textContent = i === rows.length - 1 ? 'Wave ready · policy applied' : `Tagged ${row.querySelector('strong')?.textContent ?? 'device'}`;
+          toast.hidden = false;
+        }
+        await wait(120);
+      }
+      running = false;
+    };
+
+    const onReplay = () => {
+      void run();
+    };
+    replay?.addEventListener('click', onReplay);
+    cleanups.push(() => replay?.removeEventListener('click', onReplay));
+
+    for (const wave of waves) {
+      const onWave = () => {
+        waves.forEach((w) => w.classList.toggle('is-active', w === wave));
+        void run();
+      };
+      wave.addEventListener('click', onWave);
+      cleanups.push(() => wave.removeEventListener('click', onWave));
+    }
+
+    if (reduced || typeof IntersectionObserver === 'undefined') {
+      void run();
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            void run();
+            observer.disconnect();
+          }
+        },
+        { threshold: 0.35 },
+      );
+      observer.observe(panel);
+      cleanups.push(() => observer.disconnect());
+    }
+  }
+
+  return () => {
+    timers.forEach((id) => window.clearTimeout(id));
+    timers.clear();
+    cleanups.forEach((fn) => fn());
+  };
+}
+
 /** Boot all Harbor motion helpers once on the page. */
 export function initHarborMotion(root: ParentNode = document): () => void {
   const stopReveal = initReveal(root);
@@ -272,6 +614,12 @@ export function initHarborMotion(root: ParentNode = document): () => void {
   const stopVideos = initProductVideos(root);
   const stopTour = initProductTour(root);
   const stopTilt = initTilt(root);
+  const stopAssemble = initAssembleConsole(root);
+  const stopCursor = initCursorGlow(root);
+  const stopParallax = initParallax(root);
+  const stopStory = initScrollStory(root);
+  const stopChart = initLiveChart(root);
+  const stopTyping = initTyping(root);
   return () => {
     stopReveal();
     stopCounters();
@@ -279,5 +627,11 @@ export function initHarborMotion(root: ParentNode = document): () => void {
     stopVideos();
     stopTour();
     stopTilt();
+    stopAssemble();
+    stopCursor();
+    stopParallax();
+    stopStory();
+    stopChart();
+    stopTyping();
   };
 }

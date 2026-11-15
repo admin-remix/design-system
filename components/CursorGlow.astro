@@ -1,0 +1,12 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['ar-cursor-glow', className]} data-cursor-glow aria-hidden="true">
+  <div class="ar-cursor-glow__blob"></div>
+  <div class="ar-cursor-glow__spark"></div>
+</div>

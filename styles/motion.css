@@ -119,3 +119,115 @@
   font-family: var(--ar-font-mono);
   letter-spacing: -0.02em;
 }
+
+/* Cursor-reactive glow */
+.ar-cursor-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ar-cursor-glow__blob {
+  position: absolute;
+  width: min(55vw, 520px);
+  height: min(55vw, 520px);
+  left: var(--ar-pointer-x, 50%);
+  top: var(--ar-pointer-y, 40%);
+  translate: -50% -50%;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, color-mix(in oklab, var(--ar-accent) 45%, transparent) 0%, transparent 68%),
+    radial-gradient(circle at 70% 30%, color-mix(in oklab, var(--ar-product-assetremix) 35%, transparent), transparent 60%);
+  opacity: 0.35;
+  filter: blur(8px);
+  transition: opacity var(--ar-duration-base) var(--ar-ease-out);
+  will-change: left, top;
+}
+
+.ar-cursor-glow.is-active .ar-cursor-glow__blob,
+.is-pointer-active > .ar-cursor-glow .ar-cursor-glow__blob {
+  opacity: 0.75;
+}
+
+.ar-cursor-glow__spark {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  left: var(--ar-pointer-x, 50%);
+  top: var(--ar-pointer-y, 40%);
+  translate: -50% -50%;
+  border-radius: 999px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--ar-product-mes) 50%, transparent), transparent 70%);
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.ar-cursor-glow.is-active .ar-cursor-glow__spark {
+  opacity: 0.55;
+}
+
+/* Pulse / live dots */
+.ar-pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ar-success);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--ar-success) 55%, transparent);
+  animation: ar-pulse-dot 1.8s var(--ar-ease-in-out) infinite;
+}
+
+.ar-pulse-dot--sm {
+  width: 6px;
+  height: 6px;
+}
+
+.ar-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: var(--ar-radius-full);
+  border: 1px solid color-mix(in oklab, var(--ar-border) 80%, transparent);
+  background: color-mix(in oklab, var(--ar-surface) 80%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: var(--ar-text-xs);
+  font-weight: 650;
+  color: var(--ar-text);
+}
+
+.ar-status-chip--live .ar-pulse-dot { background: var(--ar-accent); }
+.ar-status-chip--warn .ar-pulse-dot { background: var(--ar-warning); }
+
+.ar-typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--ar-accent);
+  vertical-align: text-bottom;
+  animation: ar-caret 1s steps(1) infinite;
+}
+
+@keyframes ar-pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 0%, transparent); transform: scale(1); }
+  50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--ar-success) 18%, transparent); transform: scale(1.05); }
+}
+
+@keyframes ar-caret {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-cursor-glow__blob,
+  .ar-cursor-glow__spark,
+  .ar-pulse-dot,
+  .ar-typing-caret {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

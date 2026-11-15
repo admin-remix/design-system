@@ -2,12 +2,18 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  initAssembleConsole,
   initCounters,
+  initCursorGlow,
   initHarborMotion,
+  initLiveChart,
+  initParallax,
   initProductTour,
   initProductVideos,
   initReveal,
+  initScrollStory,
   initTilt,
+  initTyping,
 } from '../src/motion';
 
 function stubMatchMedia(reduced: boolean) {
@@ -66,5 +72,39 @@ describe('motion helpers', () => {
     expect(() => initProductVideos()).not.toThrow();
     expect(() => initProductTour()).not.toThrow();
     expect(() => initTilt()).not.toThrow();
+  });
+
+  it('exposes craft motion helpers', () => {
+    for (const fn of [
+      initAssembleConsole,
+      initCursorGlow,
+      initParallax,
+      initScrollStory,
+      initLiveChart,
+      initTyping,
+    ]) {
+      expect(typeof fn).toBe('function');
+      expect(() => fn()).not.toThrow();
+    }
+  });
+
+  it('assembles console rows immediately under reduced motion', () => {
+    stubMatchMedia(true);
+    document.body.innerHTML = `
+      <div data-assemble-console>
+        <span data-assemble-count>0</span>
+        <ul>
+          <li data-assemble-row data-status="pending">
+            <strong>Cart A</strong>
+            <span data-assemble-tag>Grade 6</span>
+            <span data-assemble-status-label>Waiting</span>
+          </li>
+        </ul>
+      </div>`;
+    initAssembleConsole();
+    const row = document.querySelector('[data-assemble-row]');
+    expect(row?.classList.contains('is-in')).toBe(true);
+    expect(row?.getAttribute('data-status')).toBe('ready');
+    expect(document.querySelector('[data-assemble-count]')?.textContent).toBe('1');
   });
 });
