@@ -69,8 +69,8 @@ body {
 .ar-hero--magic::after {
   content: '';
   position: absolute;
-  left: -5%;
-  right: -5%;
+  left: 0;
+  right: 0;
   bottom: -1px;
   height: 72px;
   background: var(--ar-bg);
@@ -79,33 +79,23 @@ body {
   pointer-events: none;
 }
 
-.ar-hero--magic .ar-hero__grid {
-  position: relative;
-  z-index: 3;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-}
-
 .ar-hero--magic .ar-hero__inner {
-  max-width: 34rem;
   gap: var(--ar-space-6);
 }
 
 .ar-hero--magic .ar-hero__title {
-  font-size: clamp(3.25rem, 2.1rem + 4.2vw, 5.75rem);
   line-height: 0.98;
   letter-spacing: -0.055em;
   font-weight: 680;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .ar-hero--magic .ar-hero__lede {
-  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.35rem);
   line-height: 1.55;
   color: var(--ar-text);
   font-weight: 500;
-  max-width: 36ch;
+  max-width: min(36ch, 100%);
 }
 
 [data-theme='light'] .ar-hero--magic .ar-hero__lede,
@@ -118,25 +108,6 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ar-space-3);
-}
-
-.ar-hero__stage--magic {
-  position: relative;
-  min-height: 420px;
-  padding: 1.5rem 0.5rem 2rem;
-  perspective: 1600px;
-}
-
-.ar-hero__stage--magic .ar-assemble {
-  width: min(100%, 540px);
-  margin-inline: auto;
-  transform: rotateZ(-2deg) rotateY(-10deg) rotateX(8deg) translate3d(4%, 0, 0);
-  transform-style: preserve-3d;
-  transition: transform 0.6s var(--ar-ease-out);
-}
-
-.ar-hero__stage--magic:hover .ar-assemble {
-  transform: rotateZ(-1deg) rotateY(-4deg) rotateX(4deg) translate3d(2%, -6px, 0);
 }
 
 .ar-hero__stage--magic .ar-float-card {
@@ -273,18 +244,6 @@ body {
 }
 
 @media (max-width: 900px) {
-  .ar-hero--magic .ar-hero__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .ar-hero__stage--magic .ar-assemble {
-    transform: none;
-  }
-
-  .ar-hero__stage--magic:hover .ar-assemble {
-    transform: translateY(-4px);
-  }
-
   .harbor-ribbon {
     grid-template-columns: 1fr;
   }
@@ -292,10 +251,14 @@ body {
   .ar-price--featured {
     transform: none;
   }
+
+  .ar-hero__stage--magic {
+    min-height: 0;
+    padding: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ar-hero__stage--magic .ar-assemble,
   .harbor-ribbon__panel img {
     transition: none !important;
     transform: none !important;

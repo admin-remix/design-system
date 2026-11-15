@@ -83,8 +83,9 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.ts",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "lint": "tsc --noEmit -p tsconfig.json",
-    "build": "npm run tokens && npm run lint && npm test",
+    "build": "npm run tokens && npm run lint && npm test && npm run test:e2e",
     "showcase": "npm run build --prefix showcase",
     "showcase:dev": "npm run dev --prefix showcase",
     "vendor:pstack": "bash scripts/vendor-pstack.sh"
@@ -117,6 +118,7 @@
     }
   },
   "devDependencies": {
+    "@playwright/test": "^1.56.1",
     "@types/jsdom": "^30.0.0",
     "astro": "^7.4.11",
     "jsdom": "^31.0.1",

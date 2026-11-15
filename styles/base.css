@@ -128,8 +128,20 @@ samp {
   border: 0;
 }
 
-/* The header wraps onto a second row below 720px. */
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 @media (max-width: 720px) {
+  :root {
+    --ar-gutter: 1.25rem; /* 20px mobile page gutter */
+  }
+
   html {
     scroll-padding-top: calc(var(--ar-header-height) + var(--ar-space-12));
   }

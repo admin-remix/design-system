@@ -4,6 +4,7 @@ export default getViteConfig(
   {
     test: {
       include: ['tests/**/*.test.ts'],
+      exclude: ['tests/e2e/**', 'node_modules/**'],
     },
   },
   { logLevel: 'error' },
