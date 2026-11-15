@@ -1,0 +1,51 @@
+---
+import '@adminremix/design-system/styles.css';
+import { resolveMode } from '@adminremix/design-system/theme';
+
+const mode = resolveMode(Astro.url.searchParams);
+const otherThemeHref = mode === 'dark' ? '/' : '/?theme=dark';
+const otherThemeLabel = mode === 'dark' ? 'Light mode' : 'Dark mode';
+---
+
+<!doctype html>
+<html lang="en" data-theme={mode} data-accent="adminremix">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbor · AdminRemix design system</title>
+    <meta
+      name="description"
+      content="Harbor component showcase for @adminremix/design-system."
+    />
+    <script>
+      import '@adminremix/design-system/web';
+      import { resolveMode } from '@adminremix/design-system/theme';
+      document.documentElement.dataset.theme = resolveMode(new URLSearchParams(location.search));
+    </script>
+  </head>
+  <body>
+    <a class="ar-skip" href="#main">Skip to content</a>
+    <header class="ar-header">
+      <div class="ar-container ar-header__inner">
+        <a class="ar-brand" href="/">
+          <span class="ar-brand__mark" aria-hidden="true">H</span>
+          <span class="ar-brand__text">
+            <span class="ar-brand__name">Harbor</span>
+            <span class="ar-brand__sub">AdminRemix</span>
+          </span>
+        </a>
+        <nav class="ar-nav" aria-label="Showcase">
+          <a href="#components">Components</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="ar-header__actions">
+          <a class="ar-link" href={otherThemeHref}>{otherThemeLabel}</a>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>

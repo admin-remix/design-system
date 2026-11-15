@@ -5,25 +5,25 @@
   --ar-font-display: 'Geist Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --ar-font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
   --ar-text-xs: 0.75rem;
-  --ar-leading-xs: 1.1rem;
+  --ar-leading-xs: 1.125rem;
   --ar-text-sm: 0.875rem;
-  --ar-leading-sm: 1.35rem;
+  --ar-leading-sm: 1.375rem;
   --ar-text-base: 1rem;
-  --ar-leading-base: 1.6rem;
+  --ar-leading-base: 1.625rem;
   --ar-text-lg: 1.125rem;
   --ar-leading-lg: 1.75rem;
   --ar-text-xl: 1.25rem;
-  --ar-leading-xl: 1.8rem;
+  --ar-leading-xl: 1.875rem;
   --ar-text-2xl: 1.5rem;
   --ar-leading-2xl: 2rem;
   --ar-text-3xl: 1.875rem;
-  --ar-leading-3xl: 2.3rem;
-  --ar-text-4xl: clamp(2.125rem, 1.6rem + 2vw, 2.75rem);
-  --ar-leading-4xl: 1.1;
-  --ar-text-5xl: clamp(2.5rem, 1.7rem + 3.4vw, 4rem);
-  --ar-leading-5xl: 1.05;
-  --ar-tracking-tight: -0.022em;
-  --ar-tracking-wide: 0.06em;
+  --ar-leading-3xl: 2.25rem;
+  --ar-text-4xl: clamp(2rem, 1.55rem + 1.8vw, 2.625rem);
+  --ar-leading-4xl: 1.12;
+  --ar-text-5xl: clamp(2.375rem, 1.65rem + 2.8vw, 3.5rem);
+  --ar-leading-5xl: 1.08;
+  --ar-tracking-tight: -0.03em;
+  --ar-tracking-wide: 0.04em;
   --ar-space-0: 0;
   --ar-space-1: 0.25rem;
   --ar-space-2: 0.5rem;
@@ -37,22 +37,23 @@
   --ar-space-16: 4rem;
   --ar-space-20: 5rem;
   --ar-space-24: 6rem;
+  --ar-space-32: 8rem;
   --ar-radius-xs: 4px;
   --ar-radius-sm: 6px;
   --ar-radius-md: 8px;
-  --ar-radius-lg: 12px;
-  --ar-radius-xl: 16px;
-  --ar-radius-2xl: 24px;
+  --ar-radius-lg: 10px;
+  --ar-radius-xl: 14px;
+  --ar-radius-2xl: 20px;
   --ar-radius-full: 9999px;
-  --ar-duration-fast: 120ms;
-  --ar-duration-base: 180ms;
-  --ar-duration-slow: 280ms;
-  --ar-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ar-duration-fast: 100ms;
+  --ar-duration-base: 160ms;
+  --ar-duration-slow: 240ms;
+  --ar-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ar-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ar-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ar-container: 1200px;
-  --ar-container-narrow: 880px;
-  --ar-header-height: 64px;
+  --ar-ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --ar-container: 1120px;
+  --ar-container-narrow: 720px;
+  --ar-header-height: 60px;
 }
 
 :root,
@@ -140,10 +141,10 @@
   --ar-info-border: #bbd2fc;
   --ar-glow-a: #f46d1f29;
   --ar-glow-b: #0d94881f;
-  --ar-shadow-xs: 0 1px 2px #0b1a300f;
-  --ar-shadow-sm: 0 1px 2px #0b1a300d, 0 2px 6px #0b1a300d;
-  --ar-shadow-md: 0 2px 4px #0b1a300a, 0 8px 24px #0b1a3014;
-  --ar-shadow-lg: 0 4px 8px #0b1a300a, 0 24px 48px #0b1a301f;
+  --ar-shadow-xs: 0 1px 2px #0b1a300d;
+  --ar-shadow-sm: 0 1px 2px #0b1a300a, 0 4px 10px #0b1a300a;
+  --ar-shadow-md: 0 2px 4px #0b1a3008, 0 10px 28px #0b1a300f;
+  --ar-shadow-lg: 0 4px 10px #0b1a3008, 0 22px 48px #0b1a3014;
 }
 
 [data-theme='dark'] {
@@ -230,10 +231,10 @@
   --ar-info-border: #2a457d;
   --ar-glow-a: #f46d1f38;
   --ar-glow-b: #0d948829;
-  --ar-shadow-xs: 0 1px 2px #0000003d;
-  --ar-shadow-sm: 0 1px 2px #00000033, 0 2px 6px #00000033;
-  --ar-shadow-md: 0 2px 4px #00000029, 0 8px 24px #00000052;
-  --ar-shadow-lg: 0 4px 8px #00000029, 0 24px 48px #0000007a;
+  --ar-shadow-xs: 0 1px 2px #00000033;
+  --ar-shadow-sm: 0 1px 2px #00000029, 0 4px 10px #00000029;
+  --ar-shadow-md: 0 2px 4px #0000001f, 0 10px 28px #0000003d;
+  --ar-shadow-lg: 0 4px 10px #0000001f, 0 22px 48px #00000052;
 }
 
 :root,

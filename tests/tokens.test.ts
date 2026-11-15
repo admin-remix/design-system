@@ -51,15 +51,28 @@ describe('design tokens', () => {
 
   it('imports nothing outside the package', () => {
     const packageRoot = fileURLToPath(new URL('..', import.meta.url));
-    const allowed = (source: string) =>
-      source.startsWith('node:') ||
-      source.startsWith('astro') ||
-      source.startsWith('@fontsource-variable/') ||
-      source === 'vitest';
+    const allowed = (source: string, file: string) => {
+      if (
+        source.startsWith('node:') ||
+        source.startsWith('astro') ||
+        source.startsWith('@fontsource-variable/') ||
+        source === 'vitest' ||
+        source === 'jsdom' ||
+        source.startsWith('@types/')
+      ) {
+        return true;
+      }
+      // UI SDK stays internal to sealed adapters and the styles bridge.
+      if (source.startsWith('@ui-sdk/')) {
+        const rel = relative(packageRoot, file).replaceAll('\\', '/');
+        return /^(web|vue|styles|tests)\//.test(rel);
+      }
+      return false;
+    };
     const files: string[] = [];
     const walk = (dir: string) => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
-        if (entry.name === 'node_modules') continue;
+        if (entry.name === 'node_modules' || entry.name === 'showcase' || entry.name === '.agents' || entry.name === '.cursor') continue;
         const path = resolve(dir, entry.name);
         if (entry.isDirectory()) walk(path);
         else if (/\.(astro|css|js|mjs|ts)$/.test(entry.name)) files.push(path);
@@ -74,7 +87,7 @@ describe('design tokens', () => {
           const rel = relative(packageRoot, resolve(dirname(file), source));
           return rel.startsWith('..') ? [`${relative(packageRoot, file)} -> ${source}`] : [];
         }
-        return allowed(source) ? [] : [`${relative(packageRoot, file)} -> ${source}`];
+        return allowed(source, file) ? [] : [`${relative(packageRoot, file)} -> ${source}`];
       }),
     );
     expect(outside).toEqual([]);

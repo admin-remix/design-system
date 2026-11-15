@@ -1,0 +1,317 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base>
+  <section class="ar-hero">
+    <div class="ar-container ar-hero__inner">
+      <p class="ar-eyebrow">AdminRemix design system</p>
+      <h1 class="ar-hero__title">Harbor</h1>
+      <p class="ar-hero__lede">
+        A modern, agent-ready visual layer for AdminRemix sites. Navy ink, signal orange, and calm
+        neutrals — with keyboard-true interactive parts underneath.
+      </p>
+      <div class="ar-hero__actions">
+        <ar-button>
+          <button type="button">Browse components</button>
+        </ar-button>
+        <a class="ar-btn ar-btn--secondary" href="https://github.com/admin-remix/design-system">View source</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section" id="components">
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head">
+        <h2>Buttons and links</h2>
+        <p>Primary actions use the accent. Secondary and ghost stay quiet.</p>
+      </div>
+      <div class="ar-btn-row">
+        <ar-button><button type="button">Primary action</button></ar-button>
+        <ar-button class="ar-button--secondary"><button type="button" class="ar-button--secondary">Secondary</button></ar-button>
+        <ar-button class="ar-button--ghost"><button type="button" class="ar-button--ghost">Ghost</button></ar-button>
+        <a class="ar-link" href="#faq">Jump to FAQ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section" style="background: var(--ar-bg-subtle)">
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head">
+        <h2>Forms</h2>
+        <p>Fields, inputs, and selects stay named for people and agents.</p>
+      </div>
+      <div class="ar-stack" style="max-width: 28rem">
+        <ar-field name="district">
+          <ar-field-label>District name</ar-field-label>
+          <ar-input><input autocomplete="organization" placeholder="North Shore USD" /></ar-input>
+          <ar-field-description>Shown on reminder emails.</ar-field-description>
+        </ar-field>
+        <ar-select>
+          <ar-select-label>Default tool</ar-select-label>
+          <ar-select-trigger>
+            <button type="button"><ar-select-value>Choose a tool</ar-select-value></button>
+          </ar-select-trigger>
+          <ar-select-content hidden>
+            <ar-select-list>
+              <ar-select-item value="aue">Chromebook AUE</ar-select-item>
+              <ar-select-item value="labels">Asset tags</ar-select-item>
+              <ar-select-item value="bandwidth">Meet bandwidth</ar-select-item>
+            </ar-select-list>
+          </ar-select-content>
+        </ar-select>
+        <label style="display:flex;gap:0.75rem;align-items:center">
+          <ar-checkbox>
+            <ar-checkbox-indicator aria-hidden="true"></ar-checkbox-indicator>
+          </ar-checkbox>
+          Email me product updates
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section">
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head">
+        <h2>Tabs</h2>
+        <p>One selected panel at a time.</p>
+      </div>
+      <ar-tabs default-value="overview">
+        <ar-tabs-list aria-label="Product areas">
+          <ar-tabs-tab value="overview"><button type="button">Overview</button></ar-tabs-tab>
+          <ar-tabs-tab value="assets"><button type="button">Assets</button></ar-tabs-tab>
+          <ar-tabs-tab value="meet"><button type="button">Meet</button></ar-tabs-tab>
+        </ar-tabs-list>
+        <ar-tabs-panel value="overview">Harbor tokens and components for every AdminRemix property.</ar-tabs-panel>
+        <ar-tabs-panel value="assets" hidden>AssetRemix consumes the Vue adapter.</ar-tabs-panel>
+        <ar-tabs-panel value="meet" hidden>Meet Enhancement Suite uses the same accent system.</ar-tabs-panel>
+      </ar-tabs>
+    </div>
+  </section>
+
+  <section class="ar-section" id="faq" style="background: var(--ar-bg-subtle)">
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head">
+        <h2>FAQ</h2>
+        <p>Accordion built on Harbor web components.</p>
+      </div>
+      <ar-accordion default-value="consume" aria-label="Harbor FAQ">
+        <ar-accordion-item value="consume">
+          <ar-accordion-header>
+            <h3>
+              <ar-accordion-trigger>
+                <button type="button">How should sites consume Harbor?</button>
+              </ar-accordion-trigger>
+            </h3>
+          </ar-accordion-header>
+          <ar-accordion-panel>
+            Import only from <code>@adminremix/design-system</code>. Marketing sites load
+            <code>styles.css</code> and <code>web</code>. Vue apps import from <code>vue</code>.
+          </ar-accordion-panel>
+        </ar-accordion-item>
+        <ar-accordion-item value="agents">
+          <ar-accordion-header>
+            <h3>
+              <ar-accordion-trigger>
+                <button type="button">Why agent-ready controls?</button>
+              </ar-accordion-trigger>
+            </h3>
+          </ar-accordion-header>
+          <ar-accordion-panel hidden>
+            AI agents need stable names, roles, and keyboard behavior. Harbor interactive parts expose
+            those through UI SDK under the sealed API.
+          </ar-accordion-panel>
+        </ar-accordion-item>
+        <ar-accordion-item value="theme">
+          <ar-accordion-header>
+            <h3>
+              <ar-accordion-trigger>
+                <button type="button">Does dark mode ship?</button>
+              </ar-accordion-trigger>
+            </h3>
+          </ar-accordion-header>
+          <ar-accordion-panel hidden>
+            Yes. Set <code>data-theme="dark"</code> or open <code>?theme=dark</code> for review links.
+          </ar-accordion-panel>
+        </ar-accordion-item>
+      </ar-accordion>
+    </div>
+  </section>
+
+  <section class="ar-section">
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head">
+        <h2>Dialog and popover</h2>
+        <p>Focus trapping and dismissal stay in the behavior layer.</p>
+      </div>
+      <div class="ar-btn-row">
+        <ar-dialog>
+          <ar-dialog-trigger><button type="button">Open dialog</button></ar-dialog-trigger>
+          <ar-dialog-backdrop hidden></ar-dialog-backdrop>
+          <ar-dialog-content hidden>
+            <ar-dialog-title>Confirm rollout</ar-dialog-title>
+            <ar-dialog-description>Publish Harbor tokens to the marketing site.</ar-dialog-description>
+            <ar-dialog-close><button type="button">Close dialog</button></ar-dialog-close>
+          </ar-dialog-content>
+        </ar-dialog>
+        <ar-popover>
+          <ar-popover-trigger><button type="button">Open popover</button></ar-popover-trigger>
+          <ar-popover-content hidden>
+            <ar-popover-title>Accent tip</ar-popover-title>
+            <ar-popover-description>Set data-accent on a section to switch product color.</ar-popover-description>
+            <ar-popover-close><button type="button">Close popover</button></ar-popover-close>
+          </ar-popover-content>
+        </ar-popover>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section" style="background: var(--ar-bg-subtle)">
+    <div class="ar-container">
+      <div class="ar-section-head">
+        <h2>Features</h2>
+        <p>Static layout classes for marketing grids.</p>
+      </div>
+      <div class="ar-feature-grid">
+        <article class="ar-feature">
+          <h3 class="ar-feature__title">Sealed API</h3>
+          <p class="ar-feature__body">Apps never import UI SDK. Harbor owns the upgrade surface.</p>
+        </article>
+        <article class="ar-feature">
+          <h3 class="ar-feature__title">WCAG AA</h3>
+          <p class="ar-feature__body">Token pairs are checked in light and dark before tokens.css ships.</p>
+        </article>
+        <article class="ar-feature">
+          <h3 class="ar-feature__title">Astro + Vue</h3>
+          <p class="ar-feature__body">Web Components for marketing. Vue parts for AssetRemix.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section">
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head">
+        <h2>Cards and tools</h2>
+        <p>Raised surfaces for interactive tool entries.</p>
+      </div>
+      <div class="ar-feature-grid">
+        <article class="ar-card ar-card--raised">
+          <h3 class="ar-card__title">Inventory sync</h3>
+          <p class="ar-card__body">Pull Chromebook records into AssetRemix without CSV gymnastics.</p>
+        </article>
+        <article class="ar-tool-card">
+          <div class="ar-tool-card__meta">
+            <span class="ar-badge">Free tool</span>
+            <span class="ar-badge ar-badge--accent">New</span>
+          </div>
+          <h3 class="ar-tool-card__title">Chromebook AUE</h3>
+          <p class="ar-tool-card__body">Look up auto-update expiration for a model in seconds.</p>
+          <ar-button><button type="button">Open AUE tool</button></ar-button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section" id="pricing" style="background: var(--ar-bg-subtle)">
+    <div class="ar-container">
+      <div class="ar-section-head">
+        <h2>Pricing</h2>
+        <p>Static Harbor pricing table for marketing pages.</p>
+      </div>
+      <div class="ar-pricing">
+        <article class="ar-price">
+          <p class="ar-price__name">Starter</p>
+          <p class="ar-price__amount">$0 <span>/ mo</span></p>
+          <ul class="ar-price__list">
+            <li>Free tools site</li>
+            <li>Harbor showcase</li>
+            <li>Community support</li>
+          </ul>
+          <ar-button class="ar-button--secondary"><button type="button">Start free</button></ar-button>
+        </article>
+        <article class="ar-price ar-price--featured">
+          <p class="ar-price__name">District</p>
+          <p class="ar-price__amount">$99 <span>/ mo</span></p>
+          <ul class="ar-price__list">
+            <li>AssetRemix core</li>
+            <li>Reminder workflows</li>
+            <li>Priority support</li>
+          </ul>
+          <ar-button><button type="button">Talk to sales</button></ar-button>
+        </article>
+        <article class="ar-price">
+          <p class="ar-price__name">System</p>
+          <p class="ar-price__amount">Custom</p>
+          <ul class="ar-price__list">
+            <li>SSO and roles</li>
+            <li>Dedicated success</li>
+            <li>Custom accents</li>
+          </ul>
+          <ar-button class="ar-button--secondary"><button type="button">Contact us</button></ar-button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section">
+    <div class="ar-container ar-logo-strip">
+      <p class="ar-logo-strip__label">Trusted across AdminRemix products</p>
+      <div class="ar-logo-strip__row" aria-label="Product logos">
+        <span class="ar-logo-strip__mark">AdminRemix</span>
+        <span class="ar-logo-strip__mark">AssetRemix</span>
+        <span class="ar-logo-strip__mark">Chromebook Getter</span>
+        <span class="ar-logo-strip__mark">Meet Enhancement Suite</span>
+      </div>
+      <figure class="ar-testimonial">
+        <blockquote class="ar-testimonial__quote">
+          “Harbor finally gives every property the same calm orange and navy — without fighting a new CSS kit each time.”
+        </blockquote>
+        <figcaption class="ar-testimonial__by">Design systems · AdminRemix</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ar-section">
+    <div class="ar-container">
+      <div class="ar-cta ar-cta--band" data-accent="assetremix">
+        <div class="ar-cta__copy">
+          <p class="ar-eyebrow">AssetRemix</p>
+          <h2 class="ar-cta__title">Ship the Vue app on the same tokens</h2>
+          <p class="ar-cta__body">Import <code>@adminremix/design-system/vue</code> and the shared stylesheet.</p>
+        </div>
+        <div class="ar-cta__actions">
+          <ar-button><button type="button">Read the Vue guide</button></ar-button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ar-footer">
+    <div class="ar-container">
+      <div class="ar-footer__grid">
+        <div class="ar-footer__about">
+          <a class="ar-brand" href="/">
+            <span class="ar-brand__mark" aria-hidden="true">H</span>
+            <span class="ar-brand__text">
+              <span class="ar-brand__name">Harbor</span>
+              <span class="ar-brand__sub">Design system</span>
+            </span>
+          </a>
+          <p>Visual tokens and sealed interactive parts for AdminRemix.</p>
+        </div>
+        <div>
+          <p class="ar-footer__heading">Docs</p>
+          <ul class="ar-footer__links">
+            <li><a href="https://github.com/admin-remix/design-system">Repository</a></li>
+            <li><a href="/?theme=dark">Dark preview</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ar-footer__bottom">
+        <span>© AdminRemix</span>
+        <span>UI SDK beta pinned inside this package</span>
+      </div>
+    </div>
+  </footer>
+</Base>

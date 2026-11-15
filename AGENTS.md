@@ -1,0 +1,16 @@
+# Agent notes for @adminremix/design-system
+
+## Before changing UI
+
+1. Follow the **ui-sdk** skill at `.agents/skills/ui-sdk/SKILL.md` (installed from `vercel-labs/ui`).
+2. Read `node_modules/@ui-sdk/web/docs/llms.txt` or `node_modules/@ui-sdk/vue/docs/llms.txt` for the installed version, then only the component pages you need.
+3. Read `docs/PUBLIC_API.md`. Consumers must never import `@ui-sdk/*`; every change to UI SDK or Harbor lands in this package.
+
+## Stack
+
+- **Harbor** — visual layer (`src/tokens.ts`, `styles/`, Tailwind preset).
+- **UI SDK** (`@ui-sdk/core` / `web` / `vue`, pinned exact betas) — headless behaviors. Web tags are registered as `ar-*` in `web/`. Vue parts are re-exported from `vue/`.
+
+## pstack
+
+`.cursor/rules/pstack.mdc` loads pstack. Vendored skills live under `.cursor/skills/` at the commit in `.cursor/skills/PSTACK_VERSION`.

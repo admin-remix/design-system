@@ -1,33 +1,39 @@
 # @adminremix/design-system
 
-Shared look for AdminRemix properties: the free tools site, AdminRemix and AssetRemix, Chromebook Getter, and Meet Enhancement Suite. The palette is **Harbor**: navy ink and signal orange, evolved from the AdminRemix brand, with one accent per product and a dark mode.
+Harbor is AdminRemix’s shared look: navy ink and signal orange, with one product accent and light/dark mode. This package is the **only** place apps should import for UI. Under the hood, Harbor styles sit on [UI SDK](https://ui-sdk.dev/docs) behaviors (keyboard, focus, ARIA, agent actions). **Do not import `@ui-sdk/*` from an app or site** — change UI SDK or Harbor here once, and every consumer picks it up.
 
-- `styles/` — framework-agnostic CSS. Tokens as CSS variables, a small reset, self-hosted fonts (Inter, Geist, Geist Mono), and `ar-` component classes.
-- `tailwind/preset.js` — Tailwind preset whose colors, type, spacing, radius, shadows, and motion all point at the same variables.
-- `components/` — Astro components that render the `ar-` markup.
-- `src/` — the token source (`tokens.ts`), color math (`color.ts`), and the light/dark switch (`theme.ts`).
-- `scripts/build-tokens.ts` — writes `styles/tokens.css` from `src/tokens.ts`.
+UI SDK is **beta**. This package pins exact versions (`0.1.0-beta.5`). Expect occasional breaking changes when we bump the pin.
 
-## Install
+## Why agent-ready UI
 
-The repo is private, so sites install it from a git tag. There is no registry to set up and no publish step. A release is a tag.
+AdminRemix sites should be easy for AI agents to operate, not only for people. Interactive controls ship with correct semantics and ARIA, stable roles and accessible names, keyboard support, and predictable DOM. Prefer Harbor interactive parts (`ar-button`, `ar-field`, `ar-input`, …) over bare native controls so `createAgent` can discover and drive them. See `docs/PUBLIC_API.md` and `.agents/skills/ui-sdk`.
+
+## Install (until published)
+
+Private git dependency (preferred for Coolify / CI):
 
 ```bash
 npm install "git+https://github.com/admin-remix/design-system.git#v0.1.0"
 ```
 
-That writes this to `package.json`:
-
 ```json
 "@adminremix/design-system": "git+https://github.com/admin-remix/design-system.git#v0.1.0"
 ```
 
-npm installs only the files listed in `files` in `package.json` (no tests, no `.cursor`). To upgrade, change the tag and run `npm install`.
+Local monorepo / marketing site workspace:
 
-### Access to the private repo
+```json
+"@adminremix/design-system": "workspace:*"
+```
 
-- **On a laptop:** any git login that can clone the repo works, for example `gh auth login` (which sets up the git credential helper) or an SSH key with the `git+ssh://git@github.com/admin-remix/design-system.git#v0.1.0` form.
-- **In CI or a Docker build (Coolify):** create a fine-grained token with **Contents: read** on `admin-remix/design-system` only. Pass it as a build secret, and point git at it before `npm ci`:
+or `"file:../design-system"` while developing against a sibling clone.
+
+Do **not** add `@ui-sdk/core`, `@ui-sdk/web`, or `@ui-sdk/vue` to the app — they are dependencies of this package.
+
+### Private-repo access
+
+- Laptop: `gh auth login` or SSH (`git+ssh://git@github.com/admin-remix/design-system.git#v0.1.0`).
+- CI / Coolify: fine-grained token with **Contents: read** on `admin-remix/design-system` only. Before `npm ci`:
 
 ```dockerfile
 RUN --mount=type=secret,id=gh_token \
@@ -36,84 +42,78 @@ RUN --mount=type=secret,id=gh_token \
  && git config --global --unset url."https://x-access-token:$(cat /run/secrets/gh_token)@github.com/".insteadOf
 ```
 
-  In GitHub Actions for another admin-remix repo, set the same `insteadOf` with that token stored as a repository secret. The default `GITHUB_TOKEN` cannot read other private repos.
-
-GitHub Packages was considered and not chosen. It needs a publish workflow, a scoped `.npmrc` in every consumer, and a `read:packages` token anyway, so it adds moving parts without removing the token.
-
-## Use it
-
-```css
-/* Plain CSS, any framework */
-@import '@adminremix/design-system/styles.css';
-```
-
-```css
-/* Tailwind v4 */
-@import 'tailwindcss';
-@import '@adminremix/design-system/fonts.css';
-@import '@adminremix/design-system/tokens.css' layer(base);
-@import '@adminremix/design-system/base.css' layer(base);
-@import '@adminremix/design-system/components.css' layer(components);
-@config './tailwind.config.mjs';
-```
-
-```js
-// tailwind.config.mjs (v3, or v4 through @config)
-import adminremix from '@adminremix/design-system/tailwind-preset';
-export default { presets: [adminremix], content: ['./src/**/*.{astro,html,js,ts}'] };
-```
+## Marketing site (Astro) — Web Components
 
 ```astro
 ---
-import Button from '@adminremix/design-system/components/Button.astro';
+import '@adminremix/design-system/styles.css';
 import { resolveMode } from '@adminremix/design-system/theme';
 const mode = resolveMode(Astro.url.searchParams);
 ---
-<html data-theme={mode}>
+<html data-theme={mode} data-accent="adminremix">
+  <head>
+    <script type="module">
+      import '@adminremix/design-system/web';
+    </script>
+  </head>
   <body>
-    <Button href="/signup" trailingIcon="arrow">Start free</Button>
+    <ar-accordion default-value="shipping" aria-label="Frequently asked questions">
+      <ar-accordion-item value="shipping">
+        <ar-accordion-header>
+          <h3>
+            <ar-accordion-trigger>
+              <button type="button">What are your shipping options?</button>
+            </ar-accordion-trigger>
+          </h3>
+        </ar-accordion-header>
+        <ar-accordion-panel>Standard, express, and overnight.</ar-accordion-panel>
+      </ar-accordion-item>
+    </ar-accordion>
   </body>
 </html>
 ```
 
-The CSS works anywhere. `src/*.ts` and `components/*.astro` ship as source for a bundler to compile (Astro, Vite, or anything with a TypeScript loader). Plain `node` will not import them from `node_modules`, because Node does not strip types there.
+Static layout (hero, pricing, CTA, cards, logo strip) uses Harbor CSS classes only — no custom elements required.
+
+Granular registration: `import '@adminremix/design-system/web/accordion'`.
+
+Agent bridge: `import { createAgent } from '@adminremix/design-system/web/agent'`.
+
+## AssetRemix (Vue)
+
+```ts
+import '@adminremix/design-system/styles.css'
+import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel } from '@adminremix/design-system/vue'
+```
+
+Agent bridge: `@adminremix/design-system/vue/agent`.
 
 ## Theming
 
 | Attribute | Values | Effect |
 | --- | --- | --- |
-| `data-theme` | `light`, `dark` | Mode. Works on `<html>` or any container, and nests both ways (a light card inside a dark band works). Light is the default and needs no attribute. |
-| `data-accent` | `adminremix`, `assetremix`, `chromebook-getter`, `mes` | Product accent for primary buttons, eyebrows, badges, and CTA bands inside the element. The nearest accent wins, including across a nested `data-theme`. |
+| `data-theme` | `light`, `dark` | Mode (nests). Light is default. |
+| `data-accent` | `adminremix`, `assetremix`, `chromebook-getter`, `mes` | Product accent for primary actions |
 
-`resolveMode(url.searchParams)` reads `?theme=dark` for review links. Mark those URLs `noindex`, because they are the same document restyled.
-
-## Components
-
-`SiteHeader`, `Hero`, `Button` (primary, secondary, ghost; sm, md, lg), `Input`, `Select`, `Card`, `StatGrid` and `StatTile`, `Badge`, `Alert`, `CtaBand` (inline, stacked, band), `EmailCapture`, `FaqAccordion`, `SiteFooter`, and `Icon`. Components take copy and links as props and spread extra attributes onto the root element, so apps can add analytics attributes without changing the package.
+`resolveMode(url.searchParams)` reads `?theme=dark` for review links (`noindex` those URLs).
 
 ## Develop
 
 ```bash
 npm install
-npm run tokens   # regenerate styles/tokens.css after editing src/tokens.ts; commit it
-npm test         # contrast, tokens.css sync, import boundary, and component rendering
+npm run tokens   # regenerate styles/tokens.css from src/tokens.ts
+npm run lint
+npm test
+npm run showcase:dev
 ```
-
-`npm test` fails if any text or fill pair drops below WCAG AA in light or dark (including text on the hero glow), if `styles/tokens.css` is stale, if a file imports anything outside the package, or if a component stops rendering its markup. CI runs the same checks on every pull request.
 
 ## Release
 
-1. Bump `version` in `package.json` (`0.1.0` → `0.1.1` for fixes, `0.2.0` for new components or token changes, `1.0.0` once the API is stable).
+1. Bump `version` in `package.json`.
 2. Merge to `main`.
-3. Tag the merge commit and push the tag:
+3. Tag `vX.Y.Z` and push the tag. Consumers point at the tag. Do not move tags.
 
-```bash
-git tag v0.1.1
-git push origin v0.1.1
-```
+## pstack / ui-sdk skills
 
-CI checks that the tag matches `package.json`. Consumers move by changing the tag in their dependency. Do not move a tag after it is pushed.
-
-## pstack
-
-`.cursor/rules/pstack.mdc` loads pstack for coding agents in this repo. The skills under `.cursor/skills/` are copied from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills) at the commit in `.cursor/skills/PSTACK_VERSION`. Do not edit them by hand. To update, run `npm run vendor:pstack -- <commit sha>` and commit the result. The **Vendor pstack** workflow does the same on any branch that changes `PSTACK_VERSION`, and can be run by hand with a new commit SHA.
+- pstack: `.cursor/rules/pstack.mdc` and vendored `.cursor/skills/` (`PSTACK_VERSION`).
+- ui-sdk: `.agents/skills/ui-sdk` (from `npx skills add vercel-labs/ui --skill ui-sdk`) and `.cursor/rules/ui-sdk.mdc`.

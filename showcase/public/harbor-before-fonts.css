@@ -1,0 +1,4 @@
+/* Self-hosted variable fonts. No request goes to a third-party font CDN. */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
