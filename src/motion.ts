@@ -606,6 +606,83 @@ export function initAssembleConsole(root: ParentNode = document): () => void {
   };
 }
 
+export function initMeshCanvas(root: ParentNode = document): () => void {
+  const hosts = [...root.querySelectorAll<HTMLElement>('[data-mesh-canvas]')];
+  if (!hosts.length) return () => undefined;
+
+  const reduced = reduceMotion();
+  const cleanups: Array<() => void> = [];
+
+  for (const host of hosts) {
+    const canvas = host.querySelector<HTMLCanvasElement>('[data-mesh-canvas-el]');
+    if (!canvas) continue;
+    if (reduced) {
+      host.classList.add('is-static');
+      canvas.remove();
+      continue;
+    }
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) {
+      host.classList.add('is-static');
+      continue;
+    }
+
+    let raf = 0;
+    let w = 0;
+    let h = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const blobs = [
+      { x: 0.18, y: 0.22, r: 0.42, color: [99, 91, 255], speed: 0.00022, phase: 0 },
+      { x: 0.78, y: 0.28, r: 0.38, color: [255, 90, 31], speed: 0.00018, phase: 1.7 },
+      { x: 0.55, y: 0.72, r: 0.4, color: [0, 212, 200], speed: 0.0002, phase: 3.1 },
+      { x: 0.32, y: 0.58, r: 0.28, color: [122, 115, 255], speed: 0.00026, phase: 4.4 },
+    ];
+
+    const resize = () => {
+      const rect = host.getBoundingClientRect();
+      w = Math.max(1, Math.floor(rect.width));
+      h = Math.max(1, Math.floor(rect.height));
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const draw = (now: number) => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      for (const blob of blobs) {
+        const t = now * blob.speed + blob.phase;
+        const x = (blob.x + Math.sin(t) * 0.08) * w;
+        const y = (blob.y + Math.cos(t * 0.9) * 0.07) * h;
+        const radius = Math.max(w, h) * blob.r;
+        const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+        const [r, g, b] = blob.color;
+        gradient.addColorStop(0, `rgba(${r},${g},${b},0.55)`);
+        gradient.addColorStop(0.45, `rgba(${r},${g},${b},0.22)`);
+        gradient.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(draw);
+    };
+
+    resize();
+    raf = requestAnimationFrame(draw);
+    const onResize = () => resize();
+    window.addEventListener('resize', onResize);
+    cleanups.push(() => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
+    });
+  }
+
+  return () => cleanups.forEach((fn) => fn());
+}
+
 /** Boot all Harbor motion helpers once on the page. */
 export function initHarborMotion(root: ParentNode = document): () => void {
   const stopReveal = initReveal(root);
@@ -620,6 +697,7 @@ export function initHarborMotion(root: ParentNode = document): () => void {
   const stopStory = initScrollStory(root);
   const stopChart = initLiveChart(root);
   const stopTyping = initTyping(root);
+  const stopMesh = initMeshCanvas(root);
   return () => {
     stopReveal();
     stopCounters();
@@ -633,5 +711,6 @@ export function initHarborMotion(root: ParentNode = document): () => void {
     stopStory();
     stopChart();
     stopTyping();
+    stopMesh();
   };
 }

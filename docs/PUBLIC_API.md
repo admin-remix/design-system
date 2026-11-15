@@ -52,6 +52,7 @@ New Stripe-inspired pieces:
 | `ScreenshotSpotlight` | `.ar-spotlight`, `.ar-spotlight__hotspot`, `.ar-spotlight__lens` | Annotated screenshot with hotspots and magnifier lens |
 | `ProductTour` | `.ar-product-tour`, `.ar-product-tour__*` | Scroll-synced sticky media product tour |
 | `AssembleConsole` | `.ar-assemble`, `.ar-assemble__*` | Interactive Chromebook/console that assembles, syncs, and tags rows |
+| `MeshCanvas` | `.ar-mesh-canvas` | Canvas aurora mesh with CSS gradient fallback |
 | `CursorGlow` | `.ar-cursor-glow` | Pointer-reactive aurora glow overlay |
 | `ScrollStory` | `.ar-scroll-story`, `.ar-scroll-story__*` | Scroll-driven fragments that fly in and connect |
 | `LiveChart` | `.ar-live-chart`, `.ar-live-chart__*` | Animated SVG trend + bars with typing status |
@@ -69,6 +70,7 @@ Utility classes: `.ar-text-gradient`, `.ar-section--angled`, `.ar-card--glass`, 
 4. `@ui-sdk/core`, `@ui-sdk/web`, and `@ui-sdk/vue` are dependencies of this package. Consumers do not add them.
 5. Pin exact beta versions here. Bump them in this repo only.
 6. Public API changes are **additive**. Do not rename existing CSS classes, Astro props, or export paths used by the marketing site.
+7. **`package.json` `sideEffects` must keep `web/` (and `vue/`) registration modules.** Side-effect-only imports like `import '@adminremix/design-system/web'` or `/client` call `createParts` / register `ar-*` custom elements. A consumer (or shim) that rewrites this package’s `sideEffects` to only `*.css` will let Vite/Rollup tree-shake those registrations out and every interactive control goes dead. Do not narrow `sideEffects` to CSS-only. See `tests/side-effects-bundle.test.ts`.
 
 ## Agent-ready goal
 

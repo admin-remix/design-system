@@ -30,6 +30,8 @@ or `"file:../design-system"` while developing against a sibling clone.
 
 Do **not** add `@ui-sdk/core`, `@ui-sdk/web`, or `@ui-sdk/vue` to the app — they are dependencies of this package.
 
+Do **not** shim or override this package’s `sideEffects` to CSS-only (`["*.css"]`). Vite production builds will drop `import '@adminremix/design-system/web'` / `/client` and no `ar-*` elements will register. Keep our published `sideEffects` (CSS + `web/**` + `vue/**`).
+
 ### Private-repo access
 
 - Laptop: `gh auth login` or SSH (`git+ssh://git@github.com/admin-remix/design-system.git#v0.1.0`).

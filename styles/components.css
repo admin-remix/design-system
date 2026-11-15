@@ -2579,18 +2579,75 @@ a.ar-card:hover:focus-visible {
   }
 }
 
-/* Hero stage with cursor glow host */
+/* Hero stage with cursor glow host — asymmetric Stripe/Linear composition */
 .ar-hero--magic {
-  min-height: min(92vh, 920px);
+  position: relative;
+  overflow: clip;
+  min-height: min(100vh, 920px);
+  padding-block: clamp(4.5rem, 9vw, 7.5rem) clamp(4rem, 8vw, 6.5rem);
+  background: transparent;
+  border: 0;
 }
 
 .ar-hero--magic .ar-hero__grid {
+  position: relative;
+  z-index: 3;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
+}
+
+.ar-hero--magic .ar-hero__inner {
+  max-width: 34rem;
+  justify-items: start;
+  text-align: left;
+}
+
+.ar-hero--magic .ar-hero__title {
+  font-size: clamp(3.25rem, 2.1rem + 4.2vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  font-weight: 680;
+}
+
+.ar-hero--magic .ar-hero__lede {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.35rem);
+  max-width: 36ch;
 }
 
 .ar-hero__stage--magic {
   position: relative;
   isolation: isolate;
+  min-height: 420px;
+  perspective: 1600px;
+}
+
+.ar-hero__stage--magic .ar-assemble,
+.ar-hero__stage--magic .ar-device,
+.ar-hero__stage--magic .ar-browser {
+  transform: rotateZ(-2deg) rotateY(-10deg) rotateX(8deg) translate3d(4%, 0, 0);
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ar-ease-out);
+  box-shadow:
+    var(--ar-shadow-xl),
+    0 0 60px color-mix(in oklab, var(--ar-mesh-indigo) 22%, transparent),
+    0 0 120px color-mix(in oklab, var(--ar-mesh-coral) 12%, transparent);
+}
+
+.ar-hero__stage--magic:hover .ar-assemble,
+.ar-hero__stage--magic:hover .ar-device,
+.ar-hero__stage--magic:hover .ar-browser {
+  transform: rotateZ(-1deg) rotateY(-4deg) rotateX(4deg) translate3d(2%, -8px, 0);
+}
+
+.ar-hero__stage--magic .ar-float-card {
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  background: color-mix(in oklab, var(--ar-surface) 78%, transparent);
+  border-color: color-mix(in oklab, #fff 50%, var(--ar-border));
+  box-shadow:
+    var(--ar-shadow-lg),
+    0 0 40px color-mix(in oklab, var(--ar-accent) 14%, transparent);
 }
 
 .ar-btn--primary {
@@ -2876,5 +2933,73 @@ a.ar-card:hover:focus-visible {
   .ar-live-chart__bar {
     transform: scaleY(1) !important;
     opacity: 1 !important;
+  }
+}
+
+/* Mesh canvas (system styles; showcase may layer on top) */
+.ar-mesh-canvas {
+  position: absolute;
+  inset: -8% -4% auto;
+  height: 115%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ar-mesh-canvas__el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ar-mesh-canvas__fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 60% at 12% 20%, color-mix(in oklab, var(--ar-mesh-indigo) 50%, transparent), transparent 65%),
+    radial-gradient(50% 55% at 88% 18%, color-mix(in oklab, var(--ar-mesh-coral) 45%, transparent), transparent 62%),
+    radial-gradient(45% 50% at 60% 85%, color-mix(in oklab, var(--ar-mesh-cyan) 40%, transparent), transparent 60%);
+  filter: blur(10px);
+}
+
+.ar-mesh-canvas:not(.is-static) .ar-mesh-canvas__fallback {
+  opacity: 0.4;
+}
+
+.ar-mesh-canvas.is-static .ar-mesh-canvas__el {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .ar-hero--magic .ar-hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ar-hero__stage--magic .ar-assemble,
+  .ar-hero__stage--magic .ar-device,
+  .ar-hero__stage--magic .ar-browser,
+  .ar-hero__stage--magic:hover .ar-assemble,
+  .ar-hero__stage--magic:hover .ar-device,
+  .ar-hero__stage--magic:hover .ar-browser {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-mesh-canvas__el {
+    display: none !important;
+  }
+
+  .ar-mesh-canvas__fallback {
+    opacity: 1 !important;
+  }
+
+  .ar-hero__stage--magic .ar-assemble,
+  .ar-hero__stage--magic .ar-device,
+  .ar-hero__stage--magic .ar-browser {
+    transform: none !important;
+    transition: none !important;
   }
 }

@@ -1,5 +1,18 @@
 @import '@adminremix/design-system/styles.css';
 
+/* Showcase homepage — Stripe / Linear / Vercel craft overrides */
+
+:root {
+  --harbor-hero-min: min(100vh, 920px);
+}
+
+body {
+  background:
+    radial-gradient(120% 80% at 100% -10%, color-mix(in oklab, var(--ar-mesh-cyan) 16%, transparent), transparent 50%),
+    radial-gradient(90% 70% at -10% 10%, color-mix(in oklab, var(--ar-mesh-coral) 14%, transparent), transparent 45%),
+    var(--ar-bg);
+}
+
 .harbor-nav {
   margin-left: auto;
   min-width: 0;
@@ -12,15 +25,272 @@
   font-weight: 600;
 }
 
-.ar-section--subtle {
-  background: var(--ar-bg-subtle);
+/* Mesh canvas */
+.ar-mesh-canvas {
+  position: absolute;
+  inset: -8% -4% auto;
+  height: 115%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-#field-row ar-select,
-#field-row ar-combobox {
+.ar-mesh-canvas__el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ar-mesh-canvas__fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 60% at 12% 20%, color-mix(in oklab, var(--ar-mesh-indigo) 55%, transparent), transparent 65%),
+    radial-gradient(50% 55% at 88% 18%, color-mix(in oklab, var(--ar-mesh-coral) 48%, transparent), transparent 62%),
+    radial-gradient(45% 50% at 60% 85%, color-mix(in oklab, var(--ar-mesh-cyan) 42%, transparent), transparent 60%),
+    radial-gradient(40% 45% at 30% 70%, color-mix(in oklab, var(--ar-mesh-violet) 35%, transparent), transparent 58%);
+  filter: blur(8px);
+  opacity: 0.95;
+}
+
+.ar-mesh-canvas:not(.is-static) .ar-mesh-canvas__fallback {
+  opacity: 0.35;
+}
+
+.ar-mesh-canvas.is-static .ar-mesh-canvas__el {
+  display: none;
+}
+
+/* Hero — asymmetric, left-aligned, full-bleed atmosphere */
+.ar-hero--magic {
+  min-height: var(--harbor-hero-min);
+  padding-block: clamp(4.5rem, 9vw, 7.5rem) clamp(4rem, 8vw, 6.5rem);
+  background: transparent;
+  border: 0;
+}
+
+.ar-hero--magic::after {
+  content: '';
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: -1px;
+  height: 72px;
+  background: var(--ar-bg);
+  clip-path: polygon(0 55%, 100% 0, 100% 100%, 0 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ar-hero--magic .ar-hero__grid {
+  position: relative;
+  z-index: 3;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.ar-hero--magic .ar-hero__inner {
+  max-width: 34rem;
+  gap: var(--ar-space-6);
+}
+
+.ar-hero--magic .ar-hero__title {
+  font-size: clamp(3.25rem, 2.1rem + 4.2vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  font-weight: 680;
+  text-wrap: balance;
+}
+
+.ar-hero--magic .ar-hero__lede {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.35rem);
+  line-height: 1.55;
+  color: var(--ar-text-muted);
+  max-width: 36ch;
+}
+
+.ar-hero__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ar-space-3);
+}
+
+.ar-hero__stage--magic {
+  position: relative;
+  min-height: 420px;
+  padding: 1.5rem 0.5rem 2rem;
+  perspective: 1600px;
+}
+
+.ar-hero__stage--magic .ar-assemble {
+  width: min(100%, 540px);
+  margin-inline: auto;
+  transform: rotateZ(-2deg) rotateY(-10deg) rotateX(8deg) translate3d(4%, 0, 0);
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ar-ease-out);
+}
+
+.ar-hero__stage--magic:hover .ar-assemble {
+  transform: rotateZ(-1deg) rotateY(-4deg) rotateX(4deg) translate3d(2%, -6px, 0);
+}
+
+.ar-hero__stage--magic .ar-float-card {
+  z-index: 5;
+  box-shadow: var(--ar-shadow-lg), 0 0 40px color-mix(in oklab, var(--ar-accent) 12%, transparent);
+  border-color: color-mix(in oklab, #fff 55%, var(--ar-border));
+  background: color-mix(in oklab, var(--ar-surface) 78%, transparent);
+}
+
+/* Logo strip — quiet marks, not boxed cards */
+.ar-logo-strip {
+  padding-block: var(--ar-space-4);
+}
+
+.ar-logo-strip__mark {
+  font-size: clamp(1.1rem, 0.95rem + 0.5vw, 1.4rem);
+  opacity: 0.72;
+  transition:
+    opacity var(--ar-duration-fast) var(--ar-ease-out),
+    transform var(--ar-duration-base) var(--ar-ease-out),
+    color var(--ar-duration-fast) var(--ar-ease-out);
+}
+
+.ar-logo-strip__mark:hover {
+  opacity: 1;
+  color: var(--ar-accent-text);
+  transform: translateY(-2px);
+}
+
+/* Flowing sections — no icon-card grids */
+.ar-section {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+.ar-section--subtle {
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--ar-mesh-indigo) 5%, transparent), transparent 28%),
+    var(--ar-bg-subtle);
+}
+
+.ar-section-head h2 {
+  font-size: clamp(2.25rem, 1.6rem + 2vw, 3.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.ar-section-head--center {
+  text-align: center;
+  justify-items: center;
+  margin-inline: auto;
+}
+
+/* Replace bento boxes with media ribbon */
+.harbor-ribbon {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--ar-space-5);
+  align-items: stretch;
+}
+
+.harbor-ribbon__panel {
+  position: relative;
+  min-height: 280px;
+  border-radius: var(--ar-radius-2xl);
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--ar-border) 70%, transparent);
+  box-shadow: var(--ar-shadow-md);
+  background: var(--ar-surface);
+  isolation: isolate;
+}
+
+.harbor-ribbon__panel--wide {
+  min-height: 340px;
+}
+
+.harbor-ribbon__panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  transition: transform 0.7s var(--ar-ease-out), opacity 0.4s var(--ar-ease-out);
+}
+
+.harbor-ribbon__panel:hover img {
+  transform: scale(1.04);
+  opacity: 0.72;
+}
+
+.harbor-ribbon__copy {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: var(--ar-space-2);
-  width: min(28rem, 100%);
+  align-content: end;
+  height: 100%;
+  padding: var(--ar-space-6);
+  background: linear-gradient(180deg, transparent 20%, color-mix(in oklab, var(--ar-inverse-bg) 78%, transparent) 100%);
+  color: var(--ar-inverse-text);
+}
+
+.harbor-ribbon__copy h3 {
+  color: inherit;
+  font-size: var(--ar-text-2xl);
+  letter-spacing: -0.03em;
+}
+
+.harbor-ribbon__copy p {
+  color: var(--ar-inverse-muted);
+  max-width: 32ch;
+}
+
+.ar-feature-row {
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.ar-feature-row h3 {
+  font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.5rem);
+  letter-spacing: -0.035em;
+}
+
+.ar-pricing {
+  gap: var(--ar-space-5);
+}
+
+.ar-price--featured {
+  transform: translateY(-10px) scale(1.02);
+}
+
+.ar-cta--band {
+  border-radius: calc(var(--ar-radius-2xl) + 4px);
+  padding: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (max-width: 900px) {
+  .ar-hero--magic .ar-hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ar-hero__stage--magic .ar-assemble {
+    transform: none;
+  }
+
+  .ar-hero__stage--magic:hover .ar-assemble {
+    transform: translateY(-4px);
+  }
+
+  .harbor-ribbon {
+    grid-template-columns: 1fr;
+  }
+
+  .ar-price--featured {
+    transform: none;
+  }
 }
 
 @media (max-width: 720px) {
@@ -30,4 +300,19 @@
     margin-left: 0;
     overflow-x: auto;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-hero__stage--magic .ar-assemble,
+  .harbor-ribbon__panel img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+#field-row ar-select,
+#field-row ar-combobox {
+  display: grid;
+  gap: var(--ar-space-2);
+  width: min(28rem, 100%);
 }

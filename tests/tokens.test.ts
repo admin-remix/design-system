@@ -58,6 +58,7 @@ describe('design tokens', () => {
         source.startsWith('@fontsource-variable/') ||
         source === 'vitest' ||
         source === 'jsdom' ||
+        source === 'vite' ||
         source.startsWith('@types/')
       ) {
         return true;
@@ -167,6 +168,7 @@ describe('design tokens', () => {
       '.ar-link',
       '.ar-section-head',
       '.ar-mesh',
+      '.ar-mesh-canvas',
       '.ar-device',
       '.ar-float-card',
       '.ar-bento',

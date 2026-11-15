@@ -62,9 +62,9 @@ export function buttonClass(variant: ButtonVariant, size?: ButtonSize): string {
 
 export const hero = {
   eyebrow: 'Harbor design system',
-  title: 'Build school IT products that feel alive',
+  title: 'School IT products that feel alive',
   highlight: 'feel alive',
-  lede: 'Watch a Chromebook wave assemble itself — devices sync, tags snap on, status dots blink. Cursor-reactive glow, parallax depth, and scroll stories that earn the click.',
+  lede: 'A living Chromebook wave, cursor-reactive glow, and scroll stories — marketing surfaces with depth, not gray boxes.',
   primary: { href: href(ids.story), label: 'Watch the story' },
   secondary: { href: href(ids.pricing), label: 'See sample plans' },
 } as const;
