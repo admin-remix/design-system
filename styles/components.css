@@ -156,6 +156,12 @@
   -webkit-backdrop-filter: saturate(1.8) blur(18px);
 }
 
+.ar-header.is-nav-open {
+  background: var(--ar-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 .ar-header__inner {
   display: flex;
   align-items: center;
@@ -282,21 +288,25 @@
 
   .ar-nav {
     display: none;
-    position: absolute;
-    top: calc(100% + 1px);
+    position: fixed;
+    top: var(--ar-header-offset, var(--ar-header-height));
     left: 0;
     right: 0;
+    bottom: 0;
     z-index: 50;
     margin: 0;
-    padding: var(--ar-space-3);
+    padding: var(--ar-space-4) var(--ar-gutter, var(--ar-space-5));
     flex-direction: column;
     align-items: stretch;
     gap: var(--ar-space-1);
-    border-bottom: 1px solid var(--ar-border);
-    background: color-mix(in oklab, var(--ar-surface) 92%, transparent);
-    backdrop-filter: saturate(1.6) blur(16px);
-    -webkit-backdrop-filter: saturate(1.6) blur(16px);
-    box-shadow: var(--ar-shadow-md);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Opaque panel — no glass / no show-through of hero CTAs */
+    background: var(--ar-surface);
+    border-bottom: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
   }
 
   .ar-header.is-nav-open .ar-nav {
@@ -308,6 +318,13 @@
     width: 100%;
     justify-content: flex-start;
   }
+}
+
+/* Body scroll lock while the mobile nav panel is open */
+html.ar-nav-locked,
+body.ar-nav-locked {
+  overflow: hidden;
+  touch-action: none;
 }
 
 @media (min-width: 721px) {

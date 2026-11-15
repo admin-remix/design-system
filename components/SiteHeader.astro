@@ -74,23 +74,90 @@ const navId = 'ar-site-nav';
       const nav = header.querySelector<HTMLElement>('[data-ar-nav]');
       if (!toggle || !nav) continue;
 
-      const setOpen = (open: boolean) => {
-        header.classList.toggle('is-nav-open', open);
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      let open = false;
+      let lastFocused: HTMLElement | null = null;
+
+      const syncPanelTop = () => {
+        const height = Math.ceil(header.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--ar-header-offset', `${height}px`);
+        nav.style.top = `${height}px`;
       };
 
-      toggle.addEventListener('click', () => {
-        setOpen(!header.classList.contains('is-nav-open'));
+      const focusable = (): HTMLElement[] => {
+        const items = [toggle, ...nav.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
+        return items.filter((el) => {
+          if (el.hasAttribute('disabled')) return false;
+          const style = getComputedStyle(el);
+          return style.visibility !== 'hidden' && style.display !== 'none';
+        });
+      };
+
+      const lockScroll = (locked: boolean) => {
+        document.documentElement.classList.toggle('ar-nav-locked', locked);
+        document.body.classList.toggle('ar-nav-locked', locked);
+      };
+
+      const setOpen = (next: boolean) => {
+        if (open === next) return;
+        open = next;
+        header.classList.toggle('is-nav-open', next);
+        toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+        nav.toggleAttribute('data-open', next);
+        lockScroll(next);
+        if (next) {
+          syncPanelTop();
+          lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : toggle;
+          queueMicrotask(() => {
+            const first = focusable().find((el) => el !== toggle) ?? toggle;
+            first.focus();
+          });
+        } else {
+          queueMicrotask(() => (lastFocused ?? toggle).focus());
+        }
+      };
+
+      window.addEventListener('resize', () => {
+        if (open) syncPanelTop();
       });
+
+      toggle.addEventListener('click', () => setOpen(!open));
 
       nav.addEventListener('click', (event) => {
         const target = event.target;
-        if (target instanceof HTMLAnchorElement) setOpen(false);
+        if (target instanceof Element && target.closest('a[href]')) setOpen(false);
       });
 
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') setOpen(false);
-      });
+      const onKeydown = (event: KeyboardEvent) => {
+        if (!open) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          setOpen(false);
+          return;
+        }
+        if (event.key !== 'Tab') return;
+        const items = focusable();
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const active = document.activeElement;
+        if (event.shiftKey) {
+          if (active === first || !nav.contains(active as Node) && active !== toggle) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (active === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      };
+      document.addEventListener('keydown', onKeydown);
+
+      const closeOnNav = () => setOpen(false);
+      window.addEventListener('popstate', closeOnNav);
+      window.addEventListener('hashchange', closeOnNav);
+      window.addEventListener('pagehide', closeOnNav);
+      document.addEventListener('astro:page-load', closeOnNav);
+      document.addEventListener('astro:before-preparation', closeOnNav);
 
       const mq = window.matchMedia('(min-width: 721px)');
       const sync = () => {
