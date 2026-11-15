@@ -1,0 +1,33 @@
+@import '@adminremix/design-system/styles.css';
+
+.harbor-nav {
+  margin-left: auto;
+  min-width: 0;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--ar-space-3);
+  font-weight: 600;
+}
+
+.ar-section--subtle {
+  background: var(--ar-bg-subtle);
+}
+
+#field-row ar-select,
+#field-row ar-combobox {
+  display: grid;
+  gap: var(--ar-space-2);
+  width: min(28rem, 100%);
+}
+
+@media (max-width: 720px) {
+  .harbor-nav {
+    order: 3;
+    flex: 1 0 100%;
+    margin-left: 0;
+    overflow-x: auto;
+  }
+}

@@ -1,9 +1,18 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 
+const root = fileURLToPath(new URL('.', import.meta.url));
+const parent = fileURLToPath(new URL('..', import.meta.url));
+
 export default defineConfig({
-  srcDir: 'src',
-  outDir: 'dist',
   vite: {
-    server: { fs: { allow: ['..'] } },
+    ssr: {
+      noExternal: ['@adminremix/design-system'],
+    },
+    server: {
+      fs: {
+        allow: [root, parent],
+      },
+    },
   },
 });
