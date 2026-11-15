@@ -1,0 +1,21 @@
+---
+/**
+ * Animated mesh / aurora backdrop. Canvas with slow drifting blobs;
+ * CSS gradient fallback when canvas unavailable or reduced-motion.
+ */
+interface Props {
+  class?: string;
+  intensity?: 'hero' | 'section';
+}
+
+const { class: className, intensity = 'hero' } = Astro.props;
+---
+
+<div
+  class:list={['ar-mesh-canvas', `ar-mesh-canvas--${intensity}`, className]}
+  data-mesh-canvas
+  aria-hidden="true"
+>
+  <div class="ar-mesh-canvas__fallback"></div>
+  <canvas class="ar-mesh-canvas__el" data-mesh-canvas-el></canvas>
+</div>

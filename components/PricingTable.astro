@@ -1,0 +1,51 @@
+---
+import type { AccentId } from '../src/tokens.ts';
+import Button from './Button.astro';
+
+export interface PricingPlan {
+  name: string;
+  price: string;
+  detail?: string;
+  features?: string[];
+  action: string;
+  href: string;
+  variant?: 'primary' | 'secondary';
+  accent?: AccentId;
+  featured?: boolean;
+}
+
+interface Props {
+  plans: PricingPlan[];
+  class?: string;
+}
+
+const { plans, class: className } = Astro.props;
+---
+
+<div class:list={['ar-pricing', 'ar-stagger', className]}>
+  {
+    plans.map((plan) => (
+      <article
+        class:list={['ar-price', 'ar-reveal', plan.featured && 'ar-price--featured']}
+        data-accent={plan.accent}
+      >
+        <p class="ar-price__name">{plan.name}</p>
+        <p class="ar-price__amount">
+          {plan.price} {plan.detail && <span>{plan.detail}</span>}
+        </p>
+        {
+          plan.features && (
+            <ul class="ar-price__list">
+              {plan.features.map((feature) => (
+                <li>{feature}</li>
+              ))}
+            </ul>
+          )
+        }
+        <Button href={plan.href} variant={plan.variant ?? (plan.featured ? 'primary' : 'secondary')} block>
+          {plan.action}
+        </Button>
+      </article>
+    ))
+  }
+</div>

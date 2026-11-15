@@ -1,0 +1,23 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  body?: string;
+  reverse?: boolean;
+  class?: string;
+}
+
+const { eyebrow, title, body, reverse = false, class: className } = Astro.props;
+---
+
+<section class:list={['ar-feature-row', reverse && 'ar-feature-row--reverse', 'ar-reveal', className]}>
+  <div class="ar-feature-row__copy">
+    {eyebrow && <p class="ar-eyebrow">{eyebrow}</p>}
+    <h3>{title}</h3>
+    {body && <p>{body}</p>}
+    <slot name="actions" />
+  </div>
+  <div class="ar-feature-row__media">
+    <slot />
+  </div>
+</section>

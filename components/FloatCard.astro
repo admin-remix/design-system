@@ -1,0 +1,17 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  meta?: string;
+  position?: 'tl' | 'tr' | 'bl' | 'br';
+  class?: string;
+}
+
+const { label, value, meta, position = 'tr', class: className } = Astro.props;
+---
+
+<aside class:list={['ar-float-card', `ar-float-card--${position}`, 'ar-tilt', className]}>
+  <p class="ar-float-card__label">{label}</p>
+  <p class="ar-float-card__value">{value}</p>
+  {meta && <p class="ar-float-card__meta">{meta}</p>}
+</aside>

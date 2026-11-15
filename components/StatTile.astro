@@ -1,0 +1,25 @@
+---
+interface Props {
+  label: string;
+  meta?: string;
+  /** Animate from 0 to this number on scroll. */
+  count?: number;
+  prefix?: string;
+  suffix?: string;
+}
+
+const { label, meta, count, prefix = '', suffix = '' } = Astro.props;
+---
+
+<div class="ar-stat ar-reveal">
+  <dt class="ar-stat__label">{label}</dt>
+  <dd
+    class="ar-stat__value"
+    data-count={count}
+    data-prefix={count !== undefined ? prefix : undefined}
+    data-suffix={count !== undefined ? suffix : undefined}
+  >
+    <slot />
+  </dd>
+  {meta && <dd class="ar-stat__meta">{meta}</dd>}
+</div>

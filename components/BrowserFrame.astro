@@ -1,0 +1,16 @@
+---
+import DeviceFrame from './DeviceFrame.astro';
+
+interface Props {
+  url?: string;
+  alt?: string;
+  src?: string;
+  class?: string;
+}
+
+const props = Astro.props;
+---
+
+<DeviceFrame {...props}>
+  <slot />
+</DeviceFrame>

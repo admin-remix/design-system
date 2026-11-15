@@ -1,0 +1,17 @@
+{
+  "name": "harbor-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@adminremix/design-system": "file:..",
+    "astro": "^7.4.11"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

@@ -1,0 +1,105 @@
+---
+interface Props {
+  src: string;
+  srcWebm?: string;
+  poster: string;
+  title: string;
+  captions?: string;
+  autoplay?: boolean;
+  expandable?: boolean;
+  url?: string;
+  class?: string;
+  playLabel?: string;
+  expandLabel?: string;
+  expandCloseLabel?: string;
+  expandTitle?: string;
+}
+
+const {
+  src,
+  srcWebm,
+  poster,
+  title,
+  captions,
+  autoplay = true,
+  expandable = true,
+  url = 'harbor.adminremix.com',
+  class: className,
+  playLabel = `Play ${title}`,
+  expandLabel = `Expand ${title}`,
+  expandCloseLabel = `Close expanded ${title}`,
+  expandTitle = title,
+} = Astro.props;
+
+const dialogId = `product-video-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+<div
+  class:list={['ar-product-video', className]}
+  data-autoplay={autoplay ? 'true' : 'false'}
+  data-playing="false"
+>
+  <figure class="ar-device">
+    <div class="ar-device__chrome" aria-hidden="true">
+      <span class="ar-device__dot"></span>
+      <span class="ar-device__dot"></span>
+      <span class="ar-device__dot"></span>
+      <span class="ar-device__url">{url}</span>
+    </div>
+    <div class="ar-device__screen ar-product-video__stage">
+      <img class="ar-product-video__poster" src={poster} alt="" loading="eager" decoding="async" />
+      <video
+        class="ar-product-video__media"
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label={title}
+        poster={poster}
+        data-product-video
+      >
+        {srcWebm && <source src={srcWebm} type="video/webm" />}
+        <source src={src} type="video/mp4" />
+        {captions && (
+          <track kind="captions" src={captions} srclang="en" label="English" default />
+        )}
+      </video>
+      <button type="button" class="ar-product-video__play" aria-label={playLabel} data-product-video-play>
+        Play
+      </button>
+      {
+        expandable && (
+          <ar-dialog id={dialogId}>
+            <ar-dialog-trigger>
+              <button type="button" class="ar-product-video__expand" aria-label={expandLabel}>
+                Expand
+              </button>
+            </ar-dialog-trigger>
+            <ar-dialog-backdrop hidden />
+            <ar-dialog-content keep-mounted hidden class="ar-product-video__dialog">
+              <ar-dialog-title>{expandTitle}</ar-dialog-title>
+              <video
+                class="ar-product-video__dialog-media"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label={title}
+                poster={poster}
+                data-product-video-dialog
+              >
+                {srcWebm && <source src={srcWebm} type="video/webm" />}
+                <source src={src} type="video/mp4" />
+                {captions && (
+                  <track kind="captions" src={captions} srclang="en" label="English" default />
+                )}
+              </video>
+              <ar-dialog-close>
+                <button type="button">{expandCloseLabel}</button>
+              </ar-dialog-close>
+            </ar-dialog-content>
+          </ar-dialog>
+        )
+      }
+    </div>
+  </figure>
+</div>

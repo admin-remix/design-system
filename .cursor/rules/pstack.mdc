@@ -1,0 +1,6 @@
+---
+description: Load pstack for every coding agent in this repo.
+alwaysApply: true
+---
+
+For non-trivial work, use the poteto-mode skill (`.cursor/skills/poteto-mode/SKILL.md`) and its playbooks. Before declaring done, apply interrogate, blast-radius, and prove-it-works, and fix real findings. Record a demo video and screenshots of working code.

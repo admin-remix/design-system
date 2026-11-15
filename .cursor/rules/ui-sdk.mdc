@@ -1,0 +1,6 @@
+---
+description: Use the vendored ui-sdk skill for any interactive Harbor component work.
+alwaysApply: true
+---
+
+Before building or changing interactive UI in this repo, follow `.agents/skills/ui-sdk/SKILL.md`. Read `node_modules/@ui-sdk/<framework>/docs/llms.txt` for the installed version, then only the pages you need. Apps consume `@adminremix/design-system` only — never `@ui-sdk/*` from an app. See `docs/PUBLIC_API.md`.

@@ -1,0 +1,14 @@
+---
+interface Props {
+  label: string;
+  tone?: 'live' | 'ok' | 'warn';
+  class?: string;
+}
+
+const { label, tone = 'live', class: className } = Astro.props;
+---
+
+<span class:list={['ar-status-chip', `ar-status-chip--${tone}`, className]}>
+  <span class="ar-pulse-dot" aria-hidden="true"></span>
+  {label}
+</span>

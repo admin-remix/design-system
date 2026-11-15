@@ -1,0 +1,362 @@
+---
+import Base from '../layouts/Base.astro';
+import AssembleConsole from '@adminremix/design-system/components/AssembleConsole.astro';
+import BrowserFrame from '@adminremix/design-system/components/BrowserFrame.astro';
+import CursorGlow from '@adminremix/design-system/components/CursorGlow.astro';
+import LiveChart from '@adminremix/design-system/components/LiveChart.astro';
+import MeshCanvas from '@adminremix/design-system/components/MeshCanvas.astro';
+import ProductTour from '@adminremix/design-system/components/ProductTour.astro';
+import ProductVideo from '@adminremix/design-system/components/ProductVideo.astro';
+import ScreenshotSpotlight from '@adminremix/design-system/components/ScreenshotSpotlight.astro';
+import ScrollStory from '@adminremix/design-system/components/ScrollStory.astro';
+import StatusChip from '@adminremix/design-system/components/StatusChip.astro';
+import {
+  band,
+  bento,
+  brand,
+  buttonClass,
+  featureRows,
+  faq,
+  floatCards,
+  footer,
+  hero,
+  ids,
+  logos,
+  plans,
+  productTour,
+  productVideo,
+  quotes,
+  scrollStory,
+  spotlight,
+  stats,
+} from '../content.ts';
+
+const year = new Date().getFullYear();
+const ribbon = [
+  { ...bento[0], media: '/media/poster-dashboard.png' },
+  { ...bento[2], media: '/media/dashboard.svg' },
+  { title: 'Motion that yields', body: 'Reveal, counters, and magnetic hover — transform and opacity only.', media: '/media/getter.svg' },
+];
+---
+
+<Base>
+  <section class="ar-hero ar-hero--magic" data-cursor-stage>
+    <MeshCanvas intensity="hero" />
+    <CursorGlow />
+    <div class="ar-container ar-hero__grid">
+      <div class="ar-hero__inner ar-reveal ar-reveal--left is-visible" data-visible="true">
+        <div class="ar-hero__chips">
+          <p class="ar-eyebrow ar-eyebrow--pill">{hero.eyebrow}</p>
+          <StatusChip label="Live demo" tone="live" />
+        </div>
+        <h1 class="ar-hero__title">
+          <span class="ar-hero__title-ink">School IT products that</span>
+          {' '}
+          <em class="ar-text-gradient">feel alive</em>
+        </h1>
+        <p class="ar-hero__lede">{hero.lede}</p>
+        <div class="ar-hero__actions">
+          <a class={`${buttonClass('primary', 'lg')} ar-magnetic`} href={hero.primary.href}>{hero.primary.label}</a>
+          <a class={`${buttonClass('secondary', 'lg')} ar-magnetic`} href={hero.secondary.href}>{hero.secondary.label}</a>
+        </div>
+      </div>
+      <div class="ar-hero__stage ar-hero__stage--magic ar-reveal ar-reveal--right" data-parallax data-parallax-speed="0.1">
+        <AssembleConsole />
+        {
+          floatCards.map((card) => (
+            <aside class={`ar-float-card ar-float-card--${card.position} ar-tilt`} data-parallax data-parallax-speed="0.2">
+              <p class="ar-float-card__label">
+                <span class="ar-pulse-dot ar-pulse-dot--sm" aria-hidden="true"></span>
+                {card.label}
+              </p>
+              <p
+                class="ar-float-card__value"
+                data-count={card.value.replace(/[^0-9.]/g, '')}
+                data-suffix={card.value.replace(/[0-9.,]/g, '')}
+              >
+                {card.value}
+              </p>
+              <p class="ar-float-card__meta">{card.meta}</p>
+            </aside>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section" id={ids.logos}>
+    <div class="ar-container">
+      <div class="ar-logo-strip ar-reveal">
+        <p class="ar-logo-strip__label">One Harbor palette across the AdminRemix suite</p>
+        <div class="ar-logo-strip__row">
+          {
+            logos.map((logo) => (
+              <span class="ar-logo-strip__mark" data-accent={logo.accent}>
+                {logo.name}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section ar-section--subtle ar-section--angled" id={ids.story}>
+    <div class="ar-container">
+      <ScrollStory eyebrow={scrollStory.eyebrow} title={scrollStory.title} steps={[...scrollStory.steps]} />
+    </div>
+  </section>
+
+  <section class="ar-section" id={ids.chart}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-reveal">
+        <p class="ar-eyebrow">Animated signal</p>
+        <h2>Data that <span class="ar-text-gradient">draws itself</span></h2>
+        <p>Stroke, bars, and a typing status line — live without a charting library.</p>
+      </div>
+      <div class="ar-grid ar-grid--2">
+        <LiveChart />
+        <div class="ar-reveal ar-reveal--right">
+          <ProductVideo
+            src={productVideo.src}
+            srcWebm={productVideo.srcWebm}
+            poster={productVideo.poster}
+            title={productVideo.title}
+            captions={productVideo.captions}
+            url={productVideo.url}
+            playLabel={productVideo.playLabel}
+            expandLabel={productVideo.expandLabel}
+            expandCloseLabel={productVideo.expandCloseLabel}
+            expandTitle={productVideo.expandTitle}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section ar-section--subtle" id={ids.stats}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-section-head--center ar-reveal">
+        <h2>Numbers that move with the scroll</h2>
+        <p>Monospace counters tick once when they enter the viewport.</p>
+      </div>
+      <dl class="ar-stats ar-stagger">
+        {
+          stats.map((stat) => (
+            <div class="ar-stat ar-reveal ar-lift">
+              <dt class="ar-stat__label">{stat.label}</dt>
+              <dd class="ar-stat__value" data-count={stat.count} data-suffix={stat.suffix}>
+                0{stat.suffix}
+              </dd>
+              <dd class="ar-stat__meta">{stat.meta}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="ar-section" id={ids.tour}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-reveal">
+        <p class="ar-eyebrow">{productTour.eyebrow}</p>
+        <h2>{productTour.title}</h2>
+        <p>{productTour.lede}</p>
+      </div>
+      <ProductTour steps={[...productTour.steps]} class="ar-reveal" />
+    </div>
+  </section>
+
+  <section class="ar-section ar-section--subtle" id={ids.spotlight}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-reveal">
+        <p class="ar-eyebrow">{spotlight.eyebrow}</p>
+        <h2>{spotlight.title}</h2>
+        <p>{spotlight.lede}</p>
+      </div>
+      <ScreenshotSpotlight
+        src={spotlight.src}
+        alt={spotlight.alt}
+        hotspots={[...spotlight.hotspots]}
+        lens={spotlight.lens}
+        class="ar-reveal ar-lift"
+      />
+    </div>
+  </section>
+
+  <section class="ar-section" id={ids.bento}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-reveal">
+        <p class="ar-eyebrow">Media ribbon</p>
+        <h2>Product surfaces, not icon tiles</h2>
+        <p>Full-bleed panels carry atmosphere. No boxed icon grids.</p>
+      </div>
+      <div class="harbor-ribbon ar-stagger">
+        {
+          ribbon.map((item, index) => (
+            <article
+              class:list={['harbor-ribbon__panel', 'ar-reveal', index === 0 && 'harbor-ribbon__panel--wide']}
+            >
+              <img src={item.media} alt="" loading="lazy" decoding="async" />
+              <div class="harbor-ribbon__copy">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section ar-section--subtle" id={ids.features}>
+    <div class="ar-container ar-stack" style="gap: var(--ar-space-20);">
+      <div class="ar-section-head ar-reveal">
+        <p class="ar-eyebrow">Feature rows</p>
+        <h2>Alternating media, one job per band</h2>
+        <p>Each row pairs a tilted product frame with a single headline.</p>
+      </div>
+      {
+        featureRows.map((row) => (
+          <section class:list={['ar-feature-row', row.reverse && 'ar-feature-row--reverse', 'ar-reveal']}>
+            <div class="ar-feature-row__copy">
+              <p class="ar-eyebrow">{row.eyebrow}</p>
+              <h3>{row.title}</h3>
+              <p>{row.body}</p>
+            </div>
+            <div class="ar-feature-row__media">
+              <BrowserFrame url={row.url} src={row.mediaSrc} alt={row.mediaAlt} class="ar-tilt" />
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="ar-section" id={ids.pricing}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-section-head--center ar-reveal">
+        <p class="ar-eyebrow">Pricing</p>
+        <h2>Plans with a highlighted middle lane</h2>
+        <p>Sample prices for the showcase. Nothing on this page is billed.</p>
+      </div>
+      <div class="ar-pricing ar-stagger">
+        {
+          plans.map((plan) => (
+            <article
+              class:list={['ar-price', 'ar-reveal', 'ar-lift', plan.featured && 'ar-price--featured']}
+              data-accent={plan.accent}
+            >
+              <p class="ar-price__name">{plan.name}</p>
+              <p class="ar-price__amount">
+                {plan.price} <span>{plan.detail}</span>
+              </p>
+              <ul class="ar-price__list">
+                {plan.features.map((feature) => (
+                  <li>{feature}</li>
+                ))}
+              </ul>
+              <a class={`${buttonClass(plan.variant)} ar-magnetic`} href={plan.href}>
+                {plan.action}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section ar-section--subtle" id={ids.quotes}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-section-head--center ar-reveal">
+        <p class="ar-eyebrow">Testimonials</p>
+        <h2>What school IT says after the restyle</h2>
+      </div>
+      <div class="ar-testimonials ar-stagger">
+        {
+          quotes.map((item) => (
+            <figure class="ar-testimonial ar-reveal ar-lift">
+              <blockquote class="ar-testimonial__quote">{item.quote}</blockquote>
+              <figcaption class="ar-testimonial__by">{item.by}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section" id={ids.faq}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-reveal">
+        <h2>Answers</h2>
+        <p>Open one question at a time.</p>
+      </div>
+      <ar-accordion aria-label={faq.label}>
+        {
+          faq.items.map((item) => (
+            <ar-accordion-item value={item.value}>
+              <ar-accordion-header>
+                <h3>
+                  <ar-accordion-trigger>
+                    <button type="button">{item.question}</button>
+                  </ar-accordion-trigger>
+                </h3>
+              </ar-accordion-header>
+              <ar-accordion-panel hidden>{item.answer}</ar-accordion-panel>
+            </ar-accordion-item>
+          ))
+        }
+      </ar-accordion>
+    </div>
+  </section>
+
+  <section class="ar-section" id={ids.band}>
+    <div class="ar-container">
+      <div class="ar-cta ar-cta--band ar-reveal" data-accent="assetremix">
+        <div class="ar-cta__copy">
+          <p class="ar-cta__eyebrow">{band.eyebrow}</p>
+          <h2 class="ar-cta__title">{band.title}</h2>
+          <p class="ar-cta__body">{band.body}</p>
+        </div>
+        <div class="ar-cta__actions">
+          <a class={`${buttonClass('primary', 'lg')} ar-magnetic`} href={band.primary.href}>{band.primary.label}</a>
+          <a class={`${buttonClass('secondary', 'lg')} ar-magnetic`} href={band.secondary.href}>{band.secondary.label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ar-footer">
+    <div class="ar-container">
+      <div class="ar-footer__grid">
+        <div class="ar-footer__about">
+          <span class="ar-brand">
+            <span class="ar-brand__mark" aria-hidden="true">{brand.mark}</span>
+            <span class="ar-brand__text">
+              <span class="ar-brand__name">{brand.name}</span>
+              <span class="ar-brand__sub">{brand.sub}</span>
+            </span>
+          </span>
+          <p>{footer.about}</p>
+        </div>
+        {
+          footer.columns.map((column) => (
+            <div>
+              <p class="ar-footer__heading">{column.heading}</p>
+              <ul class="ar-footer__links">
+                {column.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <div class="ar-footer__bottom">
+        <span>© {year} AdminRemix</span>
+      </div>
+    </div>
+  </footer>
+</Base>

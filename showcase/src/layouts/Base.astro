@@ -1,0 +1,72 @@
+---
+import SiteHeader from '@adminremix/design-system/components/SiteHeader.astro';
+import '../styles/global.css';
+import { resolveMode } from '@adminremix/design-system/theme';
+import { brand, lede, nav, skipLabel, themeLink, toasts } from '../content.ts';
+
+const mode = resolveMode(Astro.url.searchParams);
+const themeLabel = mode === 'dark' ? themeLink.toLight : themeLink.toDark;
+const themeHref = mode === 'dark' ? Astro.url.pathname : `${Astro.url.pathname}?theme=dark`;
+const preview = Astro.url.searchParams.has('theme');
+
+/* Primary row only — secondary links live in-page anchors; keeps one horizontal header. */
+const headerLinks = nav.links.map((link) => ({ href: link.href, label: link.label }));
+---
+
+<!doctype html>
+<html lang="en" data-theme={mode}>
+  <head>
+    <script is:inline>
+      /* Module scripts are deferred, so the query theme has to land before the stylesheet. */
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var theme = params.get('theme');
+        document.documentElement.setAttribute(
+          'data-theme',
+          theme === 'dark' || theme === 'light' ? theme : 'light',
+        );
+        if (!params.has('theme')) return;
+        var robots = document.createElement('meta');
+        robots.name = 'robots';
+        robots.content = 'noindex';
+        document.head.appendChild(robots);
+      })();
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={Astro.url.pathname} />
+    <title>{brand.name}</title>
+    <meta name="description" content={lede} />
+    {preview && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <SiteHeader
+      brandName={brand.name}
+      brandSub={brand.sub}
+      brandMark={brand.mark}
+      homeHref="/"
+      links={headerLinks}
+      navLabel={nav.label}
+      skipTarget="#content"
+    >
+      <a id="theme-link" slot="actions" class="ar-btn ar-btn--ghost ar-btn--sm" href={themeHref}>{themeLabel}</a>
+    </SiteHeader>
+    <main id="content">
+      <slot />
+    </main>
+    <ar-toast-region side="bottom" align="end" data-agent-hidden>
+      <template>
+        <ar-toast>
+          <ar-toast-title />
+          <ar-toast-description />
+          <ar-toast-close>
+            <button type="button">{toasts.dismiss}</button>
+          </ar-toast-close>
+        </ar-toast>
+      </template>
+    </ar-toast-region>
+    <script>
+      import '../scripts/register.ts';
+    </script>
+  </body>
+</html>

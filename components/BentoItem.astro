@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string;
+  body?: string;
+  wide?: boolean;
+  tall?: boolean;
+  accent?: boolean;
+  class?: string;
+}
+
+const { title, body, wide = false, tall = false, accent = false, class: className } = Astro.props;
+---
+
+<article
+  class:list={[
+    'ar-bento__item',
+    'ar-reveal',
+    wide && 'ar-bento__item--wide',
+    tall && 'ar-bento__item--tall',
+    accent && 'ar-bento__item--accent',
+    className,
+  ]}
+>
+  <h3>{title}</h3>
+  {body && <p>{body}</p>}
+  <slot />
+</article>

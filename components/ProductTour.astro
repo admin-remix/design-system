@@ -1,0 +1,66 @@
+---
+export interface TourStep {
+  id: string;
+  title: string;
+  body: string;
+  mediaSrc: string;
+  mediaAlt: string;
+  mediaType?: 'image' | 'video';
+}
+
+interface Props {
+  steps: TourStep[];
+  class?: string;
+}
+
+const { steps, class: className } = Astro.props;
+---
+
+<div class:list={['ar-product-tour', className]}>
+  <div class="ar-product-tour__media" aria-live="polite">
+    {
+      steps.map((step, index) => (
+        step.mediaType === 'video' ? (
+          <video
+            class:list={['ar-product-tour__media-item', index === 0 && 'is-active']}
+            data-tour-media={step.id}
+            data-active={index === 0 ? '' : undefined}
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label={step.mediaAlt}
+          >
+            <source src={step.mediaSrc} />
+          </video>
+        ) : (
+          <img
+            class:list={['ar-product-tour__media-item', index === 0 && 'is-active']}
+            data-tour-media={step.id}
+            data-active={index === 0 ? '' : undefined}
+            src={step.mediaSrc}
+            alt={step.mediaAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        )
+      ))
+    }
+  </div>
+  <div class="ar-product-tour__steps">
+    {
+      steps.map((step, index) => (
+        <article class="ar-product-tour__step" data-tour-step={step.id}>
+          <div
+            class="ar-product-tour__panel"
+            data-tour-panel
+            data-active={index === 0 ? '' : undefined}
+          >
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</div>

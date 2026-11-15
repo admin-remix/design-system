@@ -1,0 +1,92 @@
+---
+import type { AccentId } from '../src/tokens.ts';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import Input from './Input.astro';
+
+export interface CaptureField {
+  id: string;
+  name: string;
+  label: string;
+  autocomplete?: string;
+  maxlength?: number;
+}
+
+interface Props {
+  id: string;
+  action: string;
+  title: string;
+  description?: string;
+  privacy: string;
+  submitLabel?: string;
+  email?: CaptureField;
+  /** One optional text field shown beside the email, such as an organization name. */
+  extra?: CaptureField;
+  hidden?: Record<string, string>;
+  statusId: string;
+  accent?: AccentId;
+  headingLevel?: 2 | 3;
+}
+
+const {
+  id,
+  action,
+  title,
+  description,
+  privacy,
+  submitLabel = 'Notify me',
+  email = { id: `${id}-email`, name: 'email', label: 'Work email', autocomplete: 'email', maxlength: 254 },
+  extra,
+  hidden = {},
+  statusId,
+  accent,
+  headingLevel = 3,
+} = Astro.props;
+
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const titleId = `${id}-title`;
+const privacyId = `${id}-privacy`;
+---
+
+<form class="ar-capture" id={id} method="post" action={action} data-accent={accent} aria-labelledby={titleId}>
+  <div class="ar-capture__head">
+    <span class="ar-capture__icon" aria-hidden="true"><Icon name="bell" /></span>
+    <div>
+      <Heading class="ar-capture__title" id={titleId}>{title}</Heading>
+      {description && <p class="ar-fine">{description}</p>}
+    </div>
+  </div>
+  {Object.entries(hidden).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
+  <div class="ar-capture__fields">
+    <Input
+      id={email.id}
+      name={email.name}
+      label={email.label}
+      type="email"
+      required
+      maxlength={email.maxlength ?? 254}
+      autocomplete={email.autocomplete ?? 'email'}
+      placeholder="you@district.org"
+      aria-describedby={privacyId}
+    />
+    {
+      extra && (
+        <Input
+          id={extra.id}
+          name={extra.name}
+          label={extra.label}
+          optional
+          type="text"
+          maxlength={extra.maxlength ?? 120}
+          autocomplete={extra.autocomplete}
+        />
+      )
+    }
+    <Button type="submit" trailingIcon="arrow">{submitLabel}</Button>
+  </div>
+  <p class="ar-capture__privacy" id={privacyId}>
+    <Icon name="shield" />
+    <span>{privacy}</span>
+  </p>
+  <p class="ar-capture__status" id={statusId} role="status" aria-live="polite" hidden></p>
+</form>

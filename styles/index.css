@@ -1,0 +1,11 @@
+@layer ui-sdk;
+
+/* Everything for a site without Tailwind. Tailwind sites import the layers one by one (see README). */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './ui-bridge.css';
+@import '@ui-sdk/core/web.css' layer(ui-sdk);
+@import './components.css';
+@import './interactive.css';
+@import './motion.css';

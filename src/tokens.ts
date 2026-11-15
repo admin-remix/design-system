@@ -1,0 +1,445 @@
+import {
+  contrastRatio,
+  ensureContrast,
+  hexToOklch,
+  mix,
+  oklchToHex,
+  readableOn,
+  shiftLightness,
+  withAlpha,
+} from './color.ts';
+
+export const ACCENTS = ['adminremix', 'assetremix', 'chromebook-getter', 'mes'] as const;
+export type AccentId = (typeof ACCENTS)[number];
+
+export const ACCENT_NAMES: Record<AccentId, string> = {
+  adminremix: 'AdminRemix',
+  assetremix: 'AssetRemix',
+  'chromebook-getter': 'Chromebook Getter',
+  mes: 'Meet Enhancement Suite',
+};
+
+export interface PaletteSeed {
+  id: string;
+  name: string;
+  summary: string;
+  /** Hue and chroma used to tint the neutral grays. */
+  neutral: { hue: number; chroma: number };
+  /** Darkest text and inverse surfaces. */
+  ink: string;
+  /** AdminRemix base action color. Product accents sit beside it. */
+  brand: string;
+  products: Record<Exclude<AccentId, 'adminremix'>, string>;
+  /** Mesh / aurora gradient stops (brand-agnostic atmosphere). */
+  mesh: {
+    indigo: string;
+    violet: string;
+    cyan: string;
+    coral: string;
+  };
+}
+
+/**
+ * Harbor: deep navy ink, coral brand, and Stripe-inspired mesh stops
+ * (indigo / violet / cyan / coral) for heroes and section accents.
+ */
+export const PALETTE = {
+  id: 'harbor',
+  name: 'Harbor',
+  summary: 'Deep navy, coral brand, and indigo–violet–cyan–coral mesh gradients.',
+  neutral: { hue: 250, chroma: 0.014 },
+  ink: '#0a2540',
+  brand: '#f46d1f',
+  products: {
+    assetremix: '#635bff',
+    'chromebook-getter': '#e5484d',
+    mes: '#00d4ff',
+  },
+  mesh: {
+    indigo: '#635bff',
+    violet: '#7a73ff',
+    cyan: '#00d4ff',
+    coral: '#ff6a3d',
+  },
+} as const satisfies PaletteSeed;
+
+export type Mode = 'light' | 'dark';
+
+const STATUS_SEEDS = { success: '#16a34a', warning: '#d97706', danger: '#dc2626', info: '#635bff' } as const;
+
+export interface RoleSet {
+  solid: string;
+  hover: string;
+  on: string;
+  text: string;
+  soft: string;
+  softText: string;
+  border: string;
+}
+
+export interface SemanticColors {
+  bg: string;
+  bgSubtle: string;
+  surface: string;
+  surfaceSubtle: string;
+  surfaceSunken: string;
+  border: string;
+  borderStrong: string;
+  borderInput: string;
+  text: string;
+  textMuted: string;
+  textSubtle: string;
+  inverseBg: string;
+  inverseSurface: string;
+  inverseText: string;
+  inverseMuted: string;
+  inverseBorder: string;
+  focus: string;
+  brand: RoleSet;
+  products: Record<AccentId, RoleSet>;
+  status: Record<keyof typeof STATUS_SEEDS, RoleSet>;
+  glowA: string;
+  glowB: string;
+  glowC: string;
+  /** Opaque color at the strongest point of glowA over bg. */
+  glowPeak: string;
+  shadowColor: string;
+  meshIndigo: string;
+  meshViolet: string;
+  meshCyan: string;
+  meshCoral: string;
+  glass: string;
+  glassBorder: string;
+}
+
+function neutral(seed: PaletteSeed, l: number, chromaScale = 1): string {
+  return oklchToHex({ l, c: seed.neutral.chroma * chromaScale, h: seed.neutral.hue });
+}
+
+function roleSet(solidSeed: string, mode: Mode, surfaces: string[], ink: string): RoleSet {
+  const base = hexToOklch(solidSeed);
+  const on = readableOn(solidSeed, '#ffffff', ink);
+  const solid = ensureContrast(solidSeed, on, 4.5);
+  const awayFromOn = on === '#ffffff' ? -0.06 : 0.06;
+  const hover = ensureContrast(shiftLightness(solid, base.l < 0.3 ? -awayFromOn : awayFromOn), on, 4.5);
+  const text = surfaces.reduce((color, surface) => ensureContrast(color, surface, 4.5), solid);
+  const soft =
+    mode === 'light'
+      ? oklchToHex({ l: 0.962, c: Math.min(0.04, base.c * 0.3), h: base.h })
+      : oklchToHex({ l: 0.27, c: Math.min(0.06, base.c * 0.45), h: base.h });
+  const softText = ensureContrast(text, soft, 4.5);
+  const border =
+    mode === 'light'
+      ? oklchToHex({ l: 0.86, c: Math.min(0.09, base.c * 0.55), h: base.h })
+      : oklchToHex({ l: 0.4, c: Math.min(0.1, base.c * 0.6), h: base.h });
+  return { solid, hover, on, text, soft, softText, border };
+}
+
+export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
+  const light = mode === 'light';
+  const bg = light ? '#ffffff' : neutral(seed, 0.14, 1.5);
+  const bgSubtle = light ? neutral(seed, 0.975, 0.6) : neutral(seed, 0.175, 1.5);
+  const surface = light ? '#ffffff' : neutral(seed, 0.195, 1.5);
+  const surfaceSubtle = light ? neutral(seed, 0.985, 0.4) : neutral(seed, 0.22, 1.5);
+  const surfaceSunken = light ? neutral(seed, 0.955, 0.7) : neutral(seed, 0.135, 1.5);
+  const border = light ? neutral(seed, 0.91) : neutral(seed, 0.28, 1.5);
+  const borderStrong = light ? neutral(seed, 0.84) : neutral(seed, 0.38, 1.5);
+  const borderInput = ensureContrast(light ? neutral(seed, 0.7) : neutral(seed, 0.48, 1.4), surface, 3);
+  const text = light ? seed.ink : neutral(seed, 0.97, 0.5);
+  let textMuted = ensureContrast(light ? neutral(seed, 0.45, 1.8) : neutral(seed, 0.78, 1.1), bgSubtle, 4.5);
+  textMuted = ensureContrast(textMuted, surfaceSunken, 4.5);
+  let textSubtle = ensureContrast(light ? neutral(seed, 0.54, 1.8) : neutral(seed, 0.7, 1.1), bgSubtle, 4.5);
+  textSubtle = ensureContrast(textSubtle, surfaceSunken, 4.5);
+  const inverseBg = light ? seed.ink : neutral(seed, 0.96, 0.5);
+  const inverseSurface = light ? shiftLightness(seed.ink, 0.07) : neutral(seed, 0.92, 0.5);
+  const inverseText = light ? '#ffffff' : seed.ink;
+  const inverseMuted = ensureContrast(
+    ensureContrast(light ? neutral(seed, 0.8) : neutral(seed, 0.4, 1.4), inverseBg, 4.5),
+    inverseSurface,
+    4.5,
+  );
+  const inverseBorder = light ? shiftLightness(seed.ink, 0.16) : neutral(seed, 0.82, 0.5);
+
+  const brandSeed = light ? seed.brand : hexToOklch(seed.brand).l < 0.3 ? neutral(seed, 0.95, 0.6) : seed.brand;
+  const glowBase = seed.mesh.indigo;
+  const glowAlpha = light ? 0.28 : 0.32;
+  const glowPeak = mix(glowBase, glowAlpha, bg);
+  const roleSurfaces = [bgSubtle, surface, surfaceSubtle, surfaceSunken];
+  const brandRole = roleSet(brandSeed, mode, roleSurfaces, seed.ink);
+  // Hero links and eyebrows sit on the glow, so brand text must clear its brightest point too.
+  const brand = { ...brandRole, text: ensureContrast(brandRole.text, glowPeak, 4.5) };
+  const products = {
+    adminremix: brand,
+    assetremix: roleSet(seed.products.assetremix, mode, roleSurfaces, seed.ink),
+    'chromebook-getter': roleSet(seed.products['chromebook-getter'], mode, roleSurfaces, seed.ink),
+    mes: roleSet(seed.products.mes, mode, roleSurfaces, seed.ink),
+  };
+  const status = Object.fromEntries(
+    Object.entries(STATUS_SEEDS).map(([key, value]) => [key, roleSet(value, mode, roleSurfaces, seed.ink)]),
+  ) as SemanticColors['status'];
+
+  return {
+    bg,
+    bgSubtle,
+    surface,
+    surfaceSubtle,
+    surfaceSunken,
+    border,
+    borderStrong,
+    borderInput,
+    text,
+    textMuted,
+    textSubtle,
+    inverseBg,
+    inverseSurface,
+    inverseText,
+    inverseMuted,
+    inverseBorder,
+    focus: brand.text,
+    brand,
+    products,
+    status,
+    glowA: withAlpha(seed.mesh.indigo, glowAlpha),
+    glowPeak,
+    glowB: withAlpha(seed.mesh.cyan, light ? 0.22 : 0.26),
+    glowC: withAlpha(seed.mesh.coral, light ? 0.2 : 0.24),
+    shadowColor: light ? seed.ink : '#000000',
+    meshIndigo: seed.mesh.indigo,
+    meshViolet: seed.mesh.violet,
+    meshCyan: seed.mesh.cyan,
+    meshCoral: seed.mesh.coral,
+    glass: light ? withAlpha('#ffffff', 0.72) : withAlpha(neutral(seed, 0.2, 1.5), 0.72),
+    glassBorder: light ? withAlpha('#ffffff', 0.55) : withAlpha('#ffffff', 0.12),
+  };
+}
+
+export const typeScale = {
+  xs: ['0.75rem', '1.5'],
+  sm: ['0.875rem', '1.5'],
+  base: ['1rem', '1.6'],
+  lg: ['1.125rem', '1.55'],
+  xl: ['1.375rem', '1.4'],
+  '2xl': ['1.75rem', '1.28'],
+  '3xl': ['2.25rem', '1.18'],
+  '4xl': ['clamp(2.5rem, 1.9rem + 2vw, 3.25rem)', '1.08'],
+  '5xl': ['clamp(3.25rem, 2.2rem + 3.2vw, 4.5rem)', '1.02'],
+  '6xl': ['clamp(3.75rem, 2.4rem + 4vw, 5.5rem)', '1'],
+} as const;
+
+export const space = {
+  0: '0',
+  1: '0.25rem',
+  2: '0.5rem',
+  3: '0.75rem',
+  4: '1rem',
+  5: '1.25rem',
+  6: '1.5rem',
+  8: '2rem',
+  10: '2.5rem',
+  12: '3rem',
+  16: '4rem',
+  20: '5rem',
+  24: '6rem',
+  32: '8rem',
+} as const;
+
+export const radius = {
+  xs: '4px',
+  sm: '8px',
+  md: '10px',
+  lg: '14px',
+  xl: '18px',
+  '2xl': '24px',
+  full: '9999px',
+} as const;
+
+export const motion = {
+  duration: { fast: '140ms', base: '220ms', slow: '380ms', drift: '18s' },
+  ease: {
+    out: 'cubic-bezier(0.16, 1, 0.3, 1)',
+    inOut: 'cubic-bezier(0.65, 0, 0.35, 1)',
+    spring: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  },
+} as const;
+
+export const fonts = {
+  sans: "'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  display: "'Geist Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif",
+  mono: "'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace",
+} as const;
+
+function roleVars(prefix: string, role: RoleSet): string[] {
+  return [
+    `${prefix}: ${role.solid};`,
+    `${prefix}-hover: ${role.hover};`,
+    `${prefix}-on: ${role.on};`,
+    `${prefix}-text: ${role.text};`,
+    `${prefix}-soft: ${role.soft};`,
+    `${prefix}-soft-text: ${role.softText};`,
+    `${prefix}-border: ${role.border};`,
+  ];
+}
+
+function layeredShadow(color: string, mode: Mode): Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', string> {
+  const a = (n: number) => withAlpha(color, mode === 'light' ? n : n * 1.6);
+  return {
+    xs: `0 1px 1px ${a(0.04)}, 0 1px 2px ${a(0.04)}`,
+    sm: `0 1px 2px ${a(0.05)}, 0 4px 12px ${a(0.06)}`,
+    md: `0 2px 4px ${a(0.04)}, 0 8px 24px ${a(0.08)}, 0 16px 40px ${a(0.06)}`,
+    lg: `0 4px 8px ${a(0.05)}, 0 16px 40px ${a(0.1)}, 0 32px 64px ${a(0.08)}`,
+    xl: `0 8px 16px ${a(0.06)}, 0 24px 48px ${a(0.12)}, 0 48px 80px ${a(0.1)}`,
+  };
+}
+
+function colorVars(colors: SemanticColors, mode: Mode): string[] {
+  const shadows = layeredShadow(colors.shadowColor, mode);
+  return [
+    `color-scheme: ${mode};`,
+    `--ar-bg: ${colors.bg};`,
+    `--ar-bg-subtle: ${colors.bgSubtle};`,
+    `--ar-surface: ${colors.surface};`,
+    `--ar-surface-subtle: ${colors.surfaceSubtle};`,
+    `--ar-surface-sunken: ${colors.surfaceSunken};`,
+    `--ar-border: ${colors.border};`,
+    `--ar-border-strong: ${colors.borderStrong};`,
+    `--ar-border-input: ${colors.borderInput};`,
+    `--ar-text: ${colors.text};`,
+    `--ar-text-muted: ${colors.textMuted};`,
+    `--ar-text-subtle: ${colors.textSubtle};`,
+    `--ar-inverse-bg: ${colors.inverseBg};`,
+    `--ar-inverse-surface: ${colors.inverseSurface};`,
+    `--ar-inverse-text: ${colors.inverseText};`,
+    `--ar-inverse-muted: ${colors.inverseMuted};`,
+    `--ar-inverse-border: ${colors.inverseBorder};`,
+    `--ar-focus: ${colors.focus};`,
+    ...roleVars('--ar-brand', colors.brand),
+    ...ACCENTS.flatMap((id) => roleVars(`--ar-product-${id}`, colors.products[id])),
+    ...Object.entries(colors.status).flatMap(([key, role]) => roleVars(`--ar-${key}`, role)),
+    `--ar-glow-a: ${colors.glowA};`,
+    `--ar-glow-b: ${colors.glowB};`,
+    `--ar-glow-c: ${colors.glowC};`,
+    `--ar-mesh-indigo: ${colors.meshIndigo};`,
+    `--ar-mesh-violet: ${colors.meshViolet};`,
+    `--ar-mesh-cyan: ${colors.meshCyan};`,
+    `--ar-mesh-coral: ${colors.meshCoral};`,
+    `--ar-glass: ${colors.glass};`,
+    `--ar-glass-border: ${colors.glassBorder};`,
+    `--ar-shadow-xs: ${shadows.xs};`,
+    `--ar-shadow-sm: ${shadows.sm};`,
+    `--ar-shadow-md: ${shadows.md};`,
+    `--ar-shadow-lg: ${shadows.lg};`,
+    `--ar-shadow-xl: ${shadows.xl};`,
+    `--ar-gradient-brand: linear-gradient(135deg, ${colors.meshIndigo}, ${colors.meshViolet} 40%, ${colors.meshCoral});`,
+    `--ar-gradient-text: linear-gradient(105deg, ${colors.meshIndigo} 0%, ${colors.meshViolet} 35%, ${colors.meshCoral} 70%, ${colors.meshCyan} 100%);`,
+    `--ar-gradient-cta: linear-gradient(120deg, ${colors.inverseBg} 0%, color-mix(in oklab, ${colors.meshIndigo} 35%, ${colors.inverseBg}) 55%, color-mix(in oklab, ${colors.meshCoral} 28%, ${colors.inverseBg}) 100%);`,
+  ];
+}
+
+function block(selector: string, lines: string[]): string {
+  return `${selector} {\n${lines.map((line) => `  ${line}`).join('\n')}\n}\n`;
+}
+
+export function renderTokensCss(): string {
+  const scale = [
+    `--ar-font-sans: ${fonts.sans};`,
+    `--ar-font-display: ${fonts.display};`,
+    `--ar-font-mono: ${fonts.mono};`,
+    ...Object.entries(typeScale).flatMap(([key, [size, lineHeight]]) => [
+      `--ar-text-${key}: ${size};`,
+      `--ar-leading-${key}: ${lineHeight};`,
+    ]),
+    `--ar-tracking-tight: -0.04em;`,
+    `--ar-tracking-wide: 0.06em;`,
+    ...Object.entries(space).map(([key, value]) => `--ar-space-${key}: ${value};`),
+    ...Object.entries(radius).map(([key, value]) => `--ar-radius-${key}: ${value};`),
+    ...Object.entries(motion.duration).map(([key, value]) => `--ar-duration-${key}: ${value};`),
+    `--ar-ease-out: ${motion.ease.out};`,
+    `--ar-ease-in-out: ${motion.ease.inOut};`,
+    `--ar-ease-spring: ${motion.ease.spring};`,
+    `--ar-container: 1160px;`,
+    `--ar-container-narrow: 720px;`,
+    `--ar-header-height: 64px;`,
+  ];
+  const parts = [
+    '/* Generated by scripts/build-tokens.ts from src/tokens.ts. Do not edit by hand. */\n',
+    block(':root', scale),
+  ];
+  const light = semanticColors(PALETTE, 'light');
+  const dark = semanticColors(PALETTE, 'dark');
+  parts.push(block(":root,\n[data-theme='light']", colorVars(light, 'light')));
+  parts.push(block("[data-theme='dark']", colorVars(dark, 'dark')));
+
+  const suffixes = ['', '-hover', '-on', '-text', '-soft', '-soft-text', '-border'] as const;
+  const roleValues = (role: RoleSet) => [role.solid, role.hover, role.on, role.text, role.soft, role.softText, role.border];
+  // Each accent carries literal values for both modes. Custom properties inherit as computed values,
+  // so a nested data-theme can pick the nearest accent in its own mode from these.
+  for (const id of ACCENTS) {
+    const selector = id === 'adminremix' ? ":root,\n[data-accent='adminremix']" : `[data-accent='${id}']`;
+    const literals = (mode: Mode, role: RoleSet) =>
+      roleValues(role).map((value, i) => `--ar-accent-${mode}${suffixes[i]}: ${value};`);
+    parts.push(block(selector, [...literals('light', light.products[id]), ...literals('dark', dark.products[id])]));
+  }
+  const pick = (mode: Mode) => suffixes.map((suffix) => `--ar-accent${suffix}: var(--ar-accent-${mode}${suffix});`);
+  parts.push(block(":root,\n[data-theme='light']", pick('light')));
+  parts.push(block("[data-theme='dark']", pick('dark')));
+  for (const id of ACCENTS) {
+    parts.push(
+      block(
+        `[data-accent='${id}']`,
+        suffixes.map((suffix) => `--ar-accent${suffix}: var(--ar-product-${id}${suffix});`),
+      ),
+    );
+  }
+  return parts.join('\n');
+}
+
+export interface ContrastCheck {
+  mode: Mode;
+  pair: string;
+  ratio: number;
+  min: number;
+}
+
+/** Every foreground and background pairing the components use, with its WCAG AA minimum. */
+export function contrastChecks(): ContrastCheck[] {
+  const checks: ContrastCheck[] = [];
+  for (const mode of ['light', 'dark'] as Mode[]) {
+    const c = semanticColors(PALETTE, mode);
+    const add = (pair: string, fg: string, bg: string, min = 4.5) =>
+      checks.push({ mode, pair, ratio: contrastRatio(fg, bg), min });
+    for (const [name, bg] of Object.entries({
+      bg: c.bg,
+      bgSubtle: c.bgSubtle,
+      surface: c.surface,
+      surfaceSubtle: c.surfaceSubtle,
+      surfaceSunken: c.surfaceSunken,
+    })) {
+      add(`text on ${name}`, c.text, bg);
+      add(`textMuted on ${name}`, c.textMuted, bg);
+      add(`textSubtle on ${name}`, c.textSubtle, bg);
+      add(`focus on ${name}`, c.focus, bg, 3);
+    }
+    add('borderInput on surface', c.borderInput, c.surface, 3);
+    add('text on hero glow', c.text, c.glowPeak);
+    add('textMuted on hero glow', c.textMuted, c.glowPeak);
+    add('brand.text on hero glow', c.brand.text, c.glowPeak);
+    add('inverseText on inverseBg', c.inverseText, c.inverseBg);
+    add('inverseMuted on inverseBg', c.inverseMuted, c.inverseBg);
+    add('inverseMuted on inverseSurface', c.inverseMuted, c.inverseSurface);
+    const roles: [string, RoleSet][] = [
+      ['brand', c.brand],
+      ...ACCENTS.map((id) => [id, c.products[id]] as [string, RoleSet]),
+      ...Object.entries(c.status),
+    ];
+    for (const [name, role] of roles) {
+      add(`${name}.on on ${name}.solid`, role.on, role.solid);
+      add(`${name}.on on ${name}.hover`, role.on, role.hover);
+      add(`${name}.text on surface`, role.text, c.surface);
+      add(`${name}.text on bgSubtle`, role.text, c.bgSubtle);
+      add(`${name}.text on surfaceSubtle`, role.text, c.surfaceSubtle);
+      add(`${name}.text on surfaceSunken`, role.text, c.surfaceSunken);
+      add(`${name}.softText on ${name}.soft`, role.softText, role.soft);
+    }
+  }
+  return checks;
+}

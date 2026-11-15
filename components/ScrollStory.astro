@@ -1,0 +1,63 @@
+---
+export interface StoryStep {
+  id: string;
+  title: string;
+  body: string;
+  fragmentLabel: string;
+}
+
+interface Props {
+  steps: StoryStep[];
+  eyebrow?: string;
+  title?: string;
+  class?: string;
+}
+
+const {
+  steps,
+  eyebrow = 'Scroll story',
+  title = 'Fragments fly in and lock together',
+  class: className,
+} = Astro.props;
+---
+
+<section class:list={['ar-scroll-story', className]} data-scroll-story>
+  <div class="ar-scroll-story__stage" data-parallax data-parallax-speed="0.08">
+    <div class="ar-scroll-story__canvas">
+      {
+        steps.map((step, index) => (
+          <aside
+            class={`ar-scroll-story__fragment ar-scroll-story__fragment--${index + 1}`}
+            data-story-fragment={step.id}
+            style={`--ar-story-i: ${index}`}
+          >
+            <span class="ar-pulse-dot" aria-hidden="true"></span>
+            <strong>{step.fragmentLabel}</strong>
+          </aside>
+        ))
+      }
+      <svg class="ar-scroll-story__links" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">
+        <path class="ar-scroll-story__link" data-story-link="0" d="M20 25 C 40 30, 55 45, 70 55" />
+        <path class="ar-scroll-story__link" data-story-link="1" d="M28 70 C 45 60, 55 50, 78 40" />
+      </svg>
+      <div class="ar-scroll-story__hub">
+        <p class="ar-scroll-story__hub-label">Harbor runtime</p>
+        <p class="ar-scroll-story__hub-value">Connected</p>
+      </div>
+    </div>
+  </div>
+  <div class="ar-scroll-story__copy">
+    <p class="ar-eyebrow">{eyebrow}</p>
+    <h2>{title}</h2>
+    <ol class="ar-scroll-story__steps">
+      {
+        steps.map((step) => (
+          <li class="ar-scroll-story__step" data-story-step={step.id}>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

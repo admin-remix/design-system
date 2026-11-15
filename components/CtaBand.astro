@@ -1,0 +1,61 @@
+---
+import type { AccentId } from '../src/tokens.ts';
+import Button from './Button.astro';
+
+export interface CtaAction {
+  label: string;
+  href: string;
+  /** Extra attributes for the link, for example analytics data attributes. */
+  attrs?: Record<string, string | boolean | undefined>;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  body?: string;
+  primary: CtaAction;
+  secondary?: CtaAction;
+  accent?: AccentId;
+  layout?: 'inline' | 'stacked' | 'band';
+  headingLevel?: 2 | 3;
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  body,
+  primary,
+  secondary,
+  accent,
+  layout = 'inline',
+  headingLevel = 2,
+  class: className,
+} = Astro.props;
+
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+---
+
+<aside
+  class:list={['ar-cta', layout !== 'inline' && `ar-cta--${layout}`, className]}
+  data-accent={accent}
+  aria-label={eyebrow}
+>
+  <div class="ar-cta__copy">
+    <p class="ar-cta__eyebrow">{eyebrow}</p>
+    <Heading class="ar-cta__title">{title}</Heading>
+    {body && <p class="ar-cta__body">{body}</p>}
+  </div>
+  <div class="ar-cta__actions">
+    <Button href={primary.href} size={layout === 'band' ? 'lg' : 'md'} trailingIcon="arrow" {...primary.attrs}>
+      {primary.label}
+    </Button>
+    {
+      secondary && (
+        <Button href={secondary.href} variant="secondary" size={layout === 'band' ? 'lg' : 'md'} {...secondary.attrs}>
+          {secondary.label}
+        </Button>
+      )
+    }
+  </div>
+</aside>

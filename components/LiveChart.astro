@@ -1,0 +1,59 @@
+---
+interface Props {
+  title?: string;
+  value?: string;
+  delta?: string;
+  status?: string;
+  class?: string;
+}
+
+const {
+  title = 'District sync health',
+  value = '98.4%',
+  delta = '+1.2% this week',
+  status = 'Syncing North Campus carts…',
+  class: className,
+} = Astro.props;
+
+const bars = [42, 58, 51, 73, 66, 88, 79];
+const path =
+  'M0 78 C 40 70, 70 88, 110 60 S 180 20, 220 34 S 300 70, 340 48 S 400 18, 440 28';
+---
+
+<article class:list={['ar-live-chart', 'ar-reveal', className]} data-live-chart>
+  <header class="ar-live-chart__head">
+    <div>
+      <p class="ar-live-chart__eyebrow">
+        <span class="ar-pulse-dot" aria-hidden="true"></span>
+        {title}
+      </p>
+      <p class="ar-live-chart__value" data-count="98" data-suffix="%">{value}</p>
+      <p class="ar-live-chart__delta">{delta}</p>
+    </div>
+    <p class="ar-live-chart__status">
+      <span data-typing data-typing-text={status} data-typing-loop>{status}</span>
+      <span class="ar-typing-caret" aria-hidden="true"></span>
+    </p>
+  </header>
+  <svg class="ar-live-chart__svg" viewBox="0 0 440 100" role="img" aria-label={`${title} trend`}>
+    <defs>
+      <linearGradient id="arChartFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--ar-accent)" stop-opacity="0.35"></stop>
+        <stop offset="100%" stop-color="var(--ar-accent)" stop-opacity="0"></stop>
+      </linearGradient>
+    </defs>
+    <path class="ar-live-chart__area" d={`${path} L440 100 L0 100 Z`} fill="url(#arChartFill)"></path>
+    <path class="ar-live-chart__line" data-chart-line d={path} fill="none" stroke="var(--ar-accent)" stroke-width="3" stroke-linecap="round"></path>
+  </svg>
+  <div class="ar-live-chart__bars" aria-hidden="true">
+    {
+      bars.map((height, index) => (
+        <span
+          class="ar-live-chart__bar"
+          data-chart-bar
+          style={`--ar-bar: ${height}%; --ar-bar-delay: ${index * 60}ms`}
+        />
+      ))
+    }
+  </div>
+</article>

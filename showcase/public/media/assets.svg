@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#635bff"/>
+      <stop offset="45%" stop-color="#ff5a1f"/>
+      <stop offset="100%" stop-color="#00d4c8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <rect x="40" y="40" width="1200" height="720" rx="24" fill="#0a1228" fill-opacity="0.55"/>
+  <text x="72" y="92" fill="#fff" font-family="ui-sans-serif,system-ui" font-size="28" font-weight="700">AssetRemix workspace</text>
+  <text x="72" y="124" fill="#fff" fill-opacity="0.75" font-family="ui-sans-serif,system-ui" font-size="16">PLACEHOLDER SAMPLE APP UI — not a customer screenshot</text>
+  
+  <rect x="72" y="160" width="760" height="500" rx="16" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="96" y="196" fill="#0a1228" font-family="ui-sans-serif,system-ui" font-size="18" font-weight="700">Campus map</text>
+  <rect x="96" y="216" width="712" height="10" rx="5" fill="#00d4c8" fill-opacity="0.25"/>
+  <rect x="96" y="236" width="498" height="10" rx="5" fill="#0a1228" fill-opacity="0.12"/>
+
+  <rect x="860" y="160" width="340" height="230" rx="16" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="884" y="196" fill="#0a1228" font-family="ui-sans-serif,system-ui" font-size="18" font-weight="700">Open tickets</text>
+  <rect x="884" y="216" width="292" height="10" rx="5" fill="#00d4c8" fill-opacity="0.25"/>
+  <rect x="884" y="236" width="204" height="10" rx="5" fill="#0a1228" fill-opacity="0.12"/>
+
+  <rect x="860" y="420" width="340" height="240" rx="16" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="884" y="456" fill="#0a1228" font-family="ui-sans-serif,system-ui" font-size="18" font-weight="700">Audit trail</text>
+  <rect x="884" y="476" width="292" height="10" rx="5" fill="#00d4c8" fill-opacity="0.25"/>
+  <rect x="884" y="496" width="204" height="10" rx="5" fill="#0a1228" fill-opacity="0.12"/>
+
+  <text x="72" y="730" fill="#fff" fill-opacity="0.55" font-family="ui-monospace,monospace" font-size="14">assets</text>
+</svg>

@@ -1,0 +1,233 @@
+/* Scroll reveal, staggered entrances, counters, and hover micro-interactions.
+   Transform/opacity only. Honors prefers-reduced-motion via base.css. */
+
+.ar-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--ar-duration-slow) var(--ar-ease-out),
+    transform var(--ar-duration-slow) var(--ar-ease-out);
+  transition-delay: calc(var(--ar-reveal-delay, 0) * 70ms);
+}
+
+.ar-reveal.is-visible,
+.ar-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.ar-reveal--left {
+  transform: translateX(-18px);
+}
+
+.ar-reveal--right {
+  transform: translateX(18px);
+}
+
+.ar-reveal--scale {
+  transform: scale(0.96);
+}
+
+.ar-stagger > .ar-reveal:nth-child(1) {
+  --ar-reveal-delay: 0;
+}
+.ar-stagger > .ar-reveal:nth-child(2) {
+  --ar-reveal-delay: 1;
+}
+.ar-stagger > .ar-reveal:nth-child(3) {
+  --ar-reveal-delay: 2;
+}
+.ar-stagger > .ar-reveal:nth-child(4) {
+  --ar-reveal-delay: 3;
+}
+.ar-stagger > .ar-reveal:nth-child(5) {
+  --ar-reveal-delay: 4;
+}
+.ar-stagger > .ar-reveal:nth-child(6) {
+  --ar-reveal-delay: 5;
+}
+
+.ar-magnetic {
+  transition: transform var(--ar-duration-base) var(--ar-ease-out);
+  will-change: transform;
+}
+
+.ar-lift {
+  transition:
+    transform var(--ar-duration-base) var(--ar-ease-out),
+    box-shadow var(--ar-duration-base) var(--ar-ease-out);
+}
+
+.ar-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ar-shadow-lg);
+}
+
+.ar-tilt {
+  transform-style: preserve-3d;
+  transition: transform var(--ar-duration-base) var(--ar-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ar-tilt[data-tilt-active] {
+    transform: perspective(900px)
+      rotateX(calc(var(--ar-tilt-y, 0) * 1deg))
+      rotateY(calc(var(--ar-tilt-x, 0) * 1deg))
+      translateY(-2px);
+  }
+
+  .ar-tilt:hover:not([data-tilt-active]) {
+    transform: perspective(900px) rotateX(2deg) rotateY(-3deg) translateY(-2px);
+  }
+}
+
+@keyframes ar-gradient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(2%, -3%, 0) scale(1.04);
+  }
+  66% {
+    transform: translate3d(-3%, 2%, 0) scale(1.02);
+  }
+}
+
+@keyframes ar-float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ar-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.ar-stat__value[data-count] {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--ar-font-mono);
+  letter-spacing: -0.02em;
+}
+
+/* Cursor-reactive glow */
+.ar-cursor-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ar-cursor-glow__blob {
+  position: absolute;
+  width: min(55vw, 520px);
+  height: min(55vw, 520px);
+  left: var(--ar-pointer-x, 50%);
+  top: var(--ar-pointer-y, 40%);
+  translate: -50% -50%;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, color-mix(in oklab, var(--ar-accent) 45%, transparent) 0%, transparent 68%),
+    radial-gradient(circle at 70% 30%, color-mix(in oklab, var(--ar-product-assetremix) 35%, transparent), transparent 60%);
+  opacity: 0.35;
+  filter: blur(8px);
+  transition: opacity var(--ar-duration-base) var(--ar-ease-out);
+  will-change: left, top;
+}
+
+.ar-cursor-glow.is-active .ar-cursor-glow__blob,
+.is-pointer-active > .ar-cursor-glow .ar-cursor-glow__blob {
+  opacity: 0.75;
+}
+
+.ar-cursor-glow__spark {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  left: var(--ar-pointer-x, 50%);
+  top: var(--ar-pointer-y, 40%);
+  translate: -50% -50%;
+  border-radius: 999px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--ar-product-mes) 50%, transparent), transparent 70%);
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.ar-cursor-glow.is-active .ar-cursor-glow__spark {
+  opacity: 0.55;
+}
+
+/* Pulse / live dots */
+.ar-pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ar-success);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--ar-success) 55%, transparent);
+  animation: ar-pulse-dot 1.8s var(--ar-ease-in-out) infinite;
+}
+
+.ar-pulse-dot--sm {
+  width: 6px;
+  height: 6px;
+}
+
+.ar-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: var(--ar-radius-full);
+  border: 1px solid color-mix(in oklab, var(--ar-border) 80%, transparent);
+  background: color-mix(in oklab, var(--ar-surface) 80%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: var(--ar-text-xs);
+  font-weight: 650;
+  color: var(--ar-text);
+}
+
+.ar-status-chip--live .ar-pulse-dot { background: var(--ar-accent); }
+.ar-status-chip--warn .ar-pulse-dot { background: var(--ar-warning); }
+
+.ar-typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--ar-accent);
+  vertical-align: text-bottom;
+  animation: ar-caret 1s steps(1) infinite;
+}
+
+@keyframes ar-pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 0%, transparent); transform: scale(1); }
+  50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--ar-success) 18%, transparent); transform: scale(1.05); }
+}
+
+@keyframes ar-caret {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-cursor-glow__blob,
+  .ar-cursor-glow__spark,
+  .ar-pulse-dot,
+  .ar-typing-caret {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#635bff"/>
+      <stop offset="45%" stop-color="#ff5a1f"/>
+      <stop offset="100%" stop-color="#00d4c8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <rect x="40" y="40" width="1200" height="720" rx="24" fill="#0a1228" fill-opacity="0.55"/>
+  <text x="72" y="92" fill="#fff" font-family="ui-sans-serif,system-ui" font-size="28" font-weight="700">Audit without spreadsheets</text>
+  <text x="72" y="124" fill="#fff" fill-opacity="0.75" font-family="ui-sans-serif,system-ui" font-size="16">PLACEHOLDER SAMPLE APP UI — not a customer screenshot</text>
+  
+  <rect x="72" y="180" width="1136" height="460" rx="16" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="96" y="216" fill="#0a1228" font-family="ui-sans-serif,system-ui" font-size="18" font-weight="700">Audit timeline</text>
+  <rect x="96" y="236" width="1088" height="10" rx="5" fill="#00d4c8" fill-opacity="0.25"/>
+  <rect x="96" y="256" width="761" height="10" rx="5" fill="#0a1228" fill-opacity="0.12"/>
+
+  <text x="72" y="730" fill="#fff" fill-opacity="0.55" font-family="ui-monospace,monospace" font-size="14">tour-3</text>
+</svg>

@@ -1,0 +1,130 @@
+{
+  "name": "@adminremix/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AdminRemix Harbor design system: visual tokens and styles over UI SDK behaviors. Apps import only this package.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/admin-remix/design-system.git"
+  },
+  "sideEffects": [
+    "*.css",
+    "**/*.css",
+    "./styles/**/*.css",
+    "./web/index.ts",
+    "./web/index.js",
+    "./web/**/*.ts",
+    "./web/**/*.js",
+    "web/index.ts",
+    "web/index.js",
+    "web/**/*.ts",
+    "web/**/*.js",
+    "./vue/index.ts",
+    "./vue/index.js",
+    "./vue/**/*.ts",
+    "./vue/**/*.js",
+    "vue/index.ts",
+    "vue/index.js",
+    "vue/**/*.ts",
+    "vue/**/*.js"
+  ],
+  "files": [
+    "components",
+    "docs",
+    "scripts/build-tokens.ts",
+    "src",
+    "styles",
+    "tailwind",
+    "web",
+    "vue",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "exports": {
+    "./styles.css": "./styles/index.css",
+    "./fonts.css": "./styles/fonts.css",
+    "./tokens.css": "./styles/tokens.css",
+    "./base.css": "./styles/base.css",
+    "./components.css": "./styles/components.css",
+    "./motion.css": "./styles/motion.css",
+    "./ui-sdk.css": "./styles/ui-bridge.css",
+    "./ui-bridge.css": "./styles/ui-bridge.css",
+    "./tailwind-preset": "./tailwind/preset.js",
+    "./theme": "./src/theme.ts",
+    "./tokens": "./src/tokens.ts",
+    "./color": "./src/color.ts",
+    "./motion": "./src/motion.ts",
+    "./client": "./web/index.ts",
+    "./web": "./web/index.ts",
+    "./web/agent": "./web/agent.ts",
+    "./agent": "./web/agent.ts",
+    "./components/*": "./components/*",
+    "./web/accordion": "./web/accordion.ts",
+    "./web/navigation-menu": "./web/navigation-menu.ts",
+    "./web/menu": "./web/menu.ts",
+    "./web/tabs": "./web/tabs.ts",
+    "./web/dialog": "./web/dialog.ts",
+    "./web/popover": "./web/popover.ts",
+    "./web/select": "./web/select.ts",
+    "./web/combobox": "./web/combobox.ts",
+    "./web/toast": "./web/toast.ts",
+    "./web/button": "./web/button.ts",
+    "./web/field": "./web/field.ts",
+    "./web/input": "./web/input.ts",
+    "./web/textarea": "./web/textarea.ts",
+    "./web/collapsible": "./web/collapsible.ts",
+    "./web/checkbox": "./web/checkbox.ts",
+    "./web/switch": "./web/switch.ts",
+    "./vue": "./vue/index.ts",
+    "./vue/agent": "./vue/agent.ts",
+    "./vue/*": "./vue/*.ts"
+  },
+  "scripts": {
+    "tokens": "node scripts/build-tokens.ts",
+    "test": "vitest run",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "build": "npm run tokens && npm run lint && npm test",
+    "showcase": "npm run build --prefix showcase",
+    "showcase:dev": "npm run dev --prefix showcase",
+    "vendor:pstack": "bash scripts/vendor-pstack.sh"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@ui-sdk/core": "0.1.0-beta.5",
+    "@ui-sdk/vue": "0.1.0-beta.5",
+    "@ui-sdk/web": "0.1.0-beta.5"
+  },
+  "peerDependencies": {
+    "astro": ">=5",
+    "tailwindcss": ">=3.4",
+    "vue": ">=3.5"
+  },
+  "peerDependenciesMeta": {
+    "astro": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "astro": "^7.4.11",
+    "jsdom": "^31.0.1",
+    "typescript": "5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.0",
+    "vue": "3.5.22"
+  },
+  "homepage": "https://github.com/admin-remix/design-system#readme",
+  "license": "UNLICENSED"
+}

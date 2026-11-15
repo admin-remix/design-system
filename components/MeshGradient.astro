@@ -1,0 +1,15 @@
+---
+interface Props {
+  /** Use static CSS fallback instead of animated blobs. */
+  static?: boolean;
+  class?: string;
+}
+
+const { static: isStatic = false, class: className } = Astro.props;
+---
+
+<div class:list={['ar-mesh', isStatic && 'ar-mesh--static', className]} aria-hidden="true">
+  <span class="ar-mesh__blob ar-mesh__blob--a"></span>
+  <span class="ar-mesh__blob ar-mesh__blob--b"></span>
+  <span class="ar-mesh__blob ar-mesh__blob--c"></span>
+</div>
