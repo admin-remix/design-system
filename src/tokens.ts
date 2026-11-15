@@ -39,33 +39,52 @@ export interface PaletteSeed {
   };
 }
 
+/** Shuffle brand tokens (version C). coral-500 is display/mark only on light. */
+export const SHUFFLE = {
+  coral500: '#FF5A5F',
+  coral600: '#CC3339',
+  coral700: '#B42A30',
+  violet500: '#6B5CFF',
+  violet300: '#9D93FF',
+  night900: '#17122B',
+  apricot300: '#FFB27A',
+  cream50: '#FFF4EA',
+  white: '#FFFFFF',
+} as const;
+
 /**
- * Harbor: deep navy ink, coral brand, and Stripe-inspired mesh stops
- * (indigo / violet / cyan / coral) for heroes and section accents.
+ * Harbor: Night Vinyl ink, Coral Ink actions, and Stripe-style mesh rebuilt
+ * from Ultraviolet / Apricot / Remix Coral.
  */
 export const PALETTE = {
   id: 'harbor',
   name: 'Harbor',
-  summary: 'Deep navy, coral brand, and indigo–violet–cyan–coral mesh gradients.',
-  neutral: { hue: 250, chroma: 0.014 },
-  ink: '#0a2540',
-  brand: '#f46d1f',
+  summary: 'Shuffle brand — Night Vinyl, Coral Ink, Ultraviolet–Apricot–Coral mesh.',
+  neutral: { hue: 265, chroma: 0.02 },
+  ink: SHUFFLE.night900,
+  /** Coral Ink — links, coral text, primary buttons with white label on light. */
+  brand: SHUFFLE.coral600,
   products: {
-    assetremix: '#635bff',
-    'chromebook-getter': '#e5484d',
-    mes: '#00d4ff',
+    assetremix: SHUFFLE.violet500,
+    'chromebook-getter': SHUFFLE.coral600,
+    mes: SHUFFLE.violet500,
   },
   mesh: {
-    indigo: '#635bff',
-    violet: '#7a73ff',
-    cyan: '#00d4ff',
-    coral: '#ff6a3d',
+    indigo: SHUFFLE.violet500,
+    violet: SHUFFLE.violet300,
+    cyan: SHUFFLE.apricot300,
+    coral: SHUFFLE.coral500,
   },
 } as const satisfies PaletteSeed;
 
 export type Mode = 'light' | 'dark';
 
-const STATUS_SEEDS = { success: '#16a34a', warning: '#d97706', danger: '#dc2626', info: '#635bff' } as const;
+const STATUS_SEEDS = {
+  success: '#16a34a',
+  warning: '#d97706',
+  danger: SHUFFLE.coral700,
+  info: SHUFFLE.violet500,
+} as const;
 
 export interface RoleSet {
   solid: string;
@@ -137,37 +156,45 @@ function roleSet(solidSeed: string, mode: Mode, surfaces: string[], ink: string)
 
 export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
   const light = mode === 'light';
-  const bg = light ? '#ffffff' : neutral(seed, 0.14, 1.5);
-  const bgSubtle = light ? neutral(seed, 0.975, 0.6) : neutral(seed, 0.175, 1.5);
-  const surface = light ? '#ffffff' : neutral(seed, 0.195, 1.5);
-  const surfaceSubtle = light ? neutral(seed, 0.985, 0.4) : neutral(seed, 0.22, 1.5);
-  const surfaceSunken = light ? neutral(seed, 0.955, 0.7) : neutral(seed, 0.135, 1.5);
-  const border = light ? neutral(seed, 0.91) : neutral(seed, 0.28, 1.5);
-  const borderStrong = light ? neutral(seed, 0.84) : neutral(seed, 0.38, 1.5);
-  const borderInput = ensureContrast(light ? neutral(seed, 0.7) : neutral(seed, 0.48, 1.4), surface, 3);
-  const text = light ? seed.ink : neutral(seed, 0.97, 0.5);
-  let textMuted = ensureContrast(light ? neutral(seed, 0.45, 1.8) : neutral(seed, 0.78, 1.1), bgSubtle, 4.5);
+  const bg = light ? SHUFFLE.cream50 : SHUFFLE.night900;
+  const bgSubtle = light ? mix(SHUFFLE.cream50, 0.55, SHUFFLE.white) : neutral(seed, 0.18, 1.4);
+  const surface = light ? SHUFFLE.white : neutral(seed, 0.2, 1.4);
+  const surfaceSubtle = light ? mix(SHUFFLE.cream50, 0.35, SHUFFLE.white) : neutral(seed, 0.225, 1.4);
+  const surfaceSunken = light ? mix(SHUFFLE.apricot300, 0.12, SHUFFLE.cream50) : neutral(seed, 0.145, 1.4);
+  const border = light ? neutral(seed, 0.88) : neutral(seed, 0.3, 1.4);
+  const borderStrong = light ? neutral(seed, 0.8) : neutral(seed, 0.4, 1.4);
+  const borderInput = ensureContrast(light ? neutral(seed, 0.68) : neutral(seed, 0.5, 1.3), surface, 3);
+  const text = light ? seed.ink : SHUFFLE.cream50;
+  let textMuted = ensureContrast(light ? neutral(seed, 0.42, 1.6) : neutral(seed, 0.78, 1.0), bgSubtle, 4.5);
   textMuted = ensureContrast(textMuted, surfaceSunken, 4.5);
-  let textSubtle = ensureContrast(light ? neutral(seed, 0.54, 1.8) : neutral(seed, 0.7, 1.1), bgSubtle, 4.5);
+  let textSubtle = ensureContrast(light ? neutral(seed, 0.5, 1.6) : neutral(seed, 0.7, 1.0), bgSubtle, 4.5);
   textSubtle = ensureContrast(textSubtle, surfaceSunken, 4.5);
-  const inverseBg = light ? seed.ink : neutral(seed, 0.96, 0.5);
-  const inverseSurface = light ? shiftLightness(seed.ink, 0.07) : neutral(seed, 0.92, 0.5);
-  const inverseText = light ? '#ffffff' : seed.ink;
+  const inverseBg = light ? seed.ink : SHUFFLE.cream50;
+  const inverseSurface = light ? shiftLightness(seed.ink, 0.07) : mix(SHUFFLE.cream50, 0.08, SHUFFLE.apricot300);
+  const inverseText = light ? SHUFFLE.white : seed.ink;
   const inverseMuted = ensureContrast(
-    ensureContrast(light ? neutral(seed, 0.8) : neutral(seed, 0.4, 1.4), inverseBg, 4.5),
+    ensureContrast(light ? neutral(seed, 0.78) : neutral(seed, 0.4, 1.4), inverseBg, 4.5),
     inverseSurface,
     4.5,
   );
   const inverseBorder = light ? shiftLightness(seed.ink, 0.16) : neutral(seed, 0.82, 0.5);
 
-  const brandSeed = light ? seed.brand : hexToOklch(seed.brand).l < 0.3 ? neutral(seed, 0.95, 0.6) : seed.brand;
   const glowBase = seed.mesh.indigo;
-  const glowAlpha = light ? 0.28 : 0.32;
+  const glowAlpha = light ? 0.26 : 0.34;
   const glowPeak = mix(glowBase, glowAlpha, bg);
-  const roleSurfaces = [bgSubtle, surface, surfaceSubtle, surfaceSunken];
-  const brandRole = roleSet(brandSeed, mode, roleSurfaces, seed.ink);
-  // Hero links and eyebrows sit on the glow, so brand text must clear its brightest point too.
-  const brand = { ...brandRole, text: ensureContrast(brandRole.text, glowPeak, 4.5) };
+  const roleSurfaces = [bgSubtle, surface, surfaceSubtle, surfaceSunken, bg];
+  // Coral Ink solid / Coral Deep hover / white label — pinned for AA (brand.json).
+  const brandSoft = roleSet(SHUFFLE.coral600, mode, roleSurfaces, seed.ink);
+  const brandTextSeed = light ? SHUFFLE.coral600 : SHUFFLE.coral500;
+  const brand: RoleSet = {
+    solid: SHUFFLE.coral600,
+    hover: SHUFFLE.coral700,
+    on: SHUFFLE.white,
+    text: ensureContrast(brandTextSeed, glowPeak, 4.5),
+    soft: brandSoft.soft,
+    softText: ensureContrast(light ? SHUFFLE.coral600 : SHUFFLE.coral500, brandSoft.soft, 4.5),
+    border: brandSoft.border,
+  };
   const products = {
     adminremix: brand,
     assetremix: roleSet(seed.products.assetremix, mode, roleSurfaces, seed.ink),
@@ -208,8 +235,8 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
     meshViolet: seed.mesh.violet,
     meshCyan: seed.mesh.cyan,
     meshCoral: seed.mesh.coral,
-    glass: light ? withAlpha('#ffffff', 0.72) : withAlpha(neutral(seed, 0.2, 1.5), 0.72),
-    glassBorder: light ? withAlpha('#ffffff', 0.55) : withAlpha('#ffffff', 0.12),
+    glass: light ? withAlpha(SHUFFLE.white, 0.78) : withAlpha(neutral(seed, 0.2, 1.4), 0.78),
+    glassBorder: light ? withAlpha(SHUFFLE.white, 0.55) : withAlpha(SHUFFLE.white, 0.12),
   };
 }
 
@@ -263,9 +290,9 @@ export const motion = {
 } as const;
 
 export const fonts = {
-  sans: "'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
-  display: "'Geist Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif",
-  mono: "'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace",
+  sans: "'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  display: "'Bricolage Grotesque', 'Inter', ui-sans-serif, system-ui, sans-serif",
+  mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
 } as const;
 
 function roleVars(prefix: string, role: RoleSet): string[] {
@@ -291,10 +318,24 @@ function layeredShadow(color: string, mode: Mode): Record<'xs' | 'sm' | 'md' | '
   };
 }
 
+function shuffleVars(): string[] {
+  return [
+    `--ar-coral-500: ${SHUFFLE.coral500};`,
+    `--ar-coral-600: ${SHUFFLE.coral600};`,
+    `--ar-coral-700: ${SHUFFLE.coral700};`,
+    `--ar-violet-500: ${SHUFFLE.violet500};`,
+    `--ar-violet-300: ${SHUFFLE.violet300};`,
+    `--ar-night-900: ${SHUFFLE.night900};`,
+    `--ar-apricot-300: ${SHUFFLE.apricot300};`,
+    `--ar-cream-50: ${SHUFFLE.cream50};`,
+  ];
+}
+
 function colorVars(colors: SemanticColors, mode: Mode): string[] {
   const shadows = layeredShadow(colors.shadowColor, mode);
   return [
     `color-scheme: ${mode};`,
+    ...shuffleVars(),
     `--ar-bg: ${colors.bg};`,
     `--ar-bg-subtle: ${colors.bgSubtle};`,
     `--ar-surface: ${colors.surface};`,

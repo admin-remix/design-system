@@ -1,0 +1,14 @@
+---
+import Logo from './Logo.astro';
+
+interface Props {
+  tone?: 'light' | 'dark' | 'mono' | 'auto';
+  label?: string;
+  class?: string;
+  height?: number | string;
+}
+
+const { tone = 'auto', label = 'AdminRemix', class: className, height = 32 } = Astro.props;
+---
+
+<Logo variant="mark" tone={tone} label={label} class={className} height={height} />

@@ -24,13 +24,13 @@ export const themeLink = {
 } as const;
 
 export const brand = {
-  name: 'Harbor',
-  sub: 'Design system',
-  mark: 'AR',
+  name: 'AdminRemix',
+  sub: 'Harbor design system',
+  mark: 'Shuffle',
 } as const;
 
 export const lede =
-  'Stripe-inspired gradients, polished surfaces, and playful motion for AdminRemix school IT products.';
+  'Shuffle brand — Night Vinyl, Coral Ink, and Ultraviolet–Apricot mesh for AdminRemix school IT products.';
 
 export const nav = {
   label: 'Page sections',
@@ -172,7 +172,7 @@ export const stats = [
 export const bento = [
   {
     title: 'Mesh aurora',
-    body: 'Animated indigo–violet–cyan–coral blobs with a static CSS fallback.',
+    body: 'Animated Ultraviolet–Apricot–Coral mesh blobs with a static CSS fallback.',
     wide: true,
     accent: true,
     mediaSrc: '/media/poster-dashboard.png',
@@ -206,7 +206,7 @@ export const featureRows = [
   {
     eyebrow: 'AssetRemix',
     title: 'One list for every device, painted with Harbor tokens.',
-    body: 'Deep navy sections, gradient CTAs, and accent-aware buttons keep each product distinct without fracturing the system.',
+    body: 'Night Vinyl sections, Coral Ink CTAs, and accent-aware buttons keep each product distinct without fracturing the system.',
     reverse: true,
     mediaSrc: '/media/assets.svg',
     mediaAlt: 'AssetRemix device list screenshot placeholder',
@@ -382,7 +382,7 @@ export const tabs = {
     {
       value: 'type',
       label: 'Type layer',
-      body: 'Inter carries the text. Geist carries the display. Geist Mono carries numbers.',
+      body: 'Inter carries UI and body. Bricolage Grotesque carries headings and the wordmark.',
     },
     {
       value: 'motion',
@@ -395,7 +395,7 @@ export const tabs = {
 export const dialog = {
   trigger: 'Open the palette dialog',
   title: 'Harbor palette',
-  description: 'Deep navy is the ink. Coral is the brand. Indigo and cyan light the mesh.',
+  description: 'Night Vinyl is the ink. Coral Ink is the action color. Ultraviolet and Apricot light the mesh.',
   close: 'Close the palette dialog',
 } as const;
 
@@ -458,7 +458,7 @@ export function controlLabels(): string[] {
     skipLabel,
     themeLink.toDark,
     themeLink.toLight,
-    `${brand.name} ${brand.sub}`,
+    'Shuffle home lockup',
     nav.label,
     ...nav.links.map((link) => link.label),
     nav.more.label,

@@ -2,7 +2,7 @@
 import SiteHeader from '@adminremix/design-system/components/SiteHeader.astro';
 import '../styles/global.css';
 import { resolveMode } from '@adminremix/design-system/theme';
-import { brand, lede, nav, skipLabel, themeLink, toasts } from '../content.ts';
+import { brand, lede, nav, themeLink, toasts } from '../content.ts';
 
 const mode = resolveMode(Astro.url.searchParams);
 const themeLabel = mode === 'dark' ? themeLink.toLight : themeLink.toDark;
@@ -35,20 +35,18 @@ const headerLinks = nav.links.map((link) => ({ href: link.href, label: link.labe
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href={Astro.url.pathname} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#17122B" />
+    <meta property="og:image" content="/og-image.png" />
     <title>{brand.name}</title>
     <meta name="description" content={lede} />
     {preview && <meta name="robots" content="noindex" />}
   </head>
   <body>
-    <SiteHeader
-      brandName={brand.name}
-      brandSub={brand.sub}
-      brandMark={brand.mark}
-      homeHref="/"
-      links={headerLinks}
-      navLabel={nav.label}
-      skipTarget="#content"
-    >
+    <SiteHeader homeHref="/" links={headerLinks} navLabel={nav.label} skipTarget="#content">
       <a id="theme-link" slot="actions" class="ar-btn ar-btn--ghost ar-btn--sm" href={themeHref}>{themeLabel}</a>
     </SiteHeader>
     <main id="content">

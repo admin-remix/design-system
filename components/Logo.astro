@@ -1,0 +1,67 @@
+---
+import { brandSvgs } from '../src/brand-assets.ts';
+
+/**
+ * Shuffle brand mark / lockup. Use on light surfaces with tone="light" (default),
+ * on Night Vinyl with tone="dark", or mono for single-color treatments.
+ */
+export type LogoVariant = 'mark' | 'lockup';
+export type LogoTone = 'light' | 'dark' | 'mono' | 'auto';
+
+interface Props {
+  variant?: LogoVariant;
+  /** light = color on cream/white; dark = color on Night; mono = single fill; auto = CSS swaps light/dark. */
+  tone?: LogoTone;
+  /** Accessible name when the logo is the sole content of a link. */
+  label?: string;
+  class?: string;
+  height?: number | string;
+}
+
+const {
+  variant = 'lockup',
+  tone = 'auto',
+  label = 'AdminRemix',
+  class: className = '',
+  height = variant === 'lockup' ? 28 : 32,
+} = Astro.props;
+
+const h = typeof height === 'number' ? `${height}px` : height;
+const named = Boolean(label);
+
+function pick(v: LogoVariant, t: 'light' | 'dark' | 'mono'): string {
+  if (v === 'mark') {
+    if (t === 'mono') return brandSvgs.markMonoLight;
+    return t === 'dark' ? brandSvgs.markOnDark : brandSvgs.mark;
+  }
+  if (t === 'mono') return brandSvgs.lockupMonoLight;
+  return t === 'dark' ? brandSvgs.lockupDark : brandSvgs.lockupLight;
+}
+
+const classes = ['ar-logo', `ar-logo--${variant}`, className].filter(Boolean).join(' ');
+const a11y = named ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': 'true' as const };
+---
+
+{
+  tone === 'auto' ? (
+    <span class={classes} style={`--ar-logo-h: ${h}`} {...a11y}>
+      <span class="ar-logo__on-light" aria-hidden="true" set:html={pick(variant, 'light')} />
+      <span class="ar-logo__on-dark" aria-hidden="true" set:html={pick(variant, 'dark')} />
+    </span>
+  ) : tone === 'mono' ? (
+    <span class={`${classes} ar-logo--mono`} style={`--ar-logo-h: ${h}`} {...a11y}>
+      <span
+        class="ar-logo__on-light"
+        aria-hidden="true"
+        set:html={variant === 'mark' ? brandSvgs.markMonoLight : brandSvgs.lockupMonoLight}
+      />
+      <span
+        class="ar-logo__on-dark"
+        aria-hidden="true"
+        set:html={variant === 'mark' ? brandSvgs.markMonoDark : brandSvgs.lockupMonoDark}
+      />
+    </span>
+  ) : (
+    <span class={classes} style={`--ar-logo-h: ${h}`} {...a11y} set:html={pick(variant, tone)} />
+  )
+}

@@ -7,7 +7,9 @@ Apps and sites import **only** from `@adminremix/design-system`. They never impo
 | Import | Who uses it | What it is |
 | --- | --- | --- |
 | `@adminremix/design-system/styles.css` | Every consumer | Harbor fonts, tokens, base, static layout, interactive, and motion styles |
-| `@adminremix/design-system/fonts.css` | Tailwind / split imports | Self-hosted Inter / Geist / Geist Mono |
+| `@adminremix/design-system/fonts.css` | Tailwind / split imports | Self-hosted Inter + Bricolage Grotesque (OFL) |
+| `@adminremix/design-system/brand-assets` | Sites | Inline Shuffle SVGs + favicon/app-icon path map |
+| `@adminremix/design-system/assets/*` | Sites | Fonts, favicons, lockups, og template |
 | `@adminremix/design-system/tokens.css` | Tailwind / split imports | Generated CSS variables |
 | `@adminremix/design-system/base.css` | Tailwind / split imports | Reset, type, reduced-motion |
 | `@adminremix/design-system/components.css` | Tailwind / split imports | Static marketing layout classes |
@@ -34,6 +36,8 @@ Static marketing pieces are **CSS classes** under the `ar-` prefix, with optiona
 ## Astro marketing components (additive)
 
 Existing (kept stable; restyled): `Alert`, `Badge`, `Button`, `Card`, `CtaBand`, `EmailCapture`, `FaqAccordion`, `Hero`, `Icon`, `Input`, `Select`, `SiteFooter`, `SiteHeader`, `StatGrid`, `StatTile`.
+
+Brand: `Logo` (mark / lockup, light / dark / mono / auto), `BrandMark` (mark-only). `SiteHeader` exposes a `logo` slot that defaults to the Shuffle lockup; the old AR tile / name / subtitle props are deprecated and unused. See `docs/BRAND.md`.
 
 New Stripe-inspired pieces:
 

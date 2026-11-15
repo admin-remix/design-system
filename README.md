@@ -1,6 +1,8 @@
 # @adminremix/design-system
 
-Harbor is AdminRemix’s shared look: deep navy ink, coral brand, and Stripe-inspired indigo–violet–cyan–coral mesh gradients, with product accents and light/dark mode. This package is the **only** place apps should import for UI. Under the hood, Harbor styles sit on [UI SDK](https://ui-sdk.dev/docs) behaviors (keyboard, focus, ARIA, agent actions). **Do not import `@ui-sdk/*` from an app or site** — change UI SDK or Harbor here once, and every consumer picks it up.
+Harbor is AdminRemix’s shared look: the **Shuffle** brand (Night Vinyl ink, Coral Ink actions, Ultraviolet–Apricot–Coral mesh), Bricolage Grotesque + Inter, and product accents with light/dark mode. This package is the **only** place apps should import for UI. Under the hood, Harbor styles sit on [UI SDK](https://ui-sdk.dev/docs) behaviors (keyboard, focus, ARIA, agent actions). **Do not import `@ui-sdk/*` from an app or site** — change UI SDK or Harbor here once, and every consumer picks it up.
+
+Brand kit (logo, favicons, OFL fonts): see [`docs/BRAND.md`](docs/BRAND.md).
 
 UI SDK is **beta**. This package pins exact versions (`0.1.0-beta.5`). Expect occasional breaking changes when we bump the pin.
 
