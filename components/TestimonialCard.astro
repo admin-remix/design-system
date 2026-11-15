@@ -1,0 +1,14 @@
+---
+interface Props {
+  quote: string;
+  by: string;
+  class?: string;
+}
+
+const { quote, by, class: className } = Astro.props;
+---
+
+<figure class:list={['ar-testimonial', 'ar-reveal', 'ar-lift', className]}>
+  <blockquote class="ar-testimonial__quote">{quote}</blockquote>
+  <figcaption class="ar-testimonial__by">{by}</figcaption>
+</figure>

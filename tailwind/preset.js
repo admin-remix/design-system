@@ -49,7 +49,7 @@ export default {
         mono: 'var(--ar-font-mono)',
       },
       fontSize: Object.fromEntries(
-        ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'].map((key) => [
+        ['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl'].map((key) => [
           key,
           [`var(--ar-text-${key})`, { lineHeight: `var(--ar-leading-${key})` }],
         ]),
@@ -57,8 +57,8 @@ export default {
       letterSpacing: { tight: 'var(--ar-tracking-tight)', wide: 'var(--ar-tracking-wide)' },
       spacing: steps('space', ['1', '2', '3', '4', '5', '6', '8', '10', '12', '16', '20', '24', '32']),
       borderRadius: steps('radius', ['xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full']),
-      boxShadow: steps('shadow', ['xs', 'sm', 'md', 'lg']),
-      transitionDuration: steps('duration', ['fast', 'base', 'slow']),
+      boxShadow: steps('shadow', ['xs', 'sm', 'md', 'lg', 'xl']),
+      transitionDuration: steps('duration', ['fast', 'base', 'slow', 'drift']),
       transitionTimingFunction: {
         out: 'var(--ar-ease-out)',
         'in-out': 'var(--ar-ease-in-out)',

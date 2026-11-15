@@ -1,5 +1,6 @@
 ---
 import type { AccentId } from '../src/tokens.ts';
+import MeshGradient from './MeshGradient.astro';
 
 interface Props {
   eyebrow?: string;
@@ -13,6 +14,10 @@ interface Props {
   align?: 'start' | 'center';
   accent?: AccentId;
   headingLevel?: 1 | 2;
+  /** Show the animated mesh aurora behind the hero. */
+  mesh?: boolean;
+  /** Prefer static mesh (no blob animation). */
+  meshStatic?: boolean;
   class?: string;
 }
 
@@ -26,6 +31,8 @@ const {
   align = 'start',
   accent,
   headingLevel = 1,
+  mesh = true,
+  meshStatic = false,
   class: className,
 } = Astro.props;
 
@@ -33,14 +40,16 @@ const Heading = headingLevel === 1 ? 'h1' : 'h2';
 const index = highlight ? title.indexOf(highlight) : -1;
 const before = index >= 0 ? title.slice(0, index) : title;
 const after = index >= 0 && highlight ? title.slice(index + highlight.length) : '';
+const hasStage = Astro.slots.has('stage');
 ---
 
 <section
   class:list={['ar-hero', size === 'compact' && 'ar-hero--compact', align === 'center' && 'ar-hero--center', className]}
   data-accent={accent}
 >
-  <div class:list={['ar-container', width === 'narrow' && 'ar-container--narrow']}>
-    <div class="ar-hero__inner">
+  {mesh && <MeshGradient static={meshStatic} />}
+  <div class:list={['ar-container', width === 'narrow' && 'ar-container--narrow', hasStage && 'ar-hero__grid']}>
+    <div class="ar-hero__inner ar-reveal">
       {eyebrow && <p class="ar-eyebrow ar-eyebrow--pill">{eyebrow}</p>}
       <Heading class="ar-hero__title">
         {before}
@@ -57,5 +66,12 @@ const after = index >= 0 && highlight ? title.slice(index + highlight.length) : 
         )
       }
     </div>
+    {
+      hasStage && (
+        <div class="ar-hero__stage ar-reveal">
+          <slot name="stage" />
+        </div>
+      )
+    }
   </div>
 </section>

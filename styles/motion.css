@@ -1,0 +1,114 @@
+/* Scroll reveal, staggered entrances, counters, and hover micro-interactions.
+   Transform/opacity only. Honors prefers-reduced-motion via base.css. */
+
+.ar-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--ar-duration-slow) var(--ar-ease-out),
+    transform var(--ar-duration-slow) var(--ar-ease-out);
+  transition-delay: calc(var(--ar-reveal-delay, 0) * 70ms);
+}
+
+.ar-reveal.is-visible,
+.ar-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.ar-reveal--left {
+  transform: translateX(-18px);
+}
+
+.ar-reveal--right {
+  transform: translateX(18px);
+}
+
+.ar-reveal--scale {
+  transform: scale(0.96);
+}
+
+.ar-stagger > .ar-reveal:nth-child(1) {
+  --ar-reveal-delay: 0;
+}
+.ar-stagger > .ar-reveal:nth-child(2) {
+  --ar-reveal-delay: 1;
+}
+.ar-stagger > .ar-reveal:nth-child(3) {
+  --ar-reveal-delay: 2;
+}
+.ar-stagger > .ar-reveal:nth-child(4) {
+  --ar-reveal-delay: 3;
+}
+.ar-stagger > .ar-reveal:nth-child(5) {
+  --ar-reveal-delay: 4;
+}
+.ar-stagger > .ar-reveal:nth-child(6) {
+  --ar-reveal-delay: 5;
+}
+
+.ar-magnetic {
+  transition: transform var(--ar-duration-base) var(--ar-ease-out);
+  will-change: transform;
+}
+
+.ar-lift {
+  transition:
+    transform var(--ar-duration-base) var(--ar-ease-out),
+    box-shadow var(--ar-duration-base) var(--ar-ease-out);
+}
+
+.ar-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ar-shadow-lg);
+}
+
+.ar-tilt {
+  transform-style: preserve-3d;
+  transition: transform var(--ar-duration-base) var(--ar-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ar-tilt:hover {
+    transform: perspective(900px) rotateX(2deg) rotateY(-3deg) translateY(-2px);
+  }
+}
+
+@keyframes ar-gradient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(2%, -3%, 0) scale(1.04);
+  }
+  66% {
+    transform: translate3d(-3%, 2%, 0) scale(1.02);
+  }
+}
+
+@keyframes ar-float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ar-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.ar-stat__value[data-count] {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--ar-font-mono);
+  letter-spacing: -0.02em;
+}

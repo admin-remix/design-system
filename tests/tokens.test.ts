@@ -93,19 +93,31 @@ describe('design tokens', () => {
     expect(outside).toEqual([]);
   });
 
-  it('keeps control corners subtle and shadows to one layer', () => {
+  it('ships polished radii, tight display tracking, and multi-layer shadows', () => {
     for (const key of ['sm', 'md', 'lg'] as const) {
       const px = Number.parseFloat(radius[key]);
       expect(px).toBeGreaterThanOrEqual(6);
-      expect(px).toBeLessThanOrEqual(12);
+      expect(px).toBeLessThanOrEqual(16);
     }
-    expect(Number.parseFloat(radius['2xl'])).toBeLessThanOrEqual(16);
+    expect(Number.parseFloat(radius['2xl'])).toBeGreaterThanOrEqual(16);
+    expect(Number.parseFloat(radius['2xl'])).toBeLessThanOrEqual(28);
     const css = renderTokensCss();
     const tracking = Number(css.match(/--ar-tracking-tight:\s*(-?\d+(?:\.\d+)?)em/)?.[1]);
-    expect(tracking).toBeLessThanOrEqual(-0.028);
-    for (const name of ['xs', 'sm', 'md', 'lg']) {
+    expect(tracking).toBeLessThanOrEqual(-0.032);
+    for (const name of ['sm', 'md', 'lg', 'xl']) {
       const layer = css.match(new RegExp(`--ar-shadow-${name}:\\s*([^;]+);`))?.[1] ?? '';
-      expect(layer).not.toContain(',');
+      expect(layer).toContain(',');
+    }
+    for (const token of [
+      '--ar-mesh-indigo',
+      '--ar-mesh-violet',
+      '--ar-mesh-cyan',
+      '--ar-mesh-coral',
+      '--ar-gradient-brand',
+      '--ar-gradient-text',
+      '--ar-glass',
+    ]) {
+      expect(css).toContain(token);
     }
   });
 
@@ -113,7 +125,15 @@ describe('design tokens', () => {
     const read = (name: string) => readFileSync(new URL(`../styles/${name}`, import.meta.url), 'utf8');
     const index = read('index.css');
     expect(index.trimStart().startsWith('@layer ui-sdk;')).toBe(true);
-    const order = ['fonts.css', 'tokens.css', 'base.css', 'ui-bridge.css', "@ui-sdk/core/web.css' layer(ui-sdk)", 'components.css'];
+    const order = [
+      'fonts.css',
+      'tokens.css',
+      'base.css',
+      'ui-bridge.css',
+      "@ui-sdk/core/web.css' layer(ui-sdk)",
+      'components.css',
+      'motion.css',
+    ];
     let at = -1;
     for (const part of order) {
       const next = index.indexOf(part);
@@ -146,6 +166,13 @@ describe('design tokens', () => {
       '.ar-footer',
       '.ar-link',
       '.ar-section-head',
+      '.ar-mesh',
+      '.ar-device',
+      '.ar-float-card',
+      '.ar-bento',
+      '.ar-feature-row',
+      '.ar-text-gradient',
+      '.ar-section--angled',
     ]) {
       expect(components).toContain(name);
     }
@@ -155,5 +182,6 @@ describe('design tokens', () => {
     expect(base).toMatch(/transition:\s*none\s*!important/);
     expect(read('interactive.css')).toContain('[data-slot=\'button\']');
     expect(read('interactive.css')).toContain('[data-slot=\'accordion\']');
+    expect(read('motion.css')).toContain('.ar-reveal');
   });
 });

@@ -148,7 +148,21 @@ samp {
   .ar-btn__icon,
   a.ar-card,
   .ar-card__footer svg,
+  .ar-card,
+  .ar-price,
+  .ar-bento__item,
+  .ar-float-card,
+  .ar-mesh__blob,
+  .ar-cta::before,
+  .ar-lift,
+  .ar-tilt,
+  .ar-magnetic,
+  .ar-reveal,
   [data-slot='button'] > :is(button, a) {
     transform: none !important;
+  }
+
+  .ar-reveal {
+    opacity: 1 !important;
   }
 }

@@ -8,3 +8,4 @@
 @import '@ui-sdk/core/web.css' layer(ui-sdk);
 @import './components.css';
 @import './interactive.css';
+@import './motion.css';

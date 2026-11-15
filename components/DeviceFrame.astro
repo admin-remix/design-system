@@ -1,0 +1,40 @@
+---
+interface Props {
+  url?: string;
+  alt?: string;
+  src?: string;
+  class?: string;
+}
+
+const { url = 'app.adminremix.com', alt = '', src, class: className } = Astro.props;
+---
+
+<figure class:list={['ar-device', className]}>
+  <div class="ar-device__chrome" aria-hidden="true">
+    <span class="ar-device__dot"></span>
+    <span class="ar-device__dot"></span>
+    <span class="ar-device__dot"></span>
+    <span class="ar-device__url">{url}</span>
+  </div>
+  <div class="ar-device__screen">
+    {
+      src ? (
+        <img src={src} alt={alt} loading="lazy" decoding="async" />
+      ) : Astro.slots.has('default') ? (
+        <slot />
+      ) : (
+        <div class="ar-device__placeholder" aria-hidden="true">
+          <div class="ar-device__bar" />
+          <div class="ar-device__row">
+            <div class="ar-device__panel ar-device__panel--accent" />
+            <div class="ar-device__panel" />
+          </div>
+          <div class="ar-device__row">
+            <div class="ar-device__panel" />
+            <div class="ar-device__panel ar-device__panel--accent" />
+          </div>
+        </div>
+      )
+    }
+  </div>
+</figure>

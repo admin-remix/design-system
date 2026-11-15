@@ -1,0 +1,35 @@
+---
+export interface LogoItem {
+  name: string;
+  accent?: string;
+  href?: string;
+}
+
+interface Props {
+  label?: string;
+  logos: LogoItem[];
+  class?: string;
+}
+
+const { label, logos, class: className } = Astro.props;
+---
+
+<div class:list={['ar-logo-strip', className]}>
+  {label && <p class="ar-logo-strip__label">{label}</p>}
+  <div class="ar-logo-strip__row">
+    {
+      logos.map((logo) =>
+        logo.href ? (
+          <a class="ar-logo-strip__mark" href={logo.href} data-accent={logo.accent}>
+            {logo.name}
+          </a>
+        ) : (
+          <span class="ar-logo-strip__mark" data-accent={logo.accent}>
+            {logo.name}
+          </span>
+        ),
+      )
+    }
+  </div>
+  <slot />
+</div>

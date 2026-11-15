@@ -1,4 +1,5 @@
 import '@adminremix/design-system/web';
+import { initHarborMotion } from '@adminremix/design-system/motion';
 import { resolveMode } from '@adminremix/design-system/theme';
 import { toast } from '@adminremix/design-system/web/toast';
 import { fields, themeLink, toasts } from '../content.ts';
@@ -12,6 +13,8 @@ if (themeAnchor instanceof HTMLAnchorElement) {
   const path = location.pathname;
   themeAnchor.href = dark ? path : `${path}?theme=dark`;
 }
+
+initHarborMotion();
 
 type Choice = { value: string; label: string };
 type ListControl = HTMLElement & { items?: Choice[] };

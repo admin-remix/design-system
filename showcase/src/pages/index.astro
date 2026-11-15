@@ -1,28 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import {
-  badges,
   band,
+  bento,
   brand,
   buttonClass,
-  buttonRow,
-  cardLink,
-  dialog,
+  featureRows,
   faq,
-  features,
-  fields,
+  floatCards,
   footer,
-  heroActions,
-  icons,
+  hero,
   ids,
-  lede,
   logos,
   plans,
-  popover,
-  proseLink,
-  quote,
-  tabs,
-  toasts,
+  quotes,
+  stats,
 } from '../content.ts';
 
 const year = new Date().getFullYear();
@@ -30,164 +22,227 @@ const year = new Date().getFullYear();
 
 <Base>
   <section class="ar-hero">
-    <div class="ar-container ar-hero__inner">
-      <p class="ar-eyebrow">{brand.sub}</p>
-      <h1 class="ar-hero__title">{brand.name}</h1>
-      <p class="ar-hero__lede">{lede}</p>
-      <div class="ar-hero__actions">
+    <div class="ar-mesh" aria-hidden="true">
+      <span class="ar-mesh__blob ar-mesh__blob--a"></span>
+      <span class="ar-mesh__blob ar-mesh__blob--b"></span>
+      <span class="ar-mesh__blob ar-mesh__blob--c"></span>
+    </div>
+    <div class="ar-container ar-hero__grid">
+      <div class="ar-hero__inner ar-reveal">
+        <p class="ar-eyebrow ar-eyebrow--pill">{hero.eyebrow}</p>
+        <h1 class="ar-hero__title">
+          Build school IT products that <em>feel alive</em>
+        </h1>
+        <p class="ar-hero__lede">{hero.lede}</p>
+        <div class="ar-hero__actions">
+          <a class={`${buttonClass('primary', 'lg')} ar-magnetic`} href={hero.primary.href}>{hero.primary.label}</a>
+          <a class={`${buttonClass('secondary', 'lg')} ar-magnetic`} href={hero.secondary.href}>{hero.secondary.label}</a>
+        </div>
+      </div>
+      <div class="ar-hero__stage ar-reveal">
+        <figure class="ar-device">
+          <div class="ar-device__chrome" aria-hidden="true">
+            <span class="ar-device__dot"></span>
+            <span class="ar-device__dot"></span>
+            <span class="ar-device__dot"></span>
+            <span class="ar-device__url">harbor.adminremix.com</span>
+          </div>
+          <div class="ar-device__screen">
+            <div class="ar-device__placeholder" aria-hidden="true">
+              <div class="ar-device__bar"></div>
+              <div class="ar-device__row">
+                <div class="ar-device__panel ar-device__panel--accent"></div>
+                <div class="ar-device__panel"></div>
+              </div>
+              <div class="ar-device__row">
+                <div class="ar-device__panel"></div>
+                <div class="ar-device__panel ar-device__panel--accent"></div>
+              </div>
+            </div>
+          </div>
+        </figure>
         {
-          heroActions.map((action) => (
-            <a class={buttonClass(action.variant, action.size)} href={action.href}>
-              {action.label}
-              {action.variant === 'primary' && (
-                <svg
-                  class="ar-btn__icon"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  set:html={icons.arrow}
-                />
-              )}
-            </a>
+          floatCards.map((card) => (
+            <aside class={`ar-float-card ar-float-card--${card.position} ar-tilt`}>
+              <p class="ar-float-card__label">{card.label}</p>
+              <p class="ar-float-card__value">{card.value}</p>
+              <p class="ar-float-card__meta">{card.meta}</p>
+            </aside>
           ))
         }
       </div>
     </div>
   </section>
 
-  <section class="ar-section" id={ids.buttons}>
-    <div class="ar-container ar-stack">
-      <div class="ar-section-head">
-        <h2>Buttons and links</h2>
-        <p>Primary, secondary, ghost, and a text link.</p>
-      </div>
-      <div class="ar-btn-row">
-        {
-          buttonRow.map((item) =>
-            item.kind === 'button' ? (
-              <ar-button
-                class:list={[item.variant !== 'primary' && `ar-button--${item.variant}`]}
-                disabled={item.disabled ? true : undefined}
-              >
-                <button
-                  type="button"
-                  class:list={[item.variant !== 'primary' && `ar-button--${item.variant}`]}
-                  disabled={item.disabled ? true : undefined}
-                >
-                  {item.label}
-                </button>
-              </ar-button>
-            ) : (
-              <a class={buttonClass(item.variant, item.size)} href={item.href}>
-                {item.label}
-              </a>
-            ),
-          )
-        }
-        <a class="ar-link" href={proseLink.href}>{proseLink.label}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="ar-section ar-section--subtle" id={ids.fields}>
-    <div class="ar-container ar-stack">
-      <div class="ar-section-head">
-        <h2>Fields</h2>
-        <p>A named field, a select, and a district search.</p>
-      </div>
-      <div class="ar-stack">
-        <ar-field name="workspace">
-          <ar-field-label>{fields.workspace.label}</ar-field-label>
-          <ar-input>
-            <input
-              class="ar-input"
-              name="workspace"
-              autocomplete="organization"
-              placeholder={fields.workspace.placeholder}
-            />
-          </ar-input>
-          <ar-field-description>{fields.workspace.hint}</ar-field-description>
-        </ar-field>
-        <ar-select>
-          <ar-select-label>{fields.product.label}</ar-select-label>
-          <ar-select-trigger>
-            <button type="button">
-              <ar-select-value>{fields.product.placeholder}</ar-select-value>
-            </button>
-          </ar-select-trigger>
-          <ar-select-content hidden>
-            <ar-select-list>
-              {
-                fields.product.options.map((option) => (
-                  <ar-select-item value={option.value}>{option.label}</ar-select-item>
-                ))
-              }
-            </ar-select-list>
-          </ar-select-content>
-        </ar-select>
-        <ar-combobox>
-          <ar-combobox-label>{fields.district.label}</ar-combobox-label>
-          <ar-combobox-input>
-            <input class="ar-input" placeholder={fields.district.placeholder} />
-          </ar-combobox-input>
-          <ar-combobox-trigger>
-            <button type="button">{fields.district.trigger}</button>
-          </ar-combobox-trigger>
-          <ar-combobox-content hidden>
-            <ar-combobox-empty>{fields.district.empty}</ar-combobox-empty>
-            <ar-combobox-list>
-              {
-                fields.district.options.map((option) => (
-                  <ar-combobox-item value={option.value}>{option.label}</ar-combobox-item>
-                ))
-              }
-            </ar-combobox-list>
-          </ar-combobox-content>
-        </ar-combobox>
-        <label class="choice">
-          <ar-checkbox>
-            <ar-checkbox-indicator aria-hidden="true" />
-          </ar-checkbox>
-          <span>{fields.mail.label}</span>
-        </label>
-      </div>
-    </div>
-  </section>
-
-  <section class="ar-section" id={ids.layers}>
-    <div class="ar-container ar-stack">
-      <div class="ar-section-head">
-        <h2>Layers</h2>
-        <p>One panel stays visible.</p>
-      </div>
-      <ar-tabs default-value={tabs.panels[0].value}>
-        <ar-tabs-list aria-label={tabs.label}>
+  <section class="ar-section" id={ids.logos}>
+    <div class="ar-container">
+      <div class="ar-logo-strip ar-reveal">
+        <p class="ar-logo-strip__label">One Harbor palette across the AdminRemix suite</p>
+        <div class="ar-logo-strip__row">
           {
-            tabs.panels.map((panel) => (
-              <ar-tabs-tab value={panel.value}>
-                <button type="button">{panel.label}</button>
-              </ar-tabs-tab>
+            logos.map((logo) => (
+              <span class="ar-logo-strip__mark" data-accent={logo.accent}>
+                {logo.name}
+              </span>
             ))
           }
-        </ar-tabs-list>
-        {
-          tabs.panels.map((panel, index) => (
-            <ar-tabs-panel value={panel.value} hidden={index === 0 ? undefined : true}>
-              {panel.body}
-            </ar-tabs-panel>
-          ))
-        }
-      </ar-tabs>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="ar-section ar-section--subtle" id={ids.answers}>
+  <section class="ar-section ar-section--subtle ar-section--angled" id={ids.stats}>
     <div class="ar-container ar-stack">
-      <div class="ar-section-head">
+      <div class="ar-section-head ar-section-head--center ar-reveal">
+        <h2>Numbers that move with the scroll</h2>
+        <p>Monospace counters animate once when they enter the viewport.</p>
+      </div>
+      <dl class="ar-stats ar-stagger">
+        {
+          stats.map((stat) => (
+            <div class="ar-stat ar-reveal">
+              <dt class="ar-stat__label">{stat.label}</dt>
+              <dd
+                class="ar-stat__value"
+                data-count={stat.count}
+                data-suffix={stat.suffix}
+              >
+                0{stat.suffix}
+              </dd>
+              <dd class="ar-stat__meta">{stat.meta}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="ar-section" id={ids.bento}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-reveal">
+        <p class="ar-eyebrow">Product-forward layout</p>
+        <h2>A <span class="ar-text-gradient">bento</span> that sells the system</h2>
+        <p>Asymmetric tiles replace flat icon grids. Wide cells carry the story; small cells carry the craft.</p>
+      </div>
+      <div class="ar-bento ar-stagger">
+        {
+          bento.map((item) => (
+            <article
+              class:list={[
+                'ar-bento__item',
+                'ar-reveal',
+                item.wide && 'ar-bento__item--wide',
+                'accent' in item && item.accent && 'ar-bento__item--accent',
+              ]}
+            >
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section ar-section--subtle" id={ids.features}>
+    <div class="ar-container ar-stack" style="gap: var(--ar-space-20);">
+      <div class="ar-section-head ar-reveal">
+        <p class="ar-eyebrow">Feature rows</p>
+        <h2>Alternating media, one job per band</h2>
+        <p>Each row pairs a device frame with a single headline and supporting line.</p>
+      </div>
+      {
+        featureRows.map((row) => (
+          <section class:list={['ar-feature-row', row.reverse && 'ar-feature-row--reverse', 'ar-reveal']}>
+            <div class="ar-feature-row__copy">
+              <p class="ar-eyebrow">{row.eyebrow}</p>
+              <h3>{row.title}</h3>
+              <p>{row.body}</p>
+            </div>
+            <div class="ar-feature-row__media">
+              <figure class="ar-device">
+                <div class="ar-device__chrome" aria-hidden="true">
+                  <span class="ar-device__dot"></span>
+                  <span class="ar-device__dot"></span>
+                  <span class="ar-device__dot"></span>
+                  <span class="ar-device__url">{row.eyebrow.toLowerCase().replaceAll(' ', '')}.adminremix.com</span>
+                </div>
+                <div class="ar-device__screen">
+                  <div class="ar-device__placeholder" aria-hidden="true">
+                    <div class="ar-device__bar"></div>
+                    <div class="ar-device__row">
+                      <div class="ar-device__panel ar-device__panel--accent"></div>
+                      <div class="ar-device__panel"></div>
+                    </div>
+                    <div class="ar-device__row">
+                      <div class="ar-device__panel"></div>
+                      <div class="ar-device__panel ar-device__panel--accent"></div>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="ar-section" id={ids.pricing}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-section-head--center ar-reveal">
+        <p class="ar-eyebrow">Pricing</p>
+        <h2>Plans with a highlighted middle lane</h2>
+        <p>Sample prices for the showcase. Nothing on this page is billed.</p>
+      </div>
+      <div class="ar-pricing ar-stagger">
+        {
+          plans.map((plan) => (
+            <article
+              class:list={['ar-price', 'ar-reveal', plan.featured && 'ar-price--featured']}
+              data-accent={plan.accent}
+            >
+              <p class="ar-price__name">{plan.name}</p>
+              <p class="ar-price__amount">
+                {plan.price} <span>{plan.detail}</span>
+              </p>
+              <ul class="ar-price__list">
+                {plan.features.map((feature) => (
+                  <li>{feature}</li>
+                ))}
+              </ul>
+              <a class={buttonClass(plan.variant)} href={plan.href}>
+                {plan.action}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section ar-section--subtle" id={ids.quotes}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-section-head--center ar-reveal">
+        <p class="ar-eyebrow">Testimonials</p>
+        <h2>What school IT says after the restyle</h2>
+      </div>
+      <div class="ar-testimonials ar-stagger">
+        {
+          quotes.map((item) => (
+            <figure class="ar-testimonial ar-reveal ar-lift">
+              <blockquote class="ar-testimonial__quote">{item.quote}</blockquote>
+              <figcaption class="ar-testimonial__by">{item.by}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ar-section" id={ids.faq}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-reveal">
         <h2>Answers</h2>
         <p>Open one question at a time.</p>
       </div>
@@ -210,206 +265,19 @@ const year = new Date().getFullYear();
     </div>
   </section>
 
-  <section class="ar-section" id={ids.overlays}>
-    <div class="ar-container ar-stack">
-      <div class="ar-section-head">
-        <h2>Overlays</h2>
-        <p>Each overlay has one trigger.</p>
-      </div>
-      <div class="ar-btn-row">
-        <ar-dialog>
-          <ar-dialog-trigger>
-            <button type="button">{dialog.trigger}</button>
-          </ar-dialog-trigger>
-          <ar-dialog-backdrop hidden />
-          <ar-dialog-content keep-mounted hidden>
-            <ar-dialog-title>{dialog.title}</ar-dialog-title>
-            <ar-dialog-description>{dialog.description}</ar-dialog-description>
-            <ar-dialog-close>
-              <button type="button">{dialog.close}</button>
-            </ar-dialog-close>
-          </ar-dialog-content>
-        </ar-dialog>
-        <ar-popover>
-          <ar-popover-trigger>
-            <button type="button">{popover.trigger}</button>
-          </ar-popover-trigger>
-          <ar-popover-content keep-mounted hidden>
-            <ar-popover-title>{popover.title}</ar-popover-title>
-            <ar-popover-description>{popover.description}</ar-popover-description>
-            <ar-popover-close>
-              <button type="button">{popover.close}</button>
-            </ar-popover-close>
-          </ar-popover-content>
-        </ar-popover>
-      </div>
-    </div>
-  </section>
-
-  <section class="ar-section ar-section--subtle" id={ids.features}>
-    <div class="ar-container ar-stack">
-      <div class="ar-section-head">
-        <h2>Features</h2>
-        <p>A static grid for a marketing page.</p>
-      </div>
-      <div class="ar-feature-grid">
-        {
-          features.map((feature) => (
-            <article class="ar-feature">
-              <span class="ar-card__icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  set:html={icons[feature.icon]}
-                />
-              </span>
-              <h3 class="ar-feature__title">{feature.title}</h3>
-              <p class="ar-feature__body">{feature.body}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="ar-section" id={ids.cards}>
-    <div class="ar-container ar-stack">
-      <div class="ar-section-head">
-        <h2>Cards</h2>
-        <p>A raised card beside a tool card.</p>
-      </div>
-      <div class="ar-feature-grid">
-        <article class="ar-card ar-card--raised">
-          <h3 class="ar-card__title">{cardLink.title}</h3>
-          <p class="ar-card__body">{cardLink.body}</p>
-          <a class="ar-link" href={cardLink.href}>{cardLink.label}</a>
-        </article>
-        <article class="ar-tool-card">
-          <div class="ar-tool-card__meta">
-            <span class="ar-badge">On this page</span>
-            <span class="ar-badge ar-badge--accent">Local</span>
-          </div>
-          <h3 class="ar-tool-card__title">Leave a note</h3>
-          <p class="ar-tool-card__body">Leave an email here. The page keeps the note and sends nothing.</p>
-          <form id="harbor-note" class="ar-stack">
-            <ar-field name="notify">
-              <ar-field-label>{fields.notify.label}</ar-field-label>
-              <ar-input>
-                <input
-                  class="ar-input"
-                  type="email"
-                  name="notify"
-                  autocomplete="email"
-                  required
-                  placeholder={fields.notify.placeholder}
-                />
-              </ar-input>
-            </ar-field>
-            <ar-button id="request-harbor-note">
-              <button type="button">{toasts.note.button}</button>
-            </ar-button>
-          </form>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="ar-section ar-section--subtle" id={ids.plans}>
-    <div class="ar-container ar-stack">
-      <div class="ar-section-head">
-        <h2>Plans</h2>
-        <p>Sample prices. Nothing on this page is billed.</p>
-      </div>
-      <div class="ar-pricing">
-        {
-          plans.map((plan) => (
-            <article
-              class:list={['ar-price', 'featured' in plan && plan.featured && 'ar-price--featured']}
-              data-accent={'accent' in plan ? plan.accent : undefined}
-            >
-              <p class="ar-price__name">{plan.name}</p>
-              <p class="ar-price__amount">
-                {plan.price} <span>sample</span>
-              </p>
-              <ul class="ar-price__list">
-                <li>{plan.detail}</li>
-              </ul>
-              <a class={buttonClass(plan.variant)} href={plan.href}>
-                {plan.action}
-              </a>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
   <section class="ar-section" id={ids.band}>
     <div class="ar-container">
-      <div class="ar-cta ar-cta--band" data-accent="assetremix">
+      <div class="ar-cta ar-cta--band ar-reveal" data-accent="assetremix">
         <div class="ar-cta__copy">
           <p class="ar-cta__eyebrow">{band.eyebrow}</p>
           <h2 class="ar-cta__title">{band.title}</h2>
           <p class="ar-cta__body">{band.body}</p>
         </div>
         <div class="ar-cta__actions">
-          <a class={buttonClass('primary')} href={band.primary.href}>{band.primary.label}</a>
-          <a class={buttonClass('secondary')} href={band.secondary.href}>{band.secondary.label}</a>
+          <a class={buttonClass('primary', 'lg')} href={band.primary.href}>{band.primary.label}</a>
+          <a class={buttonClass('secondary', 'lg')} href={band.secondary.href}>{band.secondary.label}</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="ar-section ar-section--subtle" id={ids.marks}>
-    <div class="ar-container ar-stack">
-      <div class="ar-section-head">
-        <h2>Status marks</h2>
-        <p>Short tones for a status.</p>
-      </div>
-      <div class="ar-btn-row">
-        {
-          badges.map((badge) => (
-            <span class:list={['ar-badge', badge.tone !== 'neutral' && `ar-badge--${badge.tone}`]}>
-              {badge.label}
-            </span>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="ar-section" id={ids.note}>
-    <div class="ar-container ar-logo-strip">
-      <p class="ar-logo-strip__label">Products on the same palette</p>
-      <div class="ar-logo-strip__row">
-        {
-          logos.map((logo) => (
-            <span class="ar-logo-strip__mark" data-accent={logo.accent}>
-              {logo.name}
-            </span>
-          ))
-        }
-      </div>
-      <figure class="ar-testimonial">
-        <blockquote class="ar-testimonial__quote">{quote.text}</blockquote>
-        <figcaption class="ar-testimonial__by">{quote.by}</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="ar-section ar-section--subtle" id={ids.toast}>
-    <div class="ar-container ar-stack">
-      <div class="ar-section-head">
-        <h2>Local notice</h2>
-        <p>The message stays in this browser until it fades.</p>
-      </div>
-      <ar-button id="show-saved-toast">
-        <button type="button">{toasts.saved.button}</button>
-      </ar-button>
     </div>
   </section>
 

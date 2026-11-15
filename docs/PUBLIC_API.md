@@ -6,18 +6,49 @@ Apps and sites import **only** from `@adminremix/design-system`. They never impo
 
 | Import | Who uses it | What it is |
 | --- | --- | --- |
-| `@adminremix/design-system/styles.css` | Every consumer | Harbor fonts, tokens, base, static layout, and interactive styles |
+| `@adminremix/design-system/styles.css` | Every consumer | Harbor fonts, tokens, base, static layout, interactive, and motion styles |
+| `@adminremix/design-system/fonts.css` | Tailwind / split imports | Self-hosted Inter / Geist / Geist Mono |
+| `@adminremix/design-system/tokens.css` | Tailwind / split imports | Generated CSS variables |
+| `@adminremix/design-system/base.css` | Tailwind / split imports | Reset, type, reduced-motion |
+| `@adminremix/design-system/components.css` | Tailwind / split imports | Static marketing layout classes |
+| `@adminremix/design-system/motion.css` | Tailwind / split imports | Reveal, stagger, lift, tilt, gradient drift |
+| `@adminremix/design-system/ui-sdk.css` | Alias | Same as `ui-bridge.css` (Harbor → UI SDK variable bridge) |
+| `@adminremix/design-system/ui-bridge.css` | Tailwind / split imports | `--ui-*` bridged from `--ar-*` |
 | `@adminremix/design-system/tokens` | TS apps | Typed Harbor palette, type scale, space, radius, motion |
 | `@adminremix/design-system/theme` | Any | `resolveMode` for `?theme=dark` review links |
+| `@adminremix/design-system/color` | TS apps | OKLCH helpers used by the token pipeline |
+| `@adminremix/design-system/motion` | Sites | `initHarborMotion` / reveal / counters / magnetic hover |
 | `@adminremix/design-system/tailwind-preset` | Tailwind apps | Preset wired to Harbor CSS variables |
+| `@adminremix/design-system/client` | Astro / static sites | Alias of `web` — registers all `ar-*` custom elements |
 | `@adminremix/design-system/web` | Astro / static sites | Side-effect import that registers all `ar-*` custom elements |
 | `@adminremix/design-system/web/<name>` | Astro / static sites | Registers one interactive component’s elements |
 | `@adminremix/design-system/web/agent` | Astro / static sites | `createAgent` bridge for AI agents (WebMCP-ready) |
+| `@adminremix/design-system/agent` | Astro / static sites | Alias of `web/agent` |
 | `@adminremix/design-system/vue` | AssetRemix (Vue) | Harbor-named Vue parts for interactive components |
 | `@adminremix/design-system/vue/<name>` | AssetRemix (Vue) | One interactive component |
 | `@adminremix/design-system/vue/agent` | AssetRemix (Vue) | Vue `createAgent` bridge |
+| `@adminremix/design-system/components/*` | Astro sites | Static Astro marketing components (see below) |
 
-Static marketing pieces (hero, feature grid, cards, pricing, CTA band, badges, tool card, logo strip, footer) are **CSS classes** under the `ar-` prefix. No framework import required beyond the stylesheet.
+Static marketing pieces are **CSS classes** under the `ar-` prefix, with optional Astro wrappers under `components/`. No framework import required beyond the stylesheet for class-only usage.
+
+## Astro marketing components (additive)
+
+Existing (kept stable; restyled): `Alert`, `Badge`, `Button`, `Card`, `CtaBand`, `EmailCapture`, `FaqAccordion`, `Hero`, `Icon`, `Input`, `Select`, `SiteFooter`, `SiteHeader`, `StatGrid`, `StatTile`.
+
+New Stripe-inspired pieces:
+
+| Component | CSS classes | Role |
+| --- | --- | --- |
+| `MeshGradient` | `.ar-mesh`, `.ar-mesh__blob`, `.ar-mesh--static` | Animated aurora / static fallback hero background |
+| `DeviceFrame` | `.ar-device`, `.ar-device__chrome`, `.ar-device__screen` | Browser/device frame for product screenshots |
+| `FloatCard` | `.ar-float-card`, `.ar-float-card--tl/tr/bl/br` | Glass UI fragments that layer over the hero |
+| `LogoStrip` | `.ar-logo-strip` | Partner / product logo row |
+| `BentoGrid` / `BentoItem` | `.ar-bento`, `.ar-bento__item` | Asymmetric feature bento |
+| `FeatureRow` | `.ar-feature-row` | Alternating media + copy rows |
+| `PricingTable` | `.ar-pricing`, `.ar-price`, `.ar-price--featured` | Pricing with highlighted plan |
+| `TestimonialCard` | `.ar-testimonial`, `.ar-testimonials` | Quote cards |
+
+Utility classes: `.ar-text-gradient`, `.ar-section--angled`, `.ar-card--glass`, `.ar-reveal`, `.ar-stagger`, `.ar-lift`, `.ar-tilt`, `.ar-magnetic`.
 
 ## Rules that keep the seal
 
@@ -26,6 +57,7 @@ Static marketing pieces (hero, feature grid, cards, pricing, CTA band, badges, t
 3. Vue exports use Harbor names (`Accordion`, `Dialog`, …) from our package paths only.
 4. `@ui-sdk/core`, `@ui-sdk/web`, and `@ui-sdk/vue` are dependencies of this package. Consumers do not add them.
 5. Pin exact beta versions here. Bump them in this repo only.
+6. Public API changes are **additive**. Do not rename existing CSS classes, Astro props, or export paths used by the marketing site.
 
 ## Agent-ready goal
 

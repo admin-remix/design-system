@@ -1,16 +1,13 @@
 export const ids = {
-  buttons: 'button-row',
-  fields: 'field-row',
-  layers: 'layers',
-  answers: 'answers',
-  overlays: 'overlays',
-  features: 'feature-cards',
-  cards: 'widget-card',
-  plans: 'plan-table',
+  logos: 'logos',
+  stats: 'stats',
+  bento: 'bento',
+  features: 'features',
+  pricing: 'pricing',
+  quotes: 'quotes',
+  faq: 'faq',
   band: 'call-to-action',
-  marks: 'marks',
-  note: 'sample-note',
-  toast: 'draft-toast',
+  kitchen: 'kitchen-sink',
 } as const;
 
 const href = (id: string) => `#${id}`;
@@ -29,22 +26,22 @@ export const brand = {
 } as const;
 
 export const lede =
-  'Navy ink and signal orange for AdminRemix, AssetRemix, Chromebook Getter, and Meet Enhancement Suite.';
+  'Stripe-inspired gradients, polished surfaces, and playful motion for AdminRemix school IT products.';
 
 export const nav = {
   label: 'Page sections',
   links: [
-    { href: href(ids.buttons), label: 'Button row' },
-    { href: href(ids.fields), label: 'Field row' },
-    { href: href(ids.plans), label: 'Plan table' },
-    { href: href(ids.answers), label: 'Answer list' },
+    { href: href(ids.features), label: 'Feature rows' },
+    { href: href(ids.pricing), label: 'Plan table' },
+    { href: href(ids.quotes), label: 'Story quotes' },
+    { href: '/components', label: 'Interactive kit' },
   ],
   more: {
     label: 'More sections',
     links: [
-      { href: href(ids.features), label: 'Feature cards' },
-      { href: href(ids.cards), label: 'Widget card' },
-      { href: href(ids.marks), label: 'Status marks' },
+      { href: href(ids.bento), label: 'Bento grid' },
+      { href: href(ids.stats), label: 'Live stats' },
+      { href: href(ids.faq), label: 'FAQ list' },
     ],
   },
 } as const;
@@ -52,35 +49,188 @@ export const nav = {
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type ButtonSize = 'sm' | 'lg';
 
-export type ButtonDemo = {
-  label: string;
-  variant: ButtonVariant;
-  size?: ButtonSize;
-} & ({ kind: 'button'; disabled?: boolean } | { kind: 'link'; href: string });
-
-export const heroActions = [
-  { href: href(ids.buttons), label: 'Jump to variants', variant: 'primary', size: 'lg' },
-  { href: href(ids.answers), label: 'Jump to answers', variant: 'secondary', size: 'lg' },
-] as const;
-
-export const proseLink = {
-  href: href(ids.answers),
-  label: 'Read the font answer',
-} as const;
-
-export const buttonRow: readonly ButtonDemo[] = [
-  { kind: 'button', variant: 'primary', label: 'Paint a primary action' },
-  { kind: 'link', variant: 'secondary', href: href(ids.plans), label: 'Review sample prices' },
-  { kind: 'button', variant: 'ghost', label: 'Use a quiet action' },
-  { kind: 'link', variant: 'secondary', size: 'sm', href: href(ids.marks), label: 'Use a small action' },
-  { kind: 'button', variant: 'secondary', label: 'Keep a local draft', disabled: true },
-];
-
 export function buttonClass(variant: ButtonVariant, size?: ButtonSize): string {
   const classes = ['ar-btn', `ar-btn--${variant}`];
   if (size) classes.push(`ar-btn--${size}`);
   return classes.join(' ');
 }
+
+export const hero = {
+  eyebrow: 'Harbor design system',
+  title: 'Build school IT products that feel alive',
+  highlight: 'feel alive',
+  lede: 'Bright mesh gradients, layered cards, and motion that respects reduced-motion — the visual language behind AdminRemix.',
+  primary: { href: href(ids.pricing), label: 'See sample plans' },
+  secondary: { href: '/components', label: 'Tour the kit' },
+} as const;
+
+export const floatCards = [
+  { label: 'Devices synced', value: '12,480', meta: 'Last 24 hours', position: 'tl' as const },
+  { label: 'Ticket SLA', value: '98.4%', meta: 'District average', position: 'tr' as const },
+  { label: 'Active suites', value: '4', meta: 'One palette', position: 'bl' as const },
+] as const;
+
+export const logos = [
+  { name: 'AdminRemix', accent: 'adminremix' },
+  { name: 'AssetRemix', accent: 'assetremix' },
+  { name: 'Chromebook Getter', accent: 'chromebook-getter' },
+  { name: 'Meet Enhancement Suite', accent: 'mes' },
+] as const;
+
+export const stats = [
+  { label: 'Districts', count: 240, suffix: '+', meta: 'On Harbor accents' },
+  { label: 'Devices tracked', count: 180000, suffix: '+', meta: 'Through AssetRemix' },
+  { label: 'Contrast pairs', count: 100, suffix: '%', meta: 'WCAG AA checked' },
+] as const;
+
+export const bento = [
+  {
+    title: 'Mesh aurora',
+    body: 'Animated indigo–violet–cyan–coral blobs with a static CSS fallback.',
+    wide: true,
+    accent: true,
+  },
+  {
+    title: 'Glass fragments',
+    body: 'Floating UI cards layer over the hero with blur and soft shadows.',
+  },
+  {
+    title: 'Device frames',
+    body: 'Browser chrome for product screenshots that feel tangible.',
+  },
+  {
+    title: 'Motion that yields',
+    body: 'Reveal, counters, and magnetic hover — transform/opacity only.',
+    wide: true,
+  },
+] as const;
+
+export const featureRows = [
+  {
+    eyebrow: 'Chromebook Getter',
+    title: 'Ship inventory workflows that look as sharp as they run.',
+    body: 'Feature rows alternate media and copy so product shots stay the visual anchor — not a tiled icon grid.',
+    reverse: false,
+  },
+  {
+    eyebrow: 'AssetRemix',
+    title: 'One list for every device, painted with Harbor tokens.',
+    body: 'Deep navy sections, gradient CTAs, and accent-aware buttons keep each product distinct without fracturing the system.',
+    reverse: true,
+  },
+] as const;
+
+export const plans = [
+  {
+    name: 'Free tools',
+    price: '$0',
+    detail: 'forever',
+    features: ['Public widgets', 'Harbor tokens', 'Light + dark'],
+    action: 'Browse free tools',
+    href: href(ids.bento),
+    variant: 'secondary' as const,
+  },
+  {
+    name: 'District',
+    price: 'Quote',
+    detail: 'per year',
+    features: ['Chromebook Getter', 'Shared accents', 'Priority support'],
+    action: 'Talk to sales',
+    href: href(ids.band),
+    variant: 'primary' as const,
+    accent: 'chromebook-getter' as const,
+    featured: true,
+  },
+  {
+    name: 'Assets',
+    price: 'Quote',
+    detail: 'per year',
+    features: ['AssetRemix suite', 'Device frames', 'Agent-ready UI'],
+    action: 'Ask for an asset quote',
+    href: href(ids.features),
+    variant: 'secondary' as const,
+    accent: 'assetremix' as const,
+  },
+] as const;
+
+export const quotes = [
+  {
+    quote: 'The gradient hero finally feels like a product page, not a template dump.',
+    by: 'Jordan Lee · District technology lead',
+  },
+  {
+    quote: 'Dark mode keeps the same personality. Our techs stopped asking for a “real” theme.',
+    by: 'Sam Ortiz · Systems admin',
+  },
+  {
+    quote: 'Counters and reveals make the stats section feel alive without being noisy.',
+    by: 'Priya Nair · IT coordinator',
+  },
+] as const;
+
+export const faq = {
+  label: 'Harbor answers',
+  items: [
+    {
+      value: 'import',
+      question: 'Which package does a site import?',
+      answer: 'Import only @adminremix/design-system. Never import @ui-sdk/* from an app.',
+    },
+    {
+      value: 'motion',
+      question: 'How do motion helpers boot?',
+      answer: 'Import initHarborMotion from @adminremix/design-system/motion and call it after paint. It no-ops when prefers-reduced-motion is set.',
+    },
+    {
+      value: 'dark',
+      question: 'How do you preview dark mode?',
+      answer: 'Add ?theme=dark. resolveMode sets data-theme. Mark those URLs noindex.',
+    },
+  ],
+} as const;
+
+export const band = {
+  eyebrow: 'Ready when you are',
+  title: 'Paint the next AdminRemix surface with Harbor.',
+  body: 'Gradients, glass, and agent-ready controls — one sealed package.',
+  primary: { href: '/components', label: 'Visit the kit page' },
+  secondary: { href: href(ids.pricing), label: 'Scan sample prices' },
+} as const;
+
+export const footer = {
+  about: 'Harbor is the visual layer for AdminRemix properties. Sites import this package and nothing under @ui-sdk.',
+  columns: [
+    {
+      heading: 'Explore',
+      links: [
+        { href: href(ids.features), label: 'Feature band' },
+        { href: href(ids.pricing), label: 'Pricing table' },
+        { href: '/components', label: 'Kit page link' },
+      ],
+    },
+    {
+      heading: 'System',
+      links: [
+        { href: '/?theme=dark', label: 'Dark preview link' },
+        { href: href(ids.faq), label: 'FAQ section' },
+        { href: href(ids.band), label: 'CTA band' },
+      ],
+    },
+  ],
+} as const;
+
+/* —— Component lab (kitchen sink) —— */
+
+export const labIds = {
+  buttons: 'button-row',
+  fields: 'field-row',
+  layers: 'layers',
+  answers: 'answers',
+  overlays: 'overlays',
+  cards: 'widget-card',
+  marks: 'marks',
+  toast: 'draft-toast',
+} as const;
 
 export const fields = {
   workspace: {
@@ -124,38 +274,17 @@ export const tabs = {
     {
       value: 'tokens',
       label: 'Token layer',
-      body: 'Ink, orange, space, type, radius, and motion are CSS variables on the page.',
+      body: 'Mesh stops, glass, space, type, radius, and motion are CSS variables on the page.',
     },
     {
       value: 'type',
       label: 'Type layer',
-      body: 'Inter carries the text. Geist carries the display. Geist Mono carries code.',
+      body: 'Inter carries the text. Geist carries the display. Geist Mono carries numbers.',
     },
     {
       value: 'motion',
       label: 'Motion layer',
-      body: 'Duration and easing live on the same stylesheet. Reduced motion shortens them.',
-    },
-  ],
-} as const;
-
-export const faq = {
-  label: 'Harbor answers',
-  items: [
-    {
-      value: 'import',
-      question: 'Which package does a site import?',
-      answer: 'A site imports @adminremix/design-system. It does not import @ui-sdk.',
-    },
-    {
-      value: 'dark',
-      question: 'How do you preview dark mode?',
-      answer: 'Add ?theme=dark to the URL. resolveMode reads that query and sets data-theme. The preview URL is noindex.',
-    },
-    {
-      value: 'fonts',
-      question: 'Where are the fonts hosted?',
-      answer: 'Inter, Geist, and Geist Mono ship with the package. The stylesheet does not call a font CDN.',
+      body: 'Reveal, counters, and drift live in motion.css. Reduced motion shortens them.',
     },
   ],
 } as const;
@@ -163,7 +292,7 @@ export const faq = {
 export const dialog = {
   trigger: 'Open the palette dialog',
   title: 'Harbor palette',
-  description: 'Navy ink is the text. Signal orange is the action.',
+  description: 'Deep navy is the ink. Coral is the brand. Indigo and cyan light the mesh.',
   close: 'Close the palette dialog',
 } as const;
 
@@ -173,98 +302,6 @@ export const popover = {
   description: 'Buttons, eyebrows, and the band use the accent on the nearest parent.',
   close: 'Close the accent note',
 } as const;
-
-export const icons = {
-  arrow: '<path d="M3.5 8h9M8.5 4l4 4-4 4"/>',
-  bell: '<path d="M4 6.5a4 4 0 1 1 8 0c0 3.5 1.5 4.5 1.5 4.5h-11S4 10 4 6.5Z"/><path d="M6.6 13.5a1.5 1.5 0 0 0 2.8 0"/>',
-  shield:
-    '<path d="M8 1.75 13 3.5v4c0 3.2-2.1 5.6-5 6.75C5.1 13.1 3 10.7 3 7.5v-4L8 1.75Z"/><path d="m6 8 1.4 1.4L10.2 6.6"/>',
-  signal: '<path d="M2.5 13.5v-2M6 13.5v-5M9.5 13.5v-8M13 13.5v-11"/>',
-  sparkle: '<path d="M8 2.5 9.3 6.7 13.5 8 9.3 9.3 8 13.5 6.7 9.3 2.5 8l4.2-1.3L8 2.5Z"/>',
-} as const;
-
-export const features = [
-  {
-    icon: 'signal',
-    title: 'CSS variables',
-    body: 'Ink, orange, space, type, radius, and motion are variables on the page.',
-  },
-  {
-    icon: 'sparkle',
-    title: 'Three faces',
-    body: 'Inter carries the text. Geist carries the display. Geist Mono carries code.',
-  },
-  {
-    icon: 'shield',
-    title: 'Product color',
-    body: 'AdminRemix, AssetRemix, Chromebook Getter, and Meet Enhancement Suite each keep an accent.',
-  },
-] as const;
-
-export const cardLink = {
-  href: href(ids.answers),
-  label: 'Open the install card',
-  title: 'Install boundary',
-  body: 'The install answer names the only package a site should import.',
-} as const;
-
-export const plans = [
-  {
-    name: 'Free tools',
-    price: '$0',
-    detail: 'Public tools stay on the free site.',
-    action: 'Browse that free row',
-    href: href(ids.features),
-    variant: 'secondary',
-  },
-  {
-    name: 'District rollout',
-    price: 'Quote',
-    detail: 'One Harbor accent across a district.',
-    action: 'Ask for a district quote',
-    href: href(ids.band),
-    variant: 'primary',
-    accent: 'chromebook-getter',
-    featured: true,
-  },
-  {
-    name: 'Device list',
-    price: 'Quote',
-    detail: 'AssetRemix keeps every device in one list.',
-    action: 'Ask for an asset quote',
-    href: href(ids.cards),
-    variant: 'secondary',
-    accent: 'assetremix',
-  },
-] as const;
-
-export const band = {
-  eyebrow: 'AssetRemix',
-  title: 'Put every device on one list.',
-  body: 'This band wears the AssetRemix accent.',
-  primary: { href: href(ids.fields), label: 'Start from an empty field' },
-  secondary: { href: href(ids.plans), label: 'Scan the sample plans' },
-} as const;
-
-export const badges = [
-  { tone: 'neutral', label: 'Beta' },
-  { tone: 'success', label: 'AA pair' },
-  { tone: 'warning', label: 'Review copy' },
-  { tone: 'danger', label: 'Broken token' },
-  { tone: 'accent', label: 'Accent' },
-] as const;
-
-export const quote = {
-  text: 'The orange stays the same orange after the page turns dark.',
-  by: 'Sample, from a district technology lead',
-} as const;
-
-export const logos = [
-  { name: 'AdminRemix', accent: 'adminremix' },
-  { name: 'AssetRemix', accent: 'assetremix' },
-  { name: 'Chromebook Getter', accent: 'chromebook-getter' },
-  { name: 'Meet Enhancement Suite', accent: 'mes' },
-] as const;
 
 export const toasts = {
   saved: {
@@ -280,27 +317,29 @@ export const toasts = {
   dismiss: 'Dismiss this toast',
 } as const;
 
-export const footer = {
-  about:
-    'Harbor is the visual layer for AdminRemix properties. Sites import this package and nothing under @ui-sdk.',
-  columns: [
-    {
-      heading: 'Package',
-      links: [
-        { href: href(ids.answers), label: 'Import boundary' },
-        { href: '/?theme=dark', label: 'Dark preview link' },
-        { href: href(ids.layers), label: 'Font faces' },
-      ],
-    },
-    {
-      heading: 'On this page',
-      links: [
-        { href: href(ids.overlays), label: 'Dialog section' },
-        { href: href(ids.toast), label: 'Draft toast section' },
-        { href: href(ids.note), label: 'Sample note' },
-      ],
-    },
-  ],
+export const badges = [
+  { tone: 'neutral', label: 'Beta' },
+  { tone: 'success', label: 'AA pair' },
+  { tone: 'warning', label: 'Review copy' },
+  { tone: 'danger', label: 'Broken token' },
+  { tone: 'accent', label: 'Accent' },
+] as const;
+
+export const buttonRow = [
+  { kind: 'button' as const, variant: 'primary' as const, label: 'Paint a primary action' },
+  { kind: 'link' as const, variant: 'secondary' as const, href: href(ids.pricing), label: 'Review sample prices' },
+  { kind: 'button' as const, variant: 'ghost' as const, label: 'Use a quiet action' },
+  { kind: 'link' as const, variant: 'secondary' as const, size: 'sm' as const, href: href(ids.quotes), label: 'Use a small action' },
+  { kind: 'button' as const, variant: 'secondary' as const, label: 'Keep a local draft', disabled: true },
+];
+
+export const icons = {
+  arrow: '<path d="M3.5 8h9M8.5 4l4 4-4 4"/>',
+  bell: '<path d="M4 6.5a4 4 0 1 1 8 0c0 3.5 1.5 4.5 1.5 4.5h-11S4 10 4 6.5Z"/><path d="M6.6 13.5a1.5 1.5 0 0 0 2.8 0"/>',
+  shield:
+    '<path d="M8 1.75 13 3.5v4c0 3.2-2.1 5.6-5 6.75C5.1 13.1 3 10.7 3 7.5v-4L8 1.75Z"/><path d="m6 8 1.4 1.4L10.2 6.6"/>',
+  signal: '<path d="M2.5 13.5v-2M6 13.5v-5M9.5 13.5v-8M13 13.5v-11"/>',
+  sparkle: '<path d="M8 2.5 9.3 6.7 13.5 8 9.3 9.3 8 13.5 6.7 9.3 2.5 8l4.2-1.3L8 2.5Z"/>',
 } as const;
 
 function words(label: string): string[] {
@@ -321,8 +360,8 @@ export function controlLabels(): string[] {
     ...nav.links.map((link) => link.label),
     nav.more.label,
     ...nav.more.links.map((link) => link.label),
-    ...heroActions.map((link) => link.label),
-    proseLink.label,
+    hero.primary.label,
+    hero.secondary.label,
     ...buttonRow.map((item) => item.label),
     fields.workspace.label,
     fields.product.label,
@@ -343,7 +382,6 @@ export function controlLabels(): string[] {
     popover.trigger,
     popover.title,
     popover.close,
-    cardLink.label,
     ...plans.map((plan) => plan.action),
     band.primary.label,
     band.secondary.label,
