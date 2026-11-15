@@ -1,7 +1,14 @@
 // @vitest-environment jsdom
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { initCounters, initHarborMotion, initReveal } from '../src/motion';
+import {
+  initCounters,
+  initHarborMotion,
+  initProductTour,
+  initProductVideos,
+  initReveal,
+  initTilt,
+} from '../src/motion';
 
 function stubMatchMedia(reduced: boolean) {
   Object.defineProperty(window, 'matchMedia', {
@@ -50,5 +57,14 @@ describe('motion helpers', () => {
 
   it('boots the combined helper without throwing on an empty document', () => {
     expect(() => initHarborMotion()).not.toThrow();
+  });
+
+  it('exposes product media helpers', () => {
+    expect(typeof initProductVideos).toBe('function');
+    expect(typeof initProductTour).toBe('function');
+    expect(typeof initTilt).toBe('function');
+    expect(() => initProductVideos()).not.toThrow();
+    expect(() => initProductTour()).not.toThrow();
+    expect(() => initTilt()).not.toThrow();
   });
 });

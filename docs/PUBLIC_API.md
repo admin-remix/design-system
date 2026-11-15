@@ -17,7 +17,7 @@ Apps and sites import **only** from `@adminremix/design-system`. They never impo
 | `@adminremix/design-system/tokens` | TS apps | Typed Harbor palette, type scale, space, radius, motion |
 | `@adminremix/design-system/theme` | Any | `resolveMode` for `?theme=dark` review links |
 | `@adminremix/design-system/color` | TS apps | OKLCH helpers used by the token pipeline |
-| `@adminremix/design-system/motion` | Sites | `initHarborMotion` / reveal / counters / magnetic hover |
+| `@adminremix/design-system/motion` | Sites | `initHarborMotion` / reveal / counters / magnetic / product video / tour / tilt |
 | `@adminremix/design-system/tailwind-preset` | Tailwind apps | Preset wired to Harbor CSS variables |
 | `@adminremix/design-system/client` | Astro / static sites | Alias of `web` — registers all `ar-*` custom elements |
 | `@adminremix/design-system/web` | Astro / static sites | Side-effect import that registers all `ar-*` custom elements |
@@ -47,6 +47,10 @@ New Stripe-inspired pieces:
 | `FeatureRow` | `.ar-feature-row` | Alternating media + copy rows |
 | `PricingTable` | `.ar-pricing`, `.ar-price`, `.ar-price--featured` | Pricing with highlighted plan |
 | `TestimonialCard` | `.ar-testimonial`, `.ar-testimonials` | Quote cards |
+| `BrowserFrame` | `.ar-device`, … | Marketing alias for `DeviceFrame` browser chrome |
+| `ProductVideo` | `.ar-product-video`, `.ar-product-video__*` | In-frame autoplay teaser with optional expand dialog |
+| `ScreenshotSpotlight` | `.ar-spotlight`, `.ar-spotlight__hotspot`, `.ar-spotlight__lens` | Annotated screenshot with hotspots and magnifier lens |
+| `ProductTour` | `.ar-product-tour`, `.ar-product-tour__*` | Scroll-synced sticky media product tour |
 
 Utility classes: `.ar-text-gradient`, `.ar-section--angled`, `.ar-card--glass`, `.ar-reveal`, `.ar-stagger`, `.ar-lift`, `.ar-tilt`, `.ar-magnetic`.
 

@@ -69,7 +69,14 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .ar-tilt:hover {
+  .ar-tilt[data-tilt-active] {
+    transform: perspective(900px)
+      rotateX(calc(var(--ar-tilt-y, 0) * 1deg))
+      rotateY(calc(var(--ar-tilt-x, 0) * 1deg))
+      translateY(-2px);
+  }
+
+  .ar-tilt:hover:not([data-tilt-active]) {
     transform: perspective(900px) rotateX(2deg) rotateY(-3deg) translateY(-2px);
   }
 }

@@ -1,6 +1,8 @@
 export const ids = {
   logos: 'logos',
   stats: 'stats',
+  tour: 'product-tour',
+  spotlight: 'screenshot-spotlight',
   bento: 'bento',
   features: 'features',
   pricing: 'pricing',
@@ -30,20 +32,21 @@ export const lede =
 
 export const nav = {
   label: 'Page sections',
-  links: [
-    { href: href(ids.features), label: 'Feature rows' },
-    { href: href(ids.pricing), label: 'Plan table' },
-    { href: href(ids.quotes), label: 'Story quotes' },
-    { href: '/components', label: 'Interactive kit' },
-  ],
-  more: {
-    label: 'More sections',
     links: [
-      { href: href(ids.bento), label: 'Bento grid' },
-      { href: href(ids.stats), label: 'Live stats' },
-      { href: href(ids.faq), label: 'FAQ list' },
+      { href: href(ids.features), label: 'Feature rows' },
+      { href: href(ids.tour), label: 'Product tour band' },
+      { href: href(ids.pricing), label: 'Plan table' },
+      { href: '/components', label: 'Interactive kit' },
     ],
-  },
+    more: {
+      label: 'More sections',
+      links: [
+        { href: href(ids.bento), label: 'Bento grid' },
+        { href: href(ids.spotlight), label: 'Spotlight frame' },
+        { href: href(ids.stats), label: 'Live stats' },
+        { href: href(ids.faq), label: 'FAQ list' },
+      ],
+    },
 } as const;
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
@@ -62,6 +65,62 @@ export const hero = {
   lede: 'Bright mesh gradients, layered cards, and motion that respects reduced-motion — the visual language behind AdminRemix.',
   primary: { href: href(ids.pricing), label: 'See sample plans' },
   secondary: { href: '/components', label: 'Tour the kit' },
+} as const;
+
+export const productVideo = {
+  title: 'Harbor district dashboard teaser',
+  src: '/media/teaser.mp4',
+  srcWebm: '/media/teaser.webm',
+  poster: '/media/poster-dashboard.png',
+  captions: '/media/teaser-captions.vtt',
+  url: 'harbor.adminremix.com',
+  playLabel: 'Play Harbor hero teaser',
+  expandLabel: 'Expand Harbor hero teaser',
+  expandCloseLabel: 'Close Harbor hero video',
+  expandTitle: 'Harbor hero product video',
+} as const;
+
+export const productTour = {
+  eyebrow: 'Scroll the story',
+  title: 'A product tour that follows the reader',
+  lede: 'Sticky preview media swaps as each step enters the viewport — no carousel tabs required.',
+  steps: [
+    {
+      id: 'inventory',
+      title: 'Scan devices in one pass',
+      body: 'Chromebook Getter rows keep serial numbers, assignments, and repair flags in a single Harbor table.',
+      mediaSrc: '/media/tour-1.svg',
+      mediaAlt: 'Placeholder sample app UI for device inventory',
+    },
+    {
+      id: 'assign',
+      title: 'Hand off with an accent lane',
+      body: 'Getter highlights the next classroom pickup without breaking the shared AdminRemix palette.',
+      mediaSrc: '/media/tour-2.svg',
+      mediaAlt: 'Placeholder sample app UI for assignment queue',
+    },
+    {
+      id: 'audit',
+      title: 'Close the loop in AssetRemix',
+      body: 'Asset tiles reuse device frames so finance and IT see the same screenshot language.',
+      mediaSrc: '/media/tour-3.svg',
+      mediaAlt: 'Placeholder sample app UI for asset audit',
+    },
+  ],
+} as const;
+
+export const spotlight = {
+  eyebrow: 'Screenshot spotlight',
+  title: 'Pin the details buyers ask about',
+  lede: 'Hotspots call out live metrics on a static SVG dashboard. A lens magnifies the accent lane without extra JavaScript libraries.',
+  src: '/media/dashboard.svg',
+  alt: 'Harbor district dashboard sample screenshot',
+  lens: { x: 68, y: 38, zoom: 2.2 },
+  hotspots: [
+    { x: 22, y: 28, label: 'Devices synced lane', detail: 'Rolling twenty-four hour total' },
+    { x: 54, y: 62, label: 'SLA pulse marker', detail: 'District-wide ticket response' },
+    { x: 78, y: 44, label: 'Accent plan chip', detail: 'Highlighted district tier row' },
+  ],
 } as const;
 
 export const floatCards = [
@@ -89,6 +148,7 @@ export const bento = [
     body: 'Animated indigo–violet–cyan–coral blobs with a static CSS fallback.',
     wide: true,
     accent: true,
+    mediaSrc: '/media/poster-dashboard.png',
   },
   {
     title: 'Glass fragments',
@@ -97,6 +157,7 @@ export const bento = [
   {
     title: 'Device frames',
     body: 'Browser chrome for product screenshots that feel tangible.',
+    mediaSrc: '/media/dashboard.svg',
   },
   {
     title: 'Motion that yields',
@@ -111,12 +172,27 @@ export const featureRows = [
     title: 'Ship inventory workflows that look as sharp as they run.',
     body: 'Feature rows alternate media and copy so product shots stay the visual anchor — not a tiled icon grid.',
     reverse: false,
+    mediaSrc: '/media/getter.svg',
+    mediaAlt: 'Chromebook Getter inventory screenshot placeholder',
+    url: 'getter.adminremix.com',
   },
   {
     eyebrow: 'AssetRemix',
     title: 'One list for every device, painted with Harbor tokens.',
     body: 'Deep navy sections, gradient CTAs, and accent-aware buttons keep each product distinct without fracturing the system.',
     reverse: true,
+    mediaSrc: '/media/assets.svg',
+    mediaAlt: 'AssetRemix device list screenshot placeholder',
+    url: 'assets.adminremix.com',
+  },
+  {
+    eyebrow: 'AdminRemix dashboard',
+    title: 'District overview panels that stay on-brand in light and dark.',
+    body: 'BrowserFrame wraps SVG placeholders today and real captures tomorrow — same chrome, same aspect ratio.',
+    reverse: false,
+    mediaSrc: '/media/dashboard.svg',
+    mediaAlt: 'AdminRemix dashboard screenshot placeholder',
+    url: 'harbor.adminremix.com',
   },
 ] as const;
 
@@ -362,6 +438,13 @@ export function controlLabels(): string[] {
     ...nav.more.links.map((link) => link.label),
     hero.primary.label,
     hero.secondary.label,
+    productVideo.playLabel,
+    productVideo.expandLabel,
+    productVideo.expandCloseLabel,
+    ...productTour.steps.map((step) => step.mediaAlt),
+    ...spotlight.hotspots.map((spot) =>
+      spot.detail ? `${spot.label}. ${spot.detail}` : spot.label,
+    ),
     ...buttonRow.map((item) => item.label),
     fields.workspace.label,
     fields.product.label,

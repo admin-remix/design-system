@@ -1,5 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import BrowserFrame from '@adminremix/design-system/components/BrowserFrame.astro';
+import ProductTour from '@adminremix/design-system/components/ProductTour.astro';
+import ProductVideo from '@adminremix/design-system/components/ProductVideo.astro';
+import ScreenshotSpotlight from '@adminremix/design-system/components/ScreenshotSpotlight.astro';
 import {
   band,
   bento,
@@ -13,7 +17,10 @@ import {
   ids,
   logos,
   plans,
+  productTour,
+  productVideo,
   quotes,
+  spotlight,
   stats,
 } from '../content.ts';
 
@@ -40,27 +47,18 @@ const year = new Date().getFullYear();
         </div>
       </div>
       <div class="ar-hero__stage ar-reveal">
-        <figure class="ar-device">
-          <div class="ar-device__chrome" aria-hidden="true">
-            <span class="ar-device__dot"></span>
-            <span class="ar-device__dot"></span>
-            <span class="ar-device__dot"></span>
-            <span class="ar-device__url">harbor.adminremix.com</span>
-          </div>
-          <div class="ar-device__screen">
-            <div class="ar-device__placeholder" aria-hidden="true">
-              <div class="ar-device__bar"></div>
-              <div class="ar-device__row">
-                <div class="ar-device__panel ar-device__panel--accent"></div>
-                <div class="ar-device__panel"></div>
-              </div>
-              <div class="ar-device__row">
-                <div class="ar-device__panel"></div>
-                <div class="ar-device__panel ar-device__panel--accent"></div>
-              </div>
-            </div>
-          </div>
-        </figure>
+        <ProductVideo
+          src={productVideo.src}
+          srcWebm={productVideo.srcWebm}
+          poster={productVideo.poster}
+          title={productVideo.title}
+          captions={productVideo.captions}
+          url={productVideo.url}
+          playLabel={productVideo.playLabel}
+          expandLabel={productVideo.expandLabel}
+          expandCloseLabel={productVideo.expandCloseLabel}
+          expandTitle={productVideo.expandTitle}
+        />
         {
           floatCards.map((card) => (
             <aside class={`ar-float-card ar-float-card--${card.position} ar-tilt`}>
@@ -88,6 +86,34 @@ const year = new Date().getFullYear();
           }
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="ar-section" id={ids.tour}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-reveal">
+        <p class="ar-eyebrow">{productTour.eyebrow}</p>
+        <h2>{productTour.title}</h2>
+        <p>{productTour.lede}</p>
+      </div>
+      <ProductTour steps={[...productTour.steps]} class="ar-reveal" />
+    </div>
+  </section>
+
+  <section class="ar-section ar-section--subtle" id={ids.spotlight}>
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head ar-reveal">
+        <p class="ar-eyebrow">{spotlight.eyebrow}</p>
+        <h2>{spotlight.title}</h2>
+        <p>{spotlight.lede}</p>
+      </div>
+      <ScreenshotSpotlight
+        class="ar-reveal"
+        src={spotlight.src}
+        alt={spotlight.alt}
+        lens={spotlight.lens}
+        hotspots={[...spotlight.hotspots]}
+      />
     </div>
   </section>
 
@@ -133,8 +159,13 @@ const year = new Date().getFullYear();
                 'ar-reveal',
                 item.wide && 'ar-bento__item--wide',
                 'accent' in item && item.accent && 'ar-bento__item--accent',
+                'mediaSrc' in item && item.mediaSrc && 'ar-bento__item--media',
               ]}
+              style={'mediaSrc' in item && item.mediaSrc ? `--ar-bento-media: url(${item.mediaSrc})` : undefined}
             >
+              {'mediaSrc' in item && item.mediaSrc && (
+                <img class="ar-bento__thumb" src={item.mediaSrc} alt="" loading="lazy" decoding="async" />
+              )}
               <h3>{item.title}</h3>
               <p>{item.body}</p>
             </article>
@@ -160,27 +191,7 @@ const year = new Date().getFullYear();
               <p>{row.body}</p>
             </div>
             <div class="ar-feature-row__media">
-              <figure class="ar-device">
-                <div class="ar-device__chrome" aria-hidden="true">
-                  <span class="ar-device__dot"></span>
-                  <span class="ar-device__dot"></span>
-                  <span class="ar-device__dot"></span>
-                  <span class="ar-device__url">{row.eyebrow.toLowerCase().replaceAll(' ', '')}.adminremix.com</span>
-                </div>
-                <div class="ar-device__screen">
-                  <div class="ar-device__placeholder" aria-hidden="true">
-                    <div class="ar-device__bar"></div>
-                    <div class="ar-device__row">
-                      <div class="ar-device__panel ar-device__panel--accent"></div>
-                      <div class="ar-device__panel"></div>
-                    </div>
-                    <div class="ar-device__row">
-                      <div class="ar-device__panel"></div>
-                      <div class="ar-device__panel ar-device__panel--accent"></div>
-                    </div>
-                  </div>
-                </div>
-              </figure>
+              <BrowserFrame src={row.mediaSrc} alt={row.mediaAlt} url={row.url} />
             </div>
           </section>
         ))

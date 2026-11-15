@@ -1,0 +1,64 @@
+---
+export interface SpotlightHotspot {
+  x: number;
+  y: number;
+  label: string;
+  detail?: string;
+}
+
+export interface SpotlightLens {
+  x: number;
+  y: number;
+  zoom?: number;
+}
+
+interface Props {
+  src: string;
+  alt: string;
+  hotspots?: SpotlightHotspot[];
+  lens?: SpotlightLens;
+  class?: string;
+}
+
+const { src, alt, hotspots = [], lens, class: className } = Astro.props;
+const lensZoom = lens?.zoom ?? 2;
+---
+
+<figure
+  class:list={['ar-spotlight', className]}
+  style={
+    lens
+      ? {
+          '--ar-lens-x': `${lens.x}%`,
+          '--ar-lens-y': `${lens.y}%`,
+          '--ar-lens-zoom': String(lensZoom),
+        }
+      : undefined
+  }
+>
+  <img class="ar-spotlight__image" src={src} alt={alt} loading="lazy" decoding="async" />
+  {
+    lens && (
+      <span
+        class="ar-spotlight__lens"
+        style={{ backgroundImage: `url(${src})` }}
+        aria-hidden="true"
+      />
+    )
+  }
+  {
+    hotspots.map((spot) => (
+      <button
+        type="button"
+        class="ar-spotlight__hotspot"
+        style={{
+          '--ar-hotspot-x': `${spot.x}%`,
+          '--ar-hotspot-y': `${spot.y}%`,
+        }}
+        aria-label={spot.detail ? `${spot.label}. ${spot.detail}` : spot.label}
+      >
+        <span class="ar-spotlight__hotspot-label">{spot.label}</span>
+      </button>
+    ))
+  }
+</figure>
