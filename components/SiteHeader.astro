@@ -12,6 +12,7 @@ interface Props {
   homeHref?: string;
   links: NavLink[];
   navLabel?: string;
+  menuLabel?: string;
   skipTarget?: string;
 }
 
@@ -22,12 +23,15 @@ const {
   homeHref = '/',
   links,
   navLabel = 'Main',
+  menuLabel = 'Menu',
   skipTarget = '#content',
 } = Astro.props;
+
+const navId = 'ar-site-nav';
 ---
 
 <a class="ar-skip" href={skipTarget}>Skip to content</a>
-<header class="ar-header">
+<header class="ar-header" data-ar-header>
   <div class="ar-container ar-header__inner">
     <a class="ar-brand" href={homeHref}>
       <span class="ar-brand__mark" aria-hidden="true">{brandMark}</span>
@@ -36,7 +40,7 @@ const {
         {brandSub && <span class="ar-brand__sub">{brandSub}</span>}
       </span>
     </a>
-    <nav class="ar-nav" aria-label={navLabel}>
+    <nav class="ar-nav" id={navId} aria-label={navLabel} data-ar-nav>
       {
         links.map((link) => (
           <a href={link.href} aria-current={link.current ? 'page' : undefined}>
@@ -45,12 +49,61 @@ const {
         ))
       }
     </nav>
-    {
-      Astro.slots.has('actions') && (
-        <div class="ar-header__actions">
-          <slot name="actions" />
-        </div>
-      )
-    }
+    <div class="ar-header__actions">
+      <slot name="actions" />
+      <button
+        type="button"
+        class="ar-header__menu-btn ar-btn ar-btn--ghost ar-btn--sm"
+        data-ar-nav-toggle
+        aria-controls={navId}
+        aria-expanded="false"
+        aria-label={menuLabel}
+      >
+        {menuLabel}
+      </button>
+    </div>
   </div>
 </header>
+
+<script>
+  function bindHeaderNav(root: ParentNode = document) {
+    for (const header of root.querySelectorAll<HTMLElement>('[data-ar-header]')) {
+      if (header.dataset.arNavBound === '1') continue;
+      header.dataset.arNavBound = '1';
+      const toggle = header.querySelector<HTMLButtonElement>('[data-ar-nav-toggle]');
+      const nav = header.querySelector<HTMLElement>('[data-ar-nav]');
+      if (!toggle || !nav) continue;
+
+      const setOpen = (open: boolean) => {
+        header.classList.toggle('is-nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+
+      toggle.addEventListener('click', () => {
+        setOpen(!header.classList.contains('is-nav-open'));
+      });
+
+      nav.addEventListener('click', (event) => {
+        const target = event.target;
+        if (target instanceof HTMLAnchorElement) setOpen(false);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setOpen(false);
+      });
+
+      const mq = window.matchMedia('(min-width: 721px)');
+      const sync = () => {
+        if (mq.matches) setOpen(false);
+      };
+      mq.addEventListener('change', sync);
+      sync();
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    const boot = () => bindHeaderNav();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+    else boot();
+  }
+</script>

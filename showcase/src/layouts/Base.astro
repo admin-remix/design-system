@@ -1,4 +1,5 @@
 ---
+import SiteHeader from '@adminremix/design-system/components/SiteHeader.astro';
 import '../styles/global.css';
 import { resolveMode } from '@adminremix/design-system/theme';
 import { brand, lede, nav, skipLabel, themeLink, toasts } from '../content.ts';
@@ -7,6 +8,9 @@ const mode = resolveMode(Astro.url.searchParams);
 const themeLabel = mode === 'dark' ? themeLink.toLight : themeLink.toDark;
 const themeHref = mode === 'dark' ? Astro.url.pathname : `${Astro.url.pathname}?theme=dark`;
 const preview = Astro.url.searchParams.has('theme');
+
+/* Primary row only — secondary links live in-page anchors; keeps one horizontal header. */
+const headerLinks = nav.links.map((link) => ({ href: link.href, label: link.label }));
 ---
 
 <!doctype html>
@@ -36,55 +40,17 @@ const preview = Astro.url.searchParams.has('theme');
     {preview && <meta name="robots" content="noindex" />}
   </head>
   <body>
-    <a class="ar-skip" href="#content">{skipLabel}</a>
-    <header class="ar-header">
-      <div class="ar-container ar-header__inner">
-        <a class="ar-brand" href="/">
-          <span class="ar-brand__mark" aria-hidden="true">{brand.mark}</span>
-          <span class="ar-brand__text">
-            <span class="ar-brand__name">{brand.name}</span>
-            <span class="ar-brand__sub">{brand.sub}</span>
-          </span>
-        </a>
-        <div class="harbor-nav">
-          <ar-navigation-menu aria-label={nav.label}>
-            <ar-navigation-menu-list>
-              {
-                nav.links.map((link) => (
-                  <ar-navigation-menu-item>
-                    <ar-navigation-menu-link>
-                      <a href={link.href}>{link.label}</a>
-                    </ar-navigation-menu-link>
-                  </ar-navigation-menu-item>
-                ))
-              }
-              <ar-navigation-menu-item value="more">
-                <ar-navigation-menu-trigger>
-                  <button type="button">{nav.more.label}</button>
-                </ar-navigation-menu-trigger>
-                <ar-navigation-menu-content>
-                  <ul>
-                    {
-                      nav.more.links.map((link) => (
-                        <li>
-                          <ar-navigation-menu-link>
-                            <a href={link.href}>{link.label}</a>
-                          </ar-navigation-menu-link>
-                        </li>
-                      ))
-                    }
-                  </ul>
-                </ar-navigation-menu-content>
-              </ar-navigation-menu-item>
-            </ar-navigation-menu-list>
-            <ar-navigation-menu-viewport />
-          </ar-navigation-menu>
-        </div>
-        <div class="ar-header__actions">
-          <a id="theme-link" class="ar-btn ar-btn--ghost ar-btn--sm" href={themeHref}>{themeLabel}</a>
-        </div>
-      </div>
-    </header>
+    <SiteHeader
+      brandName={brand.name}
+      brandSub={brand.sub}
+      brandMark={brand.mark}
+      homeHref="/"
+      links={headerLinks}
+      navLabel={nav.label}
+      skipTarget="#content"
+    >
+      <a id="theme-link" slot="actions" class="ar-btn ar-btn--ghost ar-btn--sm" href={themeHref}>{themeLabel}</a>
+    </SiteHeader>
     <main id="content">
       <slot />
     </main>

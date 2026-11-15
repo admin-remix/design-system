@@ -34,21 +34,21 @@ export const lede =
 
 export const nav = {
   label: 'Page sections',
+  links: [
+    { href: href(ids.story), label: 'Scroll story' },
+    { href: href(ids.tour), label: 'Product tour band' },
+    { href: href(ids.pricing), label: 'Plan table' },
+    { href: '/components', label: 'Interactive kit' },
+  ],
+  more: {
+    label: 'More sections',
     links: [
-      { href: href(ids.story), label: 'Scroll story' },
-      { href: href(ids.tour), label: 'Product tour band' },
-      { href: href(ids.pricing), label: 'Plan table' },
-      { href: '/components', label: 'Interactive kit' },
+      { href: href(ids.chart), label: 'Live chart card' },
+      { href: href(ids.spotlight), label: 'Spotlight frame' },
+      { href: href(ids.stats), label: 'Live stats' },
+      { href: href(ids.faq), label: 'FAQ list' },
     ],
-    more: {
-      label: 'More sections',
-      links: [
-        { href: href(ids.chart), label: 'Live chart card' },
-        { href: href(ids.spotlight), label: 'Spotlight frame' },
-        { href: href(ids.stats), label: 'Live stats' },
-        { href: href(ids.faq), label: 'FAQ list' },
-      ],
-    },
+  },
 } as const;
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';

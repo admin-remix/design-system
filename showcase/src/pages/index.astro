@@ -44,13 +44,15 @@ const ribbon = [
     <MeshCanvas intensity="hero" />
     <CursorGlow />
     <div class="ar-container ar-hero__grid">
-      <div class="ar-hero__inner ar-reveal ar-reveal--left">
+      <div class="ar-hero__inner ar-reveal ar-reveal--left is-visible" data-visible="true">
         <div class="ar-hero__chips">
           <p class="ar-eyebrow ar-eyebrow--pill">{hero.eyebrow}</p>
           <StatusChip label="Live demo" tone="live" />
         </div>
         <h1 class="ar-hero__title">
-          School IT products that <em class="ar-text-gradient">feel alive</em>
+          <span class="ar-hero__title-ink">School IT products that</span>
+          {' '}
+          <em class="ar-text-gradient">feel alive</em>
         </h1>
         <p class="ar-hero__lede">{hero.lede}</p>
         <div class="ar-hero__actions">

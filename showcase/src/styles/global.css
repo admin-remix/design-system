@@ -13,11 +13,6 @@ body {
     var(--ar-bg);
 }
 
-.harbor-nav {
-  margin-left: auto;
-  min-width: 0;
-}
-
 .choice {
   display: flex;
   align-items: center;
@@ -108,8 +103,14 @@ body {
 .ar-hero--magic .ar-hero__lede {
   font-size: clamp(1.125rem, 1rem + 0.4vw, 1.35rem);
   line-height: 1.55;
-  color: var(--ar-text-muted);
+  color: var(--ar-text);
+  font-weight: 500;
   max-width: 36ch;
+}
+
+[data-theme='light'] .ar-hero--magic .ar-hero__lede,
+[data-theme='light'] .ar-hero--magic .ar-hero__title-ink {
+  color: #0a2540;
 }
 
 .ar-hero__chips {
@@ -290,15 +291,6 @@ body {
 
   .ar-price--featured {
     transform: none;
-  }
-}
-
-@media (max-width: 720px) {
-  .harbor-nav {
-    order: 3;
-    flex: 1 0 100%;
-    margin-left: 0;
-    overflow-x: auto;
   }
 }
 

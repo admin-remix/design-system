@@ -35,6 +35,7 @@ createParts(navigationMenu, {
       if (!el.hasAttribute('role') && !nested) el.setAttribute('role', 'navigation')
     },
   },
+  // display stays `block` (PartDisplay); horizontal layout is forced in interactive.css.
   list: { tag: 'ar-navigation-menu-list', display: 'block', render: (el) => el.setAttribute('role', 'list') },
   item: {
     tag: 'ar-navigation-menu-item',

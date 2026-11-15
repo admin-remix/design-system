@@ -184,6 +184,10 @@ describe('design tokens', () => {
     expect(base).toMatch(/transition:\s*none\s*!important/);
     expect(read('interactive.css')).toContain('[data-slot=\'button\']');
     expect(read('interactive.css')).toContain('[data-slot=\'accordion\']');
+    expect(read('interactive.css')).toContain("ar-navigation-menu-list");
+    expect(read('interactive.css')).toContain('flex-direction: row');
     expect(read('motion.css')).toContain('.ar-reveal');
+    expect(components).toContain('.ar-header__menu-btn');
+    expect(components).toContain('.is-nav-open');
   });
 });
