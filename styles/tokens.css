@@ -56,6 +56,7 @@
   --ar-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ar-container: 1160px;
   --ar-container-narrow: 720px;
+  --ar-gutter: 1.5rem;
   --ar-header-height: 64px;
 }
 

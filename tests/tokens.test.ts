@@ -59,6 +59,7 @@ describe('design tokens', () => {
         source === 'vitest' ||
         source === 'jsdom' ||
         source === 'vite' ||
+        source === '@playwright/test' ||
         source.startsWith('@types/')
       ) {
         return true;
@@ -117,6 +118,7 @@ describe('design tokens', () => {
       '--ar-gradient-brand',
       '--ar-gradient-text',
       '--ar-glass',
+      '--ar-gutter',
     ]) {
       expect(css).toContain(token);
     }

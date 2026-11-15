@@ -2,12 +2,15 @@
 
 /* Layout */
 .ar-container {
-  width: min(var(--ar-container), 100% - 2 * var(--ar-space-6));
+  width: min(var(--ar-container), 100% - 2 * var(--ar-gutter, var(--ar-space-6)));
+  max-width: 100%;
   margin-inline: auto;
+  box-sizing: border-box;
 }
 
 .ar-container--narrow {
-  width: min(var(--ar-container-narrow), 100% - 2 * var(--ar-space-6));
+  width: min(var(--ar-container-narrow), 100% - 2 * var(--ar-gutter, var(--ar-space-6)));
+  max-width: 100%;
 }
 
 .ar-stack {
@@ -164,6 +167,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-3);
+  min-width: 0;
+  flex-shrink: 1;
   color: var(--ar-text);
   text-decoration: none;
   border-radius: var(--ar-radius-md);
@@ -172,6 +177,7 @@
 .ar-brand__mark {
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   width: 34px;
   height: 34px;
   border-radius: var(--ar-radius-md);
@@ -186,6 +192,7 @@
 
 .ar-brand__text {
   display: grid;
+  min-width: 0;
   line-height: 1.1;
 }
 
@@ -194,11 +201,15 @@
   font-weight: 650;
   font-size: var(--ar-text-base);
   letter-spacing: var(--ar-tracking-tight);
+  white-space: nowrap;
 }
 
 .ar-brand__sub {
   font-size: var(--ar-text-xs);
   color: var(--ar-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ar-nav {
@@ -256,12 +267,17 @@
     gap: var(--ar-space-3);
   }
 
+  .ar-brand__sub {
+    display: none;
+  }
+
   .ar-header__actions {
     margin-left: auto;
   }
 
   .ar-header__menu-btn {
     display: inline-flex;
+    min-height: 44px;
   }
 
   .ar-nav {
@@ -440,20 +456,30 @@
   /* Body copy over mesh: full ink (not muted) for AA on pastel aurora. */
   color: var(--ar-text);
   font-weight: 500;
-  max-width: 42ch;
+  max-width: min(42ch, 100%);
 }
 
 .ar-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ar-space-3);
+  align-items: stretch;
+  gap: var(--ar-space-3); /* 12px */
+  width: 100%;
+  max-width: 100%;
   margin-top: var(--ar-space-2);
+}
+
+.ar-hero__actions .ar-btn {
+  box-sizing: border-box;
+  min-height: 44px;
 }
 
 .ar-hero__stage {
   position: relative;
   min-height: 320px;
   z-index: 1;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .ar-hero--compact {
@@ -476,14 +502,48 @@
 
 @media (max-width: 900px) {
   .ar-hero__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ar-hero__inner {
+    max-width: 100%;
+    min-width: 0;
   }
 
   .ar-hero__stage {
     min-height: 260px;
-    max-width: 420px;
+    max-width: 100%;
     margin-inline: auto;
     width: 100%;
+  }
+}
+
+/* Stack CTAs full-width on phones; side-by-side from ~480px */
+@media (max-width: 479px) {
+  .ar-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ar-space-3);
+  }
+
+  .ar-hero__actions .ar-btn {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 900px) {
+  .ar-hero__actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: var(--ar-space-4); /* 16px */
+  }
+
+  .ar-hero__actions .ar-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: normal;
   }
 }
 
@@ -715,6 +775,11 @@
   .ar-btn {
     max-width: 100%;
     white-space: normal;
+  }
+
+  .ar-btn--lg {
+    --ar-btn-height: 44px;
+    --ar-btn-pad: var(--ar-space-4);
   }
 }
 
@@ -1881,7 +1946,16 @@ a.ar-card:hover:focus-visible {
 
   .ar-hero__stage {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--ar-space-3);
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .ar-hero__stage > * {
+    min-width: 0;
+    max-width: 100%;
   }
 }
 
@@ -2163,13 +2237,17 @@ a.ar-card:hover:focus-visible {
   --ar-assemble-depth: 32px;
   position: relative;
   width: min(100%, 560px);
+  max-width: 100%;
+  min-width: 0;
   margin-inline: auto;
+  box-sizing: border-box;
+  overflow: hidden;
   perspective: 1400px;
 }
 
 .ar-assemble__glow {
   position: absolute;
-  inset: -12% -8%;
+  inset: -8% -4%;
   z-index: 0;
   background:
     radial-gradient(circle at 30% 20%, var(--ar-glow-a), transparent 50%),
@@ -2183,6 +2261,8 @@ a.ar-card:hover:focus-visible {
   position: relative;
   z-index: 1;
   margin: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   border-radius: 18px 18px 12px 12px;
   background: linear-gradient(160deg, #1a2338, #0b1224 55%, #121a2e);
   padding: 10px 10px 14px;
@@ -2278,6 +2358,8 @@ a.ar-card:hover:focus-visible {
 .ar-assemble__body {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
   min-height: 320px;
 }
 
@@ -2580,7 +2662,7 @@ a.ar-card:hover:focus-visible {
 
 @media (max-width: 560px) {
   .ar-assemble__body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .ar-assemble__rail {
@@ -2604,7 +2686,9 @@ a.ar-card:hover:focus-visible {
     display: none;
   }
 
-  .ar-assemble__frame {
+  .ar-assemble__frame,
+  .ar-assemble[data-tilt-active] .ar-assemble__frame,
+  .ar-assemble:hover .ar-assemble__frame {
     transform: none;
   }
 }
@@ -2628,11 +2712,13 @@ a.ar-card:hover:focus-visible {
 /* Hero stage with cursor glow host — asymmetric Stripe/Linear composition */
 .ar-hero--magic {
   position: relative;
-  overflow: clip;
+  overflow-x: clip;
+  overflow-y: visible;
   min-height: min(100vh, 920px);
   padding-block: clamp(4.5rem, 9vw, 7.5rem) clamp(4rem, 8vw, 6.5rem);
   background: transparent;
   border: 0;
+  max-width: 100%;
 }
 
 .ar-hero--magic .ar-hero__grid {
@@ -2641,19 +2727,23 @@ a.ar-card:hover:focus-visible {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
+  max-width: 100%;
 }
 
 .ar-hero--magic .ar-hero__inner {
-  max-width: 34rem;
+  max-width: min(34rem, 100%);
+  min-width: 0;
+  width: 100%;
   justify-items: start;
   text-align: left;
   padding: var(--ar-space-5) var(--ar-space-6) var(--ar-space-6);
-  margin-inline: calc(-1 * var(--ar-space-5));
+  margin-inline: 0;
   border-radius: var(--ar-radius-2xl);
   background: color-mix(in oklab, var(--ar-bg) 94%, transparent);
   box-shadow:
     0 0 0 1px color-mix(in oklab, var(--ar-border) 55%, transparent),
     var(--ar-shadow-sm);
+  box-sizing: border-box;
 }
 
 .ar-hero--magic .ar-hero__title {
@@ -2684,12 +2774,17 @@ a.ar-card:hover:focus-visible {
   position: relative;
   isolation: isolate;
   min-height: 420px;
+  max-width: 100%;
+  overflow: hidden;
   perspective: 1600px;
 }
 
 .ar-hero__stage--magic .ar-assemble,
 .ar-hero__stage--magic .ar-device,
 .ar-hero__stage--magic .ar-browser {
+  width: min(100%, 540px);
+  max-width: 100%;
+  margin-inline: auto;
   transform: rotateZ(-2deg) rotateY(-10deg) rotateX(8deg) translate3d(4%, 0, 0);
   transform-style: preserve-3d;
   transition: transform 0.6s var(--ar-ease-out);
@@ -3038,8 +3133,32 @@ a.ar-card:hover:focus-visible {
 }
 
 @media (max-width: 900px) {
+  .ar-hero--magic {
+    padding-block: clamp(3rem, 8vw, 5rem) clamp(2.5rem, 6vw, 4rem);
+  }
+
   .ar-hero--magic .ar-hero__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ar-space-8);
+  }
+
+  .ar-hero--magic .ar-hero__inner {
+    padding: var(--ar-space-5);
+    margin-inline: 0;
+  }
+
+  .ar-hero--magic .ar-hero__title {
+    font-size: clamp(2.35rem, 1.6rem + 4vw, 3.5rem);
+  }
+
+  .ar-hero--magic .ar-hero__lede {
+    max-width: 100%;
+  }
+
+  .ar-hero__stage--magic {
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
   }
 
   .ar-hero__stage--magic .ar-assemble,
@@ -3049,6 +3168,50 @@ a.ar-card:hover:focus-visible {
   .ar-hero__stage--magic:hover .ar-device,
   .ar-hero__stage--magic:hover .ar-browser {
     transform: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ar-hero__stage--magic .ar-float-card {
+    position: absolute;
+    max-width: min(160px, 42%);
+    min-width: 0;
+    padding: var(--ar-space-3);
+  }
+
+  .ar-float-card--tl,
+  .ar-float-card--bl {
+    left: 2%;
+  }
+
+  .ar-float-card--tr,
+  .ar-float-card--br {
+    right: 2%;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Keep float cards layered inside the clipped stage (override footer-area relative reset). */
+  .ar-hero__stage--magic {
+    display: block;
+    overflow: hidden;
+  }
+
+  .ar-hero__stage--magic .ar-assemble {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .ar-hero__stage--magic .ar-float-card {
+    position: absolute;
+    width: auto;
+    max-width: min(148px, 44%);
+    animation: none;
+  }
+
+  .ar-hero__stage--magic .ar-float-card--bl,
+  .ar-hero__stage--magic .ar-float-card--br {
+    display: none;
   }
 }
 

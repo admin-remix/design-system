@@ -358,6 +358,7 @@ export function renderTokensCss(): string {
     `--ar-ease-spring: ${motion.ease.spring};`,
     `--ar-container: 1160px;`,
     `--ar-container-narrow: 720px;`,
+    `--ar-gutter: 1.5rem;`,
     `--ar-header-height: 64px;`,
   ];
   const parts = [
