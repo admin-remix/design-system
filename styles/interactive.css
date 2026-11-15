@@ -1,35 +1,32 @@
-/* Harbor polish on UI SDK parts (data-slot). Apps never need these selectors. */
-
-/* Roots with display:contents put data-slot on the native control. */
-:is([data-slot='button'], button[data-slot='button'], a[data-slot='button'], [data-slot='button'] > button, [data-slot='button'] > a) {
+:is(
+  [data-slot='button'] > :is(button, a),
+  :is(button, a)[data-slot='button']
+) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--ar-space-2);
   min-height: 2.5rem;
-  padding: 0.55rem 1.05rem;
-  border-radius: var(--ar-radius-md);
+  padding: 0 var(--ar-space-4);
   border: 1px solid transparent;
+  border-radius: var(--ar-radius-md);
   background: var(--ar-accent);
   color: var(--ar-accent-on);
   font-weight: 600;
   font-size: var(--ar-text-sm);
-  line-height: 1;
+  line-height: 1.2;
   text-decoration: none;
   box-shadow: var(--ar-shadow-xs);
   cursor: pointer;
   transition:
-    background var(--ar-duration-fast) var(--ar-ease-out),
-    box-shadow var(--ar-duration-fast) var(--ar-ease-out),
-    transform var(--ar-duration-fast) var(--ar-ease-out);
+    background-color var(--ar-duration-fast) var(--ar-ease-out),
+    border-color var(--ar-duration-fast) var(--ar-ease-out),
+    color var(--ar-duration-fast) var(--ar-ease-out),
+    box-shadow var(--ar-duration-fast) var(--ar-ease-out);
 }
 
-:is([data-slot='button'], button[data-slot='button'], [data-slot='button'] > button, [data-slot='button'] > a):hover {
+:is([data-slot='button'] > :is(button, a), :is(button, a)[data-slot='button']):hover {
   background: var(--ar-accent-hover);
-}
-
-:is([data-slot='button'], button[data-slot='button'], [data-slot='button'] > button, [data-slot='button'] > a):active {
-  transform: translateY(1px);
 }
 
 .ar-btn-row {
@@ -38,22 +35,46 @@
   gap: var(--ar-space-3);
 }
 
-:is(.ar-button--secondary[data-slot='button'], .ar-button--secondary [data-slot='button'], .ar-button--secondary > button, button.ar-button--secondary[data-slot='button']) {
+:is(
+  .ar-button--secondary[data-slot='button'],
+  .ar-button--secondary [data-slot='button'],
+  .ar-button--secondary > :is(button, a),
+  :is(button, a).ar-button--secondary
+) {
   background: var(--ar-surface);
   color: var(--ar-text);
   border-color: var(--ar-border-strong);
   box-shadow: none;
 }
 
-:is(.ar-button--secondary[data-slot='button'], .ar-button--secondary [data-slot='button'], .ar-button--secondary > button, button.ar-button--secondary[data-slot='button']):hover {
+:is(
+  .ar-button--secondary[data-slot='button'],
+  .ar-button--secondary [data-slot='button'],
+  .ar-button--secondary > :is(button, a),
+  :is(button, a).ar-button--secondary
+):hover {
   background: var(--ar-surface-subtle);
 }
 
-:is(.ar-button--ghost[data-slot='button'], .ar-button--ghost [data-slot='button'], .ar-button--ghost > button, button.ar-button--ghost[data-slot='button']) {
+:is(
+  .ar-button--ghost[data-slot='button'],
+  .ar-button--ghost [data-slot='button'],
+  .ar-button--ghost > :is(button, a),
+  :is(button, a).ar-button--ghost
+) {
   background: transparent;
   color: var(--ar-text);
   border-color: transparent;
   box-shadow: none;
+}
+
+:is(
+  .ar-button--ghost[data-slot='button'],
+  .ar-button--ghost [data-slot='button'],
+  .ar-button--ghost > :is(button, a),
+  :is(button, a).ar-button--ghost
+):hover {
+  background: var(--ar-surface-sunken);
 }
 
 [data-slot='field'] {
@@ -67,19 +88,17 @@
   color: var(--ar-text);
 }
 
-[data-slot='field-description'],
-[data-slot='field-error'] {
+[data-slot='field-description'] {
   font-size: var(--ar-text-sm);
   color: var(--ar-text-muted);
 }
 
 [data-slot='field-error'] {
+  font-size: var(--ar-text-sm);
   color: var(--ar-danger-text);
 }
 
-[data-slot='input'] input,
-[data-slot='combobox-input'] input,
-textarea {
+:is([data-slot='input'] input, [data-slot='combobox-input'] input, [data-slot='textarea'] textarea, textarea[data-slot='textarea']) {
   width: 100%;
   min-height: 2.5rem;
   padding: 0.55rem 0.8rem;
@@ -87,19 +106,19 @@ textarea {
   border-radius: var(--ar-radius-md);
   background: var(--ar-surface);
   color: var(--ar-text);
+  font-size: var(--ar-text-base);
   box-shadow: none;
   transition: border-color var(--ar-duration-fast) var(--ar-ease-out);
 }
 
-[data-slot='input'] input:focus,
-[data-slot='combobox-input'] input:focus,
-textarea:focus {
-  border-color: var(--ar-focus);
+:is([data-slot='input'] input, [data-slot='combobox-input'] input, [data-slot='textarea'] textarea, textarea[data-slot='textarea']):hover:not(:focus-visible) {
+  border-color: var(--ar-text-subtle);
 }
 
 [data-slot='accordion'],
 [data-slot='tabs'] {
-  width: min(40rem, 100%);
+  width: 100%;
+  max-width: none;
 }
 
 [data-slot='accordion-item'] {
@@ -117,7 +136,7 @@ textarea:focus {
   background: transparent;
   color: var(--ar-text);
   font-weight: 600;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -127,20 +146,22 @@ textarea:focus {
 }
 
 [data-slot='tabs-list'] {
-  display: inline-flex;
-  gap: var(--ar-space-1);
-  padding: var(--ar-space-1);
-  border: 1px solid var(--ar-border);
-  border-radius: var(--ar-radius-lg);
-  background: var(--ar-surface-subtle);
+  display: flex;
+  gap: var(--ar-space-2);
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ar-border);
+  border-radius: 0;
+  background: transparent;
 }
 
-[data-slot='tabs-tab'] > button,
-[data-slot='tab'] > button {
-  min-height: 2rem;
-  padding: 0.4rem 0.85rem;
+:is([data-slot='tabs-tab'] > button, [data-slot='tabs-tab']:is(button, a)) {
+  min-height: 2.5rem;
+  margin-bottom: -1px;
+  padding: 0 var(--ar-space-3);
   border: 0;
-  border-radius: var(--ar-radius-md);
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
   background: transparent;
   color: var(--ar-text-muted);
   font-weight: 600;
@@ -148,25 +169,26 @@ textarea:focus {
   cursor: pointer;
 }
 
-[data-slot='tabs-tab'][data-selected] > button,
-[data-slot='tab'][data-selected] > button {
-  background: var(--ar-surface);
+:is([data-slot='tabs-tab'][data-selected] > button, [data-slot='tabs-tab'][data-selected]:is(button, a)) {
+  background: transparent;
   color: var(--ar-text);
-  box-shadow: var(--ar-shadow-xs);
+  border-bottom-color: var(--ar-accent-text);
+  box-shadow: none;
 }
 
-[data-slot='tabs-panel'],
-[data-slot='panel'] {
+[data-slot='tabs-panel'] {
   padding-top: var(--ar-space-5);
   color: var(--ar-text-muted);
 }
 
-[data-slot='select-trigger'] > button,
-[data-slot='combobox-trigger'] > button,
-[data-slot='menu-trigger'] > button,
-[data-slot='popover-trigger'] > button,
-[data-slot='dialog-trigger'] > button,
-[data-slot='navigation-menu-trigger'] > button {
+:is(
+  [data-slot='select-trigger'] > button,
+  [data-slot='combobox-trigger'] > button,
+  [data-slot='menu-trigger'] > button,
+  [data-slot='popover-trigger'] > button,
+  [data-slot='dialog-trigger'] > button,
+  [data-slot='navigation-menu-trigger'] > button
+) {
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-2);
@@ -180,12 +202,14 @@ textarea:focus {
   cursor: pointer;
 }
 
-[data-slot='select-content'],
-[data-slot='combobox-content'],
-[data-slot='menu-content'],
-[data-slot='popover-content'],
-[data-slot='dialog-content'],
-[data-slot='navigation-menu-content'] {
+:is(
+  [data-slot='select-content'],
+  [data-slot='combobox-content'],
+  [data-slot='menu-content'],
+  [data-slot='popover-content'],
+  [data-slot='dialog-content'],
+  [data-slot='navigation-menu-content']
+) {
   border: 1px solid var(--ar-border);
   border-radius: var(--ar-radius-lg);
   background: var(--ar-surface);
@@ -193,59 +217,25 @@ textarea:focus {
   color: var(--ar-text);
 }
 
-[data-slot='dialog-backdrop'] {
-  background: color-mix(in oklab, var(--ar-inverse-bg) 45%, transparent);
+:is([data-slot='dialog-backdrop'], [data-slot='alert-dialog-backdrop']) {
+  background: color-mix(in oklab, #0b1a30 52%, transparent);
 }
 
-[data-slot='dialog-title'],
-[data-slot='popover-title'] {
+:is([data-slot='dialog-title'], [data-slot='popover-title']) {
   font-family: var(--ar-font-display);
   font-weight: 600;
   letter-spacing: var(--ar-tracking-tight);
 }
 
-[data-slot='select-item'],
-[data-slot='combobox-item'],
-[data-slot='menu-item'] {
+:is([data-slot='select-item'], [data-slot='combobox-item'], [data-slot='menu-item']) {
   padding: 0.45rem 0.7rem;
   border-radius: var(--ar-radius-sm);
   cursor: pointer;
 }
 
-[data-slot='select-item'][data-highlighted],
-[data-slot='combobox-item'][data-highlighted],
-[data-slot='menu-item'][data-highlighted] {
-  background: var(--ar-surface-subtle);
-}
-
-[data-slot='switch'] {
-  width: 2.5rem;
-  height: 1.4rem;
-  border-radius: var(--ar-radius-full);
-  background: var(--ar-border-strong);
-}
-
-[data-slot='switch'][data-checked] {
-  background: var(--ar-accent);
-}
-
-[data-slot='switch-thumb'] {
-  background: var(--ar-surface);
-  box-shadow: var(--ar-shadow-xs);
-}
-
-[data-slot='checkbox'] {
-  width: 1.1rem;
-  height: 1.1rem;
-  border: 1px solid var(--ar-border-input);
-  border-radius: var(--ar-radius-xs);
-  background: var(--ar-surface);
-}
-
-[data-slot='checkbox'][data-checked] {
-  background: var(--ar-accent);
-  border-color: var(--ar-accent);
-  color: var(--ar-accent-on);
+:is([data-slot='select-item'], [data-slot='combobox-item'], [data-slot='menu-item'])[data-highlighted] {
+  background: var(--ar-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--ar-border-input);
 }
 
 [data-slot='toast-region'] {
@@ -260,9 +250,32 @@ textarea:focus {
   padding: var(--ar-space-4);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-slot='button'] > button,
-  [data-slot='button'] > a {
-    transition: none;
-  }
+:is(
+  [data-slot='button'] > :is(button, a),
+  :is(button, a)[data-slot='button'],
+  [data-slot='input'] input,
+  [data-slot='combobox-input'] input,
+  [data-slot='textarea'] textarea,
+  textarea[data-slot='textarea'],
+  [data-slot='select-trigger'] > button,
+  [data-slot='accordion-trigger'] > button,
+  [data-slot='tabs-tab'] > button,
+  [data-slot='dialog-trigger'] > button
+):is(:focus-visible, :hover:focus-visible) {
+  outline: 2px solid var(--ar-focus);
+  outline-offset: 2px;
+}
+
+:is(
+  [data-slot='input'] input,
+  [data-slot='combobox-input'] input,
+  [data-slot='textarea'] textarea,
+  textarea[data-slot='textarea'],
+  [data-slot='select-trigger'] > button
+):is(:focus-visible, :hover:focus-visible) {
+  border-color: var(--ar-focus);
+}
+
+.ar-cta :is([data-slot='button'] > :is(button, a), :is(button, a)[data-slot='button']):is(:focus-visible, :hover:focus-visible) {
+  outline-color: var(--ar-inverse-text);
 }

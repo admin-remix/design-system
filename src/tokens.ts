@@ -139,7 +139,7 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
 
   const brandSeed = light ? seed.brand : hexToOklch(seed.brand).l < 0.3 ? neutral(seed, 0.95, 0.6) : seed.brand;
   const glowBase = hexToOklch(seed.brand).l < 0.3 ? seed.products.assetremix : seed.brand;
-  const glowAlpha = light ? 0.16 : 0.22;
+  const glowAlpha = light ? 0.08 : 0.12;
   const glowPeak = mix(glowBase, glowAlpha, bg);
   const roleSurfaces = [bgSubtle, surface, surfaceSubtle, surfaceSunken];
   const brandRole = roleSet(brandSeed, mode, roleSurfaces, seed.ink);
@@ -178,21 +178,21 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
     status,
     glowA: withAlpha(glowBase, glowAlpha),
     glowPeak,
-    glowB: withAlpha(seed.products.mes, light ? 0.12 : 0.16),
+    glowB: withAlpha(seed.products.mes, light ? 0.05 : 0.08),
     shadowColor: light ? seed.ink : '#000000',
   };
 }
 
 export const typeScale = {
-  xs: ['0.75rem', '1.125rem'],
-  sm: ['0.875rem', '1.375rem'],
-  base: ['1rem', '1.625rem'],
-  lg: ['1.125rem', '1.75rem'],
-  xl: ['1.25rem', '1.875rem'],
-  '2xl': ['1.5rem', '2rem'],
-  '3xl': ['1.875rem', '2.25rem'],
-  '4xl': ['clamp(2rem, 1.55rem + 1.8vw, 2.625rem)', '1.12'],
-  '5xl': ['clamp(2.375rem, 1.65rem + 2.8vw, 3.5rem)', '1.08'],
+  xs: ['0.75rem', '1.5'],
+  sm: ['0.875rem', '1.5'],
+  base: ['1rem', '1.6'],
+  lg: ['1.25rem', '1.45'],
+  xl: ['1.5rem', '1.35'],
+  '2xl': ['1.875rem', '1.25'],
+  '3xl': ['2.25rem', '1.2'],
+  '4xl': ['clamp(2.5rem, 2rem + 1.5vw, 3rem)', '1.08'],
+  '5xl': ['clamp(3rem, 2.15rem + 2.2vw, 3.75rem)', '1.04'],
 } as const;
 
 export const space = {
@@ -216,18 +216,18 @@ export const radius = {
   xs: '4px',
   sm: '6px',
   md: '8px',
-  lg: '10px',
-  xl: '14px',
-  '2xl': '20px',
+  lg: '12px',
+  xl: '16px',
+  '2xl': '16px',
   full: '9999px',
 } as const;
 
 export const motion = {
-  duration: { fast: '100ms', base: '160ms', slow: '240ms' },
+  duration: { fast: '120ms', base: '180ms', slow: '280ms' },
   ease: {
     out: 'cubic-bezier(0.16, 1, 0.3, 1)',
     inOut: 'cubic-bezier(0.65, 0, 0.35, 1)',
-    spring: 'cubic-bezier(0.22, 1.2, 0.36, 1)',
+    spring: 'cubic-bezier(0.22, 1, 0.36, 1)',
   },
 } as const;
 
@@ -250,7 +250,7 @@ function roleVars(prefix: string, role: RoleSet): string[] {
 }
 
 function colorVars(colors: SemanticColors, mode: Mode): string[] {
-  const shadow = (alpha: number) => withAlpha(colors.shadowColor, mode === 'light' ? alpha : alpha * 4);
+  const shadow = (alpha: number) => withAlpha(colors.shadowColor, mode === 'light' ? alpha : alpha * 2);
   return [
     `color-scheme: ${mode};`,
     `--ar-bg: ${colors.bg};`,
@@ -275,10 +275,10 @@ function colorVars(colors: SemanticColors, mode: Mode): string[] {
     ...Object.entries(colors.status).flatMap(([key, role]) => roleVars(`--ar-${key}`, role)),
     `--ar-glow-a: ${colors.glowA};`,
     `--ar-glow-b: ${colors.glowB};`,
-    `--ar-shadow-xs: 0 1px 2px ${shadow(0.05)};`,
-    `--ar-shadow-sm: 0 1px 2px ${shadow(0.04)}, 0 4px 10px ${shadow(0.04)};`,
-    `--ar-shadow-md: 0 2px 4px ${shadow(0.03)}, 0 10px 28px ${shadow(0.06)};`,
-    `--ar-shadow-lg: 0 4px 10px ${shadow(0.03)}, 0 22px 48px ${shadow(0.08)};`,
+    `--ar-shadow-xs: 0 1px 1px ${shadow(0.05)};`,
+    `--ar-shadow-sm: 0 1px 2px ${shadow(0.06)};`,
+    `--ar-shadow-md: 0 8px 24px ${shadow(0.07)};`,
+    `--ar-shadow-lg: 0 16px 40px ${shadow(0.1)};`,
   ];
 }
 
@@ -295,7 +295,7 @@ export function renderTokensCss(): string {
       `--ar-text-${key}: ${size};`,
       `--ar-leading-${key}: ${lineHeight};`,
     ]),
-    `--ar-tracking-tight: -0.03em;`,
+    `--ar-tracking-tight: -0.032em;`,
     `--ar-tracking-wide: 0.04em;`,
     ...Object.entries(space).map(([key, value]) => `--ar-space-${key}: ${value};`),
     ...Object.entries(radius).map(([key, value]) => `--ar-radius-${key}: ${value};`),

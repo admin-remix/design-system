@@ -31,6 +31,12 @@ input,
 select,
 textarea {
   font: inherit;
+}
+
+button:not([data-slot]),
+input:not([data-slot]),
+select:not([data-slot]),
+textarea:not([data-slot]) {
   color: inherit;
 }
 
@@ -71,7 +77,7 @@ p {
   text-wrap: pretty;
 }
 
-a {
+a:not([data-slot]) {
   color: var(--ar-brand-text);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
@@ -133,8 +139,16 @@ samp {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ar-btn,
+  .ar-btn__icon,
+  a.ar-card,
+  .ar-card__footer svg,
+  [data-slot='button'] > :is(button, a) {
+    transform: none !important;
   }
 }

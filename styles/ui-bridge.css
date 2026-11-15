@@ -1,22 +1,22 @@
-/* Map Harbor tokens onto UI SDK's optional --ui-* theme variables. */
 :root,
 [data-theme='light'],
-[data-theme='dark'] {
+[data-theme='dark'],
+[data-accent] {
   --ui-background: var(--ar-surface);
   --ui-foreground: var(--ar-text);
-  --ui-muted: var(--ar-surface-subtle);
+  --ui-muted: var(--ar-surface-sunken);
   --ui-muted-foreground: var(--ar-text-muted);
   --ui-border: var(--ar-border);
   --ui-input: var(--ar-border-input);
   --ui-primary: var(--ar-accent);
   --ui-primary-foreground: var(--ar-accent-on);
-  --ui-destructive: var(--ar-danger);
+  --ui-destructive: var(--ar-danger-text);
   --ui-ring: var(--ar-focus);
-  --ui-ring-border: var(--ar-accent-border);
-  --ui-overlay: color-mix(in oklab, var(--ar-inverse-bg) 48%, transparent);
+  --ui-ring-border: var(--ar-focus);
+  --ui-overlay: color-mix(in oklab, #0b1a30 52%, transparent);
   --ui-shadow: var(--ar-shadow-md);
   --ui-radius: var(--ar-radius-md);
-  --ui-spacing: 0.25rem;
+  --ui-spacing: var(--ar-space-1);
   --ui-font-size: var(--ar-text-sm);
   --ui-line-height: var(--ar-leading-sm);
   --ui-font-sans: var(--ar-font-sans);

@@ -55,7 +55,7 @@ export default {
         ]),
       ),
       letterSpacing: { tight: 'var(--ar-tracking-tight)', wide: 'var(--ar-tracking-wide)' },
-      spacing: steps('space', ['1', '2', '3', '4', '5', '6', '8', '10', '12', '16', '20', '24']),
+      spacing: steps('space', ['1', '2', '3', '4', '5', '6', '8', '10', '12', '16', '20', '24', '32']),
       borderRadius: steps('radius', ['xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full']),
       boxShadow: steps('shadow', ['xs', 'sm', 'md', 'lg']),
       transitionDuration: steps('duration', ['fast', 'base', 'slow']),
