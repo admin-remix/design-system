@@ -162,7 +162,7 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
 
   const brandSeed = light ? seed.brand : hexToOklch(seed.brand).l < 0.3 ? neutral(seed, 0.95, 0.6) : seed.brand;
   const glowBase = seed.mesh.indigo;
-  const glowAlpha = light ? 0.18 : 0.22;
+  const glowAlpha = light ? 0.28 : 0.32;
   const glowPeak = mix(glowBase, glowAlpha, bg);
   const roleSurfaces = [bgSubtle, surface, surfaceSubtle, surfaceSunken];
   const brandRole = roleSet(brandSeed, mode, roleSurfaces, seed.ink);
@@ -201,8 +201,8 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
     status,
     glowA: withAlpha(seed.mesh.indigo, glowAlpha),
     glowPeak,
-    glowB: withAlpha(seed.mesh.cyan, light ? 0.14 : 0.18),
-    glowC: withAlpha(seed.mesh.coral, light ? 0.12 : 0.16),
+    glowB: withAlpha(seed.mesh.cyan, light ? 0.22 : 0.26),
+    glowC: withAlpha(seed.mesh.coral, light ? 0.2 : 0.24),
     shadowColor: light ? seed.ink : '#000000',
     meshIndigo: seed.mesh.indigo,
     meshViolet: seed.mesh.violet,
