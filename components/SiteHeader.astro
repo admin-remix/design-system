@@ -1,4 +1,6 @@
 ---
+import Logo from './Logo.astro';
+
 export interface NavLink {
   href: string;
   label: string;
@@ -6,20 +8,20 @@ export interface NavLink {
 }
 
 interface Props {
-  brandName: string;
-  brandSub?: string;
-  brandMark?: string;
   homeHref?: string;
   links: NavLink[];
   navLabel?: string;
   menuLabel?: string;
   skipTarget?: string;
+  /** @deprecated Prefer the `logo` slot. Kept for additive API compatibility. */
+  brandName?: string;
+  /** @deprecated Prefer the `logo` slot. */
+  brandSub?: string;
+  /** @deprecated Prefer the `logo` slot. */
+  brandMark?: string;
 }
 
 const {
-  brandName,
-  brandSub,
-  brandMark = 'AR',
   homeHref = '/',
   links,
   navLabel = 'Main',
@@ -33,12 +35,12 @@ const navId = 'ar-site-nav';
 <a class="ar-skip" href={skipTarget}>Skip to content</a>
 <header class="ar-header" data-ar-header>
   <div class="ar-container ar-header__inner">
-    <a class="ar-brand" href={homeHref}>
-      <span class="ar-brand__mark" aria-hidden="true">{brandMark}</span>
-      <span class="ar-brand__text">
-        <span class="ar-brand__name">{brandName}</span>
-        {brandSub && <span class="ar-brand__sub">{brandSub}</span>}
-      </span>
+    <a class="ar-brand" href={homeHref} aria-label="Shuffle home lockup">
+      <slot name="logo">
+        <span aria-hidden="true">
+          <Logo variant="lockup" tone="auto" height={28} label="" />
+        </span>
+      </slot>
     </a>
     <nav class="ar-nav" id={navId} aria-label={navLabel} data-ar-nav>
       {
@@ -141,7 +143,7 @@ const navId = 'ar-site-nav';
         const last = items[items.length - 1];
         const active = document.activeElement;
         if (event.shiftKey) {
-          if (active === first || !nav.contains(active as Node) && active !== toggle) {
+          if (active === first || (!nav.contains(active as Node) && active !== toggle)) {
             event.preventDefault();
             last.focus();
           }

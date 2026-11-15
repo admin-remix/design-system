@@ -13,7 +13,7 @@ describe('color math', () => {
   });
 
   it('round-trips hex through OKLCH', () => {
-    for (const hex of ['#f46d1f', '#0b1a30', '#6e56cf', '#ffffff']) {
+    for (const hex of ['#cc3339', '#17122b', '#6b5cff', '#ffffff']) {
       expect(oklchToHex(hexToOklch(hex))).toBe(hex);
     }
   });
@@ -55,7 +55,6 @@ describe('design tokens', () => {
       if (
         source.startsWith('node:') ||
         source.startsWith('astro') ||
-        source.startsWith('@fontsource-variable/') ||
         source === 'vitest' ||
         source === 'jsdom' ||
         source === 'vite' ||
@@ -119,9 +118,22 @@ describe('design tokens', () => {
       '--ar-gradient-text',
       '--ar-glass',
       '--ar-gutter',
+      '--ar-coral-500',
+      '--ar-coral-600',
+      '--ar-coral-700',
+      '--ar-violet-500',
+      '--ar-violet-300',
+      '--ar-night-900',
+      '--ar-apricot-300',
+      '--ar-cream-50',
     ]) {
       expect(css).toContain(token);
     }
+    expect(css).toContain('--ar-coral-500: #FF5A5F');
+    expect(css).toContain('--ar-coral-600: #CC3339');
+    expect(css).toContain('--ar-night-900: #17122B');
+    expect(css).toContain("'Bricolage Grotesque'");
+    expect(css).toContain("'Inter'");
   });
 
   it('bridges Harbor onto UI SDK and ships the static marketing classes', () => {
@@ -193,5 +205,8 @@ describe('design tokens', () => {
     expect(components).toContain('.is-nav-open');
     expect(components).toContain('html.ar-nav-locked');
     expect(components).toMatch(/\.ar-header\.is-nav-open\s+\.ar-nav[\s\S]*background:\s*var\(--ar-surface\)/);
+    expect(components).toContain('.ar-logo');
+    expect(read('fonts.css')).toContain('font-display: swap');
   });
 });
+

@@ -100,7 +100,7 @@ body {
 
 [data-theme='light'] .ar-hero--magic .ar-hero__lede,
 [data-theme='light'] .ar-hero--magic .ar-hero__title-ink {
-  color: #0a2540;
+  color: var(--ar-night-900);
 }
 
 .ar-hero__chips {

@@ -1,0 +1,135 @@
+{
+  "name": "AdminRemix \u2014 Shuffle (final)",
+  "mark": "A coral disc cut on a 28\u00b0 bias; the smaller violet slice slides out along the cut \u2014 the remix, one track pulled out of the mix.",
+  "colors": {
+    "coral-500": {
+      "hex": "#FF5A5F",
+      "name": "Remix Coral",
+      "use": "Logo mark, large display, illustration, focus rings. Not for body text or white-text buttons on light (3.05:1 on white)."
+    },
+    "coral-600": {
+      "hex": "#CC3339",
+      "name": "Coral Ink",
+      "use": "Links, coral text, primary buttons with white label. 5.12:1 on white, 4.73:1 on Cream (AA)."
+    },
+    "coral-700": {
+      "hex": "#B42A30",
+      "name": "Coral Deep",
+      "use": "Button hover/pressed. 6.34:1 on white."
+    },
+    "violet-500": {
+      "hex": "#6B5CFF",
+      "name": "Ultraviolet",
+      "use": "Mark accent slice on light; accent text on white (4.57:1, AA)."
+    },
+    "violet-300": {
+      "hex": "#9D93FF",
+      "name": "Ultraviolet Light",
+      "use": "Mark accent slice and accent text on Night (6.95:1)."
+    },
+    "night-900": {
+      "hex": "#17122B",
+      "name": "Night Vinyl",
+      "use": "Primary text, dark surfaces, app-icon background. 18.1:1 on white."
+    },
+    "apricot-300": {
+      "hex": "#FFB27A",
+      "name": "Apricot",
+      "use": "Mesh gradients, illustration. Decorative only."
+    },
+    "cream-50": {
+      "hex": "#FFF4EA",
+      "name": "Cream",
+      "use": "Warm page/section background."
+    },
+    "white": {
+      "hex": "#FFFFFF",
+      "name": "White",
+      "use": "Base surface; mono mark on dark."
+    }
+  },
+  "contrast_notes": {
+    "coral-500 on white": 3.05,
+    "coral-600 on white": 5.12,
+    "coral-600 on cream": 4.73,
+    "white on coral-600": 5.12,
+    "coral-500 on night": 5.94,
+    "violet-500 on white": 4.57,
+    "violet-300 on night": 6.95
+  },
+  "fonts": {
+    "wordmark": {
+      "family": "Bricolage Grotesque",
+      "axes": {
+        "wght": 760,
+        "opsz": 48,
+        "wdth": 100
+      },
+      "tracking_em": -0.025,
+      "outlined": true,
+      "license": "SIL Open Font License 1.1 (Google Fonts)"
+    },
+    "headline": {
+      "family": "Bricolage Grotesque",
+      "weights": [
+        700,
+        760,
+        800
+      ],
+      "tracking_em": -0.035,
+      "license": "SIL OFL 1.1",
+      "source": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+    },
+    "ui": {
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        600
+      ],
+      "license": "SIL OFL 1.1",
+      "source": "https://fonts.google.com/specimen/Inter"
+    }
+  },
+  "mark_geometry": {
+    "disc_radius": 25,
+    "cut_angle_deg": -28,
+    "gap": 5,
+    "slice_ratio": "1.55 : 1",
+    "lateral_shift": {
+      "coral": -5,
+      "violet": 7
+    },
+    "viewBox": "2.5 1.2 60.7 60.7"
+  },
+  "min_sizes": {
+    "mark_px": 16,
+    "lockup_height_px": 20
+  },
+  "files": [
+    "app-icon.svg",
+    "apple-touch-icon.png",
+    "board.html",
+    "board.png",
+    "brand.json",
+    "favicon-16.png",
+    "favicon-32.png",
+    "favicon-48.png",
+    "favicon.ico",
+    "favicon.svg",
+    "icon-192.png",
+    "icon-512.png",
+    "icon-maskable.svg",
+    "lockup-dark.svg",
+    "lockup-light.svg",
+    "lockup-mono-dark.svg",
+    "lockup-mono-light.svg",
+    "mark-mono-black.svg",
+    "mark-mono-dark.svg",
+    "mark-mono-light.svg",
+    "mark-on-dark.svg",
+    "mark.svg",
+    "og-image-template.html",
+    "og-image.png"
+  ]
+}

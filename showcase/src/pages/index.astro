@@ -10,10 +10,10 @@ import ProductVideo from '@adminremix/design-system/components/ProductVideo.astr
 import ScreenshotSpotlight from '@adminremix/design-system/components/ScreenshotSpotlight.astro';
 import ScrollStory from '@adminremix/design-system/components/ScrollStory.astro';
 import StatusChip from '@adminremix/design-system/components/StatusChip.astro';
+import Logo from '@adminremix/design-system/components/Logo.astro';
 import {
   band,
   bento,
-  brand,
   buttonClass,
   featureRows,
   faq,
@@ -330,13 +330,7 @@ const ribbon = [
     <div class="ar-container">
       <div class="ar-footer__grid">
         <div class="ar-footer__about">
-          <span class="ar-brand">
-            <span class="ar-brand__mark" aria-hidden="true">{brand.mark}</span>
-            <span class="ar-brand__text">
-              <span class="ar-brand__name">{brand.name}</span>
-              <span class="ar-brand__sub">{brand.sub}</span>
-            </span>
-          </span>
+          <Logo variant="lockup" tone="auto" height={28} label="" />
           <p>{footer.about}</p>
         </div>
         {
