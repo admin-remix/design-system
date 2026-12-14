@@ -87,7 +87,7 @@ export function Pagination({
               <PaginationItem>
                 <PaginationPrevious className="ar-r-pagination__btn" aria-label="Previous page">
                   <ChevronLeftIcon width={15} height={15} />
-                  <span className="ar-r-pagination__step-text">Prev</span>
+                  <span className="ar-r-pagination__step-text">Previous</span>
                 </PaginationPrevious>
               </PaginationItem>
               {items.map((item) => (

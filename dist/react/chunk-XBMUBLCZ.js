@@ -70,7 +70,7 @@ function Pagination({
         children: /* @__PURE__ */ jsx(PaginationList, { className: "ar-r-pagination__list", children: ({ items }) => /* @__PURE__ */ jsxs(Fragment, { children: [
           /* @__PURE__ */ jsx(PaginationItem, { children: /* @__PURE__ */ jsxs(PaginationPrevious, { className: "ar-r-pagination__btn", "aria-label": "Previous page", children: [
             /* @__PURE__ */ jsx(ChevronLeftIcon, { width: 15, height: 15 }),
-            /* @__PURE__ */ jsx("span", { className: "ar-r-pagination__step-text", children: "Prev" })
+            /* @__PURE__ */ jsx("span", { className: "ar-r-pagination__step-text", children: "Previous" })
           ] }) }),
           items.map((item) => /* @__PURE__ */ jsx(PaginationItem, { children: typeof item === "number" ? /* @__PURE__ */ jsx(PaginationLink, { page: item, className: "ar-r-pagination__page" }) : /* @__PURE__ */ jsx(PaginationEllipsis, { className: "ar-r-pagination__ellipsis", children: /* @__PURE__ */ jsx(EllipsisIcon, { width: 14, height: 14 }) }) }, item)),
           /* @__PURE__ */ jsx(PaginationItem, { children: /* @__PURE__ */ jsxs(PaginationNext, { className: "ar-r-pagination__btn", "aria-label": "Next page", children: [

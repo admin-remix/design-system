@@ -2,7 +2,7 @@
 "use client";
 import {
   Pagination
-} from "./chunk-RPSQL5ZI.js";
+} from "./chunk-XBMUBLCZ.js";
 import "./chunk-4KKWBFWX.js";
 import "./chunk-VEA7N46C.js";
 export {
