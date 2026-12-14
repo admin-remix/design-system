@@ -3,8 +3,16 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { contrastRatio, hexToOklch, oklchToHex } from '../src/color';
-import { resolveMode } from '../src/theme';
-import { PALETTE, contrastChecks, radius, renderTokensCss } from '../src/tokens';
+import { resolveMode, resolvePalette, resolveWarmAccent } from '../src/theme';
+import {
+  PALETTE,
+  WARM,
+  WARM_PALETTE,
+  contrastChecks,
+  radius,
+  renderTokensCss,
+  warmSemanticColors,
+} from '../src/tokens';
 
 describe('color math', () => {
   it('matches the WCAG reference ratios', () => {
@@ -20,10 +28,13 @@ describe('color math', () => {
 });
 
 describe('design tokens', () => {
-  it('meet WCAG AA for every pairing in light and dark', () => {
+  it('meet WCAG AA for every pairing in light and dark (Harbor and warm)', () => {
     const failures = contrastChecks()
       .filter((check) => check.ratio < check.min)
-      .map((check) => `${check.mode} ${check.pair}: ${check.ratio.toFixed(2)} < ${check.min}`);
+      .map(
+        (check) =>
+          `${check.palette} ${check.mode} ${check.pair}: ${check.ratio.toFixed(2)} < ${check.min}`,
+      );
     expect(failures).toEqual([]);
   });
 
@@ -32,13 +43,19 @@ describe('design tokens', () => {
     expect(committed).toBe(renderTokensCss());
   });
 
-  it('ships Harbor only, as light on :root and dark under data-theme', () => {
+  it('keeps Harbor as the default on :root and warm as opt-in under data-palette', () => {
     const css = renderTokensCss();
     expect(PALETTE.id).toBe('harbor');
+    expect(WARM_PALETTE.id).toBe('warm');
     expect(css).toContain(":root,\n[data-theme='light'] {\n  color-scheme: light;");
     expect(css).toContain("[data-theme='dark'] {\n  color-scheme: dark;");
-    expect(css).not.toContain('data-palette');
-    for (const accent of ['assetremix', 'chromebook-getter', 'mes']) {
+    expect(css).toContain("[data-palette='warm']");
+    expect(css).toContain('--ar-warm-clay:');
+    expect(css).toContain('--ar-warm-ink:');
+    expect(css).toContain('--ar-warm-sage:');
+    expect(css).toContain(`--ar-bg: ${WARM.paper}`);
+    expect(css.indexOf(`--ar-bg: ${PALETTE.paper}`)).toBeLessThan(css.indexOf(`--ar-bg: ${WARM.paper}`));
+    for (const accent of ['assetremix', 'chromebook-getter', 'mes', 'clay', 'ink', 'sage']) {
       expect(css).toContain(`[data-accent='${accent}']`);
     }
   });
@@ -47,6 +64,30 @@ describe('design tokens', () => {
     expect(resolveMode(new URLSearchParams())).toBe('light');
     expect(resolveMode(new URLSearchParams('theme=dark'))).toBe('dark');
     expect(resolveMode(new URLSearchParams('theme=sepia&palette=signal'))).toBe('light');
+  });
+
+  it('defaults to Harbor and honors only a valid ?palette=', () => {
+    expect(resolvePalette(new URLSearchParams())).toBe('harbor');
+    expect(resolvePalette(new URLSearchParams('palette=warm'))).toBe('warm');
+    expect(resolvePalette(new URLSearchParams('palette=signal'))).toBe('harbor');
+    expect(resolveWarmAccent(new URLSearchParams())).toBe('ink');
+    expect(resolveWarmAccent(new URLSearchParams('accent=sage'))).toBe('sage');
+    expect(resolveWarmAccent(new URLSearchParams('accent=violet'))).toBe('ink');
+  });
+
+  it('builds warm accents from the shared paper neutrals with ink as default brand', () => {
+    const light = warmSemanticColors('light');
+    const dark = warmSemanticColors('dark');
+    expect(light.bg).toBe(WARM.paper);
+    expect(light.text).toBe(WARM.ink);
+    expect(light.brand.solid).toBe(light.warmAccents.ink.solid);
+    expect(light.warmAccents.clay.solid).toBe(WARM.clay);
+    expect(light.warmAccents.ink.solid).toBe(WARM.charcoal);
+    expect(light.warmAccents.sage.solid).toBe(WARM.sage);
+    // Primary charcoal must stay distinct from destructive red in both modes.
+    expect(light.warmAccents.ink.solid.toLowerCase()).not.toBe(light.status.danger.solid.toLowerCase());
+    expect(dark.warmAccents.ink.solid.toLowerCase()).not.toBe(dark.status.danger.solid.toLowerCase());
+    expect(light.status.danger.solid.toLowerCase()).not.toBe(light.brand.solid.toLowerCase());
   });
 
   it('imports nothing outside the package', () => {
@@ -63,6 +104,7 @@ describe('design tokens', () => {
         source === 'react-dom' ||
         source === 'react/jsx-runtime' ||
         source === '@playwright/test' ||
+        source === 'playwright' ||
         source.startsWith('@testing-library/') ||
         source.startsWith('@types/')
       ) {
@@ -139,6 +181,9 @@ describe('design tokens', () => {
     expect(css).toContain('--ar-night-900: #17122B');
     expect(css).toContain("'Bricolage Grotesque'");
     expect(css).toContain("'Inter'");
+    expect(css).toContain('--ar-font-serif:');
+    expect(css).toContain("'Literata'");
+    expect(css).toContain('--ar-text-disabled:');
   });
 
   it('bridges Harbor onto UI SDK and ships the static marketing classes', () => {

@@ -52,7 +52,7 @@ export const nav = {
   },
 } as const;
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'lg';
 
 export function buttonClass(variant: ButtonVariant, size?: ButtonSize): string {

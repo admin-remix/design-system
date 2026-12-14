@@ -29,6 +29,20 @@
   background: var(--ar-accent-hover);
 }
 
+:is(
+  [data-slot='button'][data-disabled] > :is(button, a),
+  [data-slot='button'] > :is(button, a):disabled,
+  :is(button, a)[data-slot='button']:disabled,
+  :is(button, a)[data-slot='button'][aria-disabled='true']
+) {
+  cursor: not-allowed;
+  opacity: 1;
+  background: var(--ar-surface-sunken);
+  color: var(--ar-text-disabled);
+  border-color: var(--ar-border);
+  box-shadow: none;
+}
+
 .ar-btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -75,6 +89,26 @@
   :is(button, a).ar-button--ghost
 ):hover {
   background: var(--ar-surface-sunken);
+}
+
+:is(
+  .ar-button--danger[data-slot='button'],
+  .ar-button--danger [data-slot='button'],
+  .ar-button--danger > :is(button, a),
+  :is(button, a).ar-button--danger
+) {
+  background: var(--ar-danger);
+  color: var(--ar-danger-on);
+  border-color: transparent;
+}
+
+:is(
+  .ar-button--danger[data-slot='button'],
+  .ar-button--danger [data-slot='button'],
+  .ar-button--danger > :is(button, a),
+  :is(button, a).ar-button--danger
+):hover {
+  background: var(--ar-danger-hover);
 }
 
 [data-slot='field'] {
@@ -342,12 +376,58 @@
 .ar-table-wrap,
 [data-slot='table-wrap'] {
   width: 100%;
-  overflow-x: auto;
+  max-width: 100%;
+  /* Always reserve a scrollbar track so wide tables never look silently clipped. */
+  overflow-x: scroll;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-md);
+  background: var(--ar-surface);
+  /* Visible scroll affordance when the table is wider than the viewport. */
+  background-image:
+    linear-gradient(to right, var(--ar-surface), var(--ar-surface)),
+    linear-gradient(to right, var(--ar-surface), var(--ar-surface)),
+    linear-gradient(to right, color-mix(in oklab, var(--ar-text) 28%, transparent), transparent 70%),
+    linear-gradient(to left, color-mix(in oklab, var(--ar-text) 28%, transparent), transparent 70%);
+  background-position:
+    left center,
+    right center,
+    left center,
+    right center;
+  background-repeat: no-repeat;
+  background-size:
+    2.25rem 100%,
+    2.25rem 100%,
+    1.15rem 100%,
+    1.15rem 100%;
+  background-attachment: local, local, scroll, scroll;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--ar-text) 45%, transparent) transparent;
+}
+
+.ar-table-wrap::-webkit-scrollbar,
+[data-slot='table-wrap']::-webkit-scrollbar {
+  height: 0.55rem;
+}
+
+.ar-table-wrap::-webkit-scrollbar-thumb,
+[data-slot='table-wrap']::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--ar-text) 42%, transparent);
+  border-radius: 999px;
+}
+
+.ar-table-wrap::-webkit-scrollbar-track,
+[data-slot='table-wrap']::-webkit-scrollbar-track {
+  background: color-mix(in oklab, var(--ar-surface-sunken) 70%, transparent);
 }
 
 .ar-table,
 [data-slot='table'] {
   width: 100%;
+  min-width: 36rem;
   border-collapse: collapse;
   caption-side: bottom;
   font-size: var(--ar-text-sm);
