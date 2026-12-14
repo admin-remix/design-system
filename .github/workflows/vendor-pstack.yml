@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   vendor:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/vendor-pstack.sh $SHA
