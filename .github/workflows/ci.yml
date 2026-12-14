@@ -17,8 +17,18 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: tokens.css is generated from src/tokens.ts
         run: npm run tokens && git diff --exit-code styles/tokens.css
+      - name: React ESM build is committed
+        run: npm run build:react && git diff --exit-code dist/
       - run: npm run lint
       - run: npm test
+      - name: Bundle size budgets (per-component + common)
+        run: npm run size
+      - name: Build Storybook
+        run: npm run build-storybook
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Storybook axe + visual + overflow
+        run: npm run test:storybook
       - name: Showcase build
         run: npm install --no-audit --no-fund --prefix showcase && npm run build --prefix showcase
       - name: Tag matches package.json version

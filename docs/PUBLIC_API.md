@@ -30,8 +30,21 @@ Apps and sites import **only** from `@adminremix/design-system`. They never impo
 | `@adminremix/design-system/vue/<name>` | AssetRemix (Vue) | One interactive component |
 | `@adminremix/design-system/vue/agent` | AssetRemix (Vue) | Vue `createAgent` bridge |
 | `@adminremix/design-system/components/*` | Astro sites | Static Astro marketing components (see below) |
+| `@adminremix/design-system/react.css` | React apps | Harbor fonts, tokens, UI bridge, UI SDK web CSS, React component classes |
+| `@adminremix/design-system/vue-bridge.css` | Embedded legacy Vue | Theme bridge for Buefy/Bulma inside `.ar-embedded-shell` |
+| `@adminremix/design-system/react/<name>` | React 19 apps | Tree-shakeable ESM entry per component (no `./react` barrel) |
 
 Static marketing pieces are **CSS classes** under the `ar-` prefix, with optional Astro wrappers under `components/`. No framework import required beyond the stylesheet for class-only usage.
+
+## React 19 library (additive)
+
+- **ESM only** under `dist/react/*.js` with matching `.d.ts`.
+- **Per-component subpath exports** — import `@adminremix/design-system/react/button`, never a monolith barrel.
+- **RSC-safe** entries omit `'use client'` (`badge`, `card`, `skeleton`, `empty-state`, `error-state`, `page-header`, `breadcrumbs`, `cn`).
+- **Client** entries stamp `'use client'` only where interactivity requires it.
+- Heavy deps stay behind `date-picker`, `data-table`, and `schema-form`.
+- Bundle budgets: `.size-limit.json` (CI `npm run size`).
+- Usage: `docs/USAGE_GUIDE.md`. Design bar: `docs/DESIGN_BAR.md`.
 
 ## Astro marketing components (additive)
 

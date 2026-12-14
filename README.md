@@ -92,12 +92,30 @@ import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionP
 
 Agent bridge: `@adminremix/design-system/vue/agent`.
 
+## AssetRemix (React 19)
+
+Tree-shakeable ESM entries — **no** `@adminremix/design-system/react` barrel:
+
+```ts
+import '@adminremix/design-system/react.css';
+import { Button } from '@adminremix/design-system/react/button';
+import { Input } from '@adminremix/design-system/react/input';
+import { DataTable } from '@adminremix/design-system/react/data-table';
+import { SchemaForm } from '@adminremix/design-system/react/schema-form';
+```
+
+- Install from a versioned git tag (`#v0.2.0`) with committed `dist/` — works in Netlify/CI without a private npm registry.
+- RSC-safe components omit `'use client'`; interactive entries include it only when required.
+- Bundle budgets: `npm run size` (per component + common Button/Input-style bundle).
+- Docs: [`docs/USAGE_GUIDE.md`](docs/USAGE_GUIDE.md), [`docs/DESIGN_BAR.md`](docs/DESIGN_BAR.md), [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md), [`docs/QUALITY_GATES.md`](docs/QUALITY_GATES.md).
+
 ## Theming
 
 | Attribute | Values | Effect |
 | --- | --- | --- |
 | `data-theme` | `light`, `dark` | Mode (nests). Light is default. |
 | `data-accent` | `adminremix`, `assetremix`, `chromebook-getter`, `mes` | Product accent for primary actions |
+| `data-surface` | `app` | Maps UI SDK primary to AssetRemix violet (`--ar-action`) |
 
 `resolveMode(url.searchParams)` reads `?theme=dark` for review links (`noindex` those URLs).
 
@@ -105,17 +123,22 @@ Agent bridge: `@adminremix/design-system/vue/agent`.
 
 ```bash
 npm install
-npm run tokens   # regenerate styles/tokens.css from src/tokens.ts
+npm run tokens          # regenerate styles/tokens.css from src/tokens.ts
+npm run build:react     # ESM entries → dist/react (commit the output)
 npm run lint
 npm test
+npm run size
+npm run storybook
+npm run build-storybook && npm run test:storybook
 npm run showcase:dev
 ```
 
 ## Release
 
 1. Bump `version` in `package.json`.
-2. Merge to `main`.
-3. Tag `vX.Y.Z` and push the tag. Consumers point at the tag. Do not move tags.
+2. Ensure `dist/react` is rebuilt and committed.
+3. Merge to `main`.
+4. Tag `vX.Y.Z` and push the tag. Consumers point at the tag. Do not move tags.
 
 ## pstack / ui-sdk skills
 
