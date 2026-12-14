@@ -15,25 +15,50 @@ jobs:
     runs-on: ${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
     timeout-minutes: 5
     outputs:
-      heavy: ${{ steps.filter.outputs.heavy }}
+      heavy: ${{ steps.classify.outputs.heavy }}
     steps:
       - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
-        id: filter
         with:
-          # every: a path must match ** and all exclusions. some would treat ** alone as heavy.
-          predicate-quantifier: every
-          filters: |
-            heavy:
-              - '**'
-              - '!**/*.md'
-              - '!docs/**'
-              - '!.agents/**'
-              - '!.cursor/**'
+          fetch-depth: 0
+      - id: classify
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          heavy=true
+          reason=default
+
+          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            reason=tag
+          elif [[ "${{ github.event_name }}" == "push" && "${{ github.ref }}" == "refs/heads/main" ]]; then
+            reason=main-push
+          elif [[ "${{ github.event_name }}" == "push" ]]; then
+            before="${{ github.event.before }}"
+            if [[ -z "$before" || "$before" =~ ^0+$ ]]; then
+              reason=unknown-before
+            elif ! git cat-file -e "${before}^{commit}" 2>/dev/null; then
+              reason=missing-before
+            else
+              mapfile -t files < <(git diff --name-only "$before" "${{ github.sha }}")
+              heavy="$(printf '%s\n' "${files[@]-}" | node scripts/ci-change-classifier.mjs --stdin)"
+              reason=push-diff
+            fi
+          elif [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            base_ref="${{ github.base_ref }}"
+            git fetch --no-tags origin "$base_ref"
+            mapfile -t files < <(git diff --name-only "origin/${base_ref}...${{ github.sha }}")
+            heavy="$(printf '%s\n' "${files[@]-}" | node scripts/ci-change-classifier.mjs --stdin)"
+            reason=pull-request
+          else
+            reason=unknown-event
+          fi
+
+          echo "heavy=${heavy}" >> "$GITHUB_OUTPUT"
+          echo "classified heavy=${heavy} reason=${reason}"
 
   test:
     needs: changes
-    if: needs.changes.outputs.heavy == 'true'
+    if: needs.changes.result == 'success' && needs.changes.outputs.heavy == 'true'
     runs-on: ${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
     timeout-minutes: 15
     steps:
@@ -60,19 +85,23 @@ jobs:
 
   ci:
     needs: [changes, test]
-    if: always() && !cancelled()
+    if: always()
     runs-on: ${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
     timeout-minutes: 5
     steps:
-      - name: Require test when the change is heavy
+      - name: Require test when code changed
         run: |
           set -euo pipefail
-          if [ "${{ needs.changes.result }}" != "success" ]; then
-            echo "changes job failed"
+          changes="${{ needs.changes.result }}"
+          heavy="${{ needs.changes.outputs.heavy }}"
+          test_result="${{ needs.test.result }}"
+
+          if [ "$changes" != "success" ]; then
+            echo "change detection result=${changes} (must succeed)"
             exit 1
           fi
-          if [ "${{ needs.changes.outputs.heavy }}" = "true" ] && [ "${{ needs.test.result }}" != "success" ]; then
-            echo "test job required for heavy changes; result=${{ needs.test.result }}"
+          if [ "$heavy" = "true" ] && [ "$test_result" != "success" ]; then
+            echo "test required for heavy changes; result=${test_result}"
             exit 1
           fi
-          echo "CI gate passed (heavy=${{ needs.changes.outputs.heavy }}, test=${{ needs.test.result }})"
+          echo "CI gate passed (heavy=${heavy}, test=${test_result})"

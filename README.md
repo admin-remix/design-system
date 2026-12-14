@@ -126,7 +126,7 @@ This repo does not call `admin-remix/quality-gates` today. If a workflow starts 
 
 Blacksmith transparent cache covers `actions/setup-node` and `actions/cache` on Blacksmith runners, so those stay on the upstream actions.
 
-Docs-only PRs (markdown under the repo root, `docs/`, `.agents/`, `.cursor/`) skip the heavy `test` job. The always-running `ci` job still reports success so branch protection does not hang. Prefer requiring the `ci` check rather than `test`.
+Docs-only pull requests (paths limited to `*.md`, `docs/`, `.agents/`, `.cursor/`) skip the heavy `test` job. Push to `main` and every `v*` tag always run the full `test` job (so release tags still lint, test, `npm pack`, and check tag vs `package.json`). Empty or unknown diffs are treated as heavy. The always-running `ci` job fails if change detection fails or cancels, or if the change is heavy and `test` did not succeed. Prefer requiring the `ci` check rather than `test`.
 
 ## Release
 
