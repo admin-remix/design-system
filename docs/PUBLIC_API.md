@@ -68,10 +68,12 @@ Utility classes: `.ar-text-gradient`, `.ar-section--angled`, `.ar-card--glass`, 
 
 ## Rules that keep the seal
 
-1. No public export path re-exports a `@ui-sdk/*` module specifier for apps to copy.
+1. **Consumers never import `@ui-sdk/*`.** Enforced in apps by quality-gates
+   `qg-vue/no-direct-ui-sdk-import` and `qg-frontend/no-direct-ui-sdk-import`.
+   No public export path of this package re-exports a `@ui-sdk/*` module specifier for apps to copy.
 2. Web tags are Harbor-prefixed (`ar-accordion`, `ar-dialog`, …), not `ui-*`.
 3. Vue exports use Harbor names (`Accordion`, `Dialog`, …) from our package paths only.
-4. `@ui-sdk/core`, `@ui-sdk/web`, and `@ui-sdk/vue` are dependencies of this package. Consumers do not add them.
+4. `@ui-sdk/core`, `@ui-sdk/web`, and `@ui-sdk/vue` are dependencies of this package only. Consumers do not add them to their own `package.json`.
 5. Pin exact beta versions here. Bump them in this repo only.
 6. Public API changes are **additive**. Do not rename existing CSS classes, Astro props, or export paths used by the marketing site.
 7. **`package.json` `sideEffects` must keep `web/` (and `vue/`) registration modules.** Side-effect-only imports like `import '@adminremix/design-system/web'` or `/client` call `createParts` / register `ar-*` custom elements. A consumer (or shim) that rewrites this package’s `sideEffects` to only `*.css` will let Vite/Rollup tree-shake those registrations out and every interactive control goes dead. Do not narrow `sideEffects` to CSS-only. See `tests/side-effects-bundle.test.ts`.
