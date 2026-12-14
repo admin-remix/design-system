@@ -99,6 +99,7 @@ describe('design tokens', () => {
         source === 'react-dom' ||
         source === 'react/jsx-runtime' ||
         source === '@playwright/test' ||
+        source === 'playwright' ||
         source.startsWith('@testing-library/') ||
         source.startsWith('@types/')
       ) {

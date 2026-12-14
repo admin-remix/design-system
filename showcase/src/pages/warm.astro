@@ -190,6 +190,7 @@ const licenses = [
 
 <script>
   import { toast } from '@adminremix/design-system/web/toast';
+  import { syncWarmThemeLink } from '../scripts/register.ts';
 
   function syncAccentButtons() {
     const current = document.documentElement.dataset.accent || 'clay';
@@ -198,13 +199,12 @@ const licenses = [
     });
   }
 
-  if (!document.documentElement.dataset.palette) {
-    document.documentElement.dataset.palette = 'warm';
-  }
+  document.documentElement.dataset.palette = 'warm';
   if (!document.documentElement.dataset.accent) {
     document.documentElement.dataset.accent = 'clay';
   }
   syncAccentButtons();
+  syncWarmThemeLink();
 
   document.querySelectorAll('.warm-accent-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -217,6 +217,7 @@ const licenses = [
       url.searchParams.set('accent', id);
       history.replaceState({}, '', url);
       syncAccentButtons();
+      syncWarmThemeLink();
     });
   });
 

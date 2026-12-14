@@ -573,7 +573,7 @@
   --ar-inverse-border: #c8c3bf;
   --ar-focus: #cd6f51;
   --ar-brand: #B65A3C;
-  --ar-brand-hover: #a2482a;
+  --ar-brand-hover: #a54b2d;
   --ar-brand-on: #ffffff;
   --ar-brand-text: #cd6f51;
   --ar-brand-soft: #3e1b10;
@@ -653,21 +653,21 @@
   --ar-gradient-text: linear-gradient(105deg, #3A3530 0%, #B65A3C 35%, #5F6B45 70%, #E8A06A 100%);
   --ar-gradient-cta: linear-gradient(120deg, #F6F3EE 0%, color-mix(in oklab, #3A3530 35%, #F6F3EE) 55%, color-mix(in oklab, #5F6B45 28%, #F6F3EE) 100%);
   --ar-warm-clay: #B65A3C;
-  --ar-warm-clay-hover: #a2482a;
+  --ar-warm-clay-hover: #a54b2d;
   --ar-warm-clay-on: #ffffff;
   --ar-warm-clay-text: #cd6f51;
   --ar-warm-clay-soft: #3e1b10;
   --ar-warm-clay-soft-text: #d07254;
   --ar-warm-clay-border: #6a3828;
-  --ar-warm-ink: #3A3530;
-  --ar-warm-ink-hover: #2b2621;
+  --ar-warm-ink: #6b6660;
+  --ar-warm-ink-hover: #6b6660;
   --ar-warm-ink-on: #ffffff;
   --ar-warm-ink-text: #8f8983;
   --ar-warm-ink-soft: #282624;
   --ar-warm-ink-soft-text: #928c86;
   --ar-warm-ink-border: #4a4744;
   --ar-warm-sage: #5F6B45;
-  --ar-warm-sage-hover: #4e5a35;
+  --ar-warm-sage-hover: #5f6b45;
   --ar-warm-sage-on: #ffffff;
   --ar-warm-sage-text: #828e67;
   --ar-warm-sage-soft: #24291a;
@@ -685,7 +685,7 @@
   --ar-accent-light-soft-text: #a94e30;
   --ar-accent-light-border: #fbc2b0;
   --ar-accent-dark: #B65A3C;
-  --ar-accent-dark-hover: #a2482a;
+  --ar-accent-dark-hover: #a54b2d;
   --ar-accent-dark-on: #ffffff;
   --ar-accent-dark-text: #cd6f51;
   --ar-accent-dark-soft: #3e1b10;
@@ -701,8 +701,8 @@
   --ar-accent-light-soft: #f4f2f0;
   --ar-accent-light-soft-text: #3A3530;
   --ar-accent-light-border: #d4d0cd;
-  --ar-accent-dark: #3A3530;
-  --ar-accent-dark-hover: #2b2621;
+  --ar-accent-dark: #6b6660;
+  --ar-accent-dark-hover: #6b6660;
   --ar-accent-dark-on: #ffffff;
   --ar-accent-dark-text: #8f8983;
   --ar-accent-dark-soft: #282624;
@@ -719,7 +719,7 @@
   --ar-accent-light-soft-text: #5F6B45;
   --ar-accent-light-border: #cdd5be;
   --ar-accent-dark: #5F6B45;
-  --ar-accent-dark-hover: #4e5a35;
+  --ar-accent-dark-hover: #5f6b45;
   --ar-accent-dark-on: #ffffff;
   --ar-accent-dark-text: #828e67;
   --ar-accent-dark-soft: #24291a;
@@ -756,6 +756,14 @@
   --ar-accent-soft: var(--ar-warm-clay-soft);
   --ar-accent-soft-text: var(--ar-warm-clay-soft-text);
   --ar-accent-border: var(--ar-warm-clay-border);
+  --ar-brand: var(--ar-warm-clay);
+  --ar-brand-hover: var(--ar-warm-clay-hover);
+  --ar-brand-on: var(--ar-warm-clay-on);
+  --ar-brand-text: var(--ar-warm-clay-text);
+  --ar-brand-soft: var(--ar-warm-clay-soft);
+  --ar-brand-soft-text: var(--ar-warm-clay-soft-text);
+  --ar-brand-border: var(--ar-warm-clay-border);
+  --ar-focus: var(--ar-warm-clay-text);
 }
 
 [data-palette='warm'][data-accent='ink'] {
@@ -766,6 +774,14 @@
   --ar-accent-soft: var(--ar-warm-ink-soft);
   --ar-accent-soft-text: var(--ar-warm-ink-soft-text);
   --ar-accent-border: var(--ar-warm-ink-border);
+  --ar-brand: var(--ar-warm-ink);
+  --ar-brand-hover: var(--ar-warm-ink-hover);
+  --ar-brand-on: var(--ar-warm-ink-on);
+  --ar-brand-text: var(--ar-warm-ink-text);
+  --ar-brand-soft: var(--ar-warm-ink-soft);
+  --ar-brand-soft-text: var(--ar-warm-ink-soft-text);
+  --ar-brand-border: var(--ar-warm-ink-border);
+  --ar-focus: var(--ar-warm-ink-text);
 }
 
 [data-palette='warm'][data-accent='sage'] {
@@ -776,6 +792,14 @@
   --ar-accent-soft: var(--ar-warm-sage-soft);
   --ar-accent-soft-text: var(--ar-warm-sage-soft-text);
   --ar-accent-border: var(--ar-warm-sage-border);
+  --ar-brand: var(--ar-warm-sage);
+  --ar-brand-hover: var(--ar-warm-sage-hover);
+  --ar-brand-on: var(--ar-warm-sage-on);
+  --ar-brand-text: var(--ar-warm-sage-text);
+  --ar-brand-soft: var(--ar-warm-sage-soft);
+  --ar-brand-soft-text: var(--ar-warm-sage-soft-text);
+  --ar-brand-border: var(--ar-warm-sage-border);
+  --ar-focus: var(--ar-warm-sage-text);
 }
 
 [data-palette='warm']:not([data-accent]) {
@@ -786,4 +810,12 @@
   --ar-accent-soft: var(--ar-warm-clay-soft);
   --ar-accent-soft-text: var(--ar-warm-clay-soft-text);
   --ar-accent-border: var(--ar-warm-clay-border);
+  --ar-brand: var(--ar-warm-clay);
+  --ar-brand-hover: var(--ar-warm-clay-hover);
+  --ar-brand-on: var(--ar-warm-clay-on);
+  --ar-brand-text: var(--ar-warm-clay-text);
+  --ar-brand-soft: var(--ar-warm-clay-soft);
+  --ar-brand-soft-text: var(--ar-warm-clay-soft-text);
+  --ar-brand-border: var(--ar-warm-clay-border);
+  --ar-focus: var(--ar-warm-clay-text);
 }

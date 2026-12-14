@@ -367,8 +367,22 @@ export function warmSemanticColors(mode: Mode): WarmSemanticColors {
   const roleSurfaces = [base.bgSubtle, base.surface, base.surfaceSubtle, base.surfaceSunken, base.bg];
   const warmAccents = Object.fromEntries(
     WARM_ACCENTS.map((id) => {
-      const role = roleSet(WARM_ACCENT_SEEDS[id], mode, roleSurfaces, WARM_PALETTE.ink);
-      return [id, { ...role, text: ensureContrast(role.text, base.glowPeak, 4.5) }];
+      let role = roleSet(WARM_ACCENT_SEEDS[id], mode, roleSurfaces, WARM_PALETTE.ink);
+      // Primary fills must keep 3:1 against the page (WCAG 1.4.11), not only label-on-fill.
+      const solid = ensureContrast(role.solid, base.bg, 3);
+      const hover = ensureContrast(role.hover, base.bg, 3);
+      role = {
+        ...role,
+        solid,
+        hover,
+        on: readableOn(solid, '#ffffff', WARM_PALETTE.ink),
+        text: ensureContrast(role.text, base.glowPeak, 4.5),
+      };
+      role.on = readableOn(role.solid, '#ffffff', WARM_PALETTE.ink);
+      role.solid = ensureContrast(role.solid, role.on, 4.5);
+      role.hover = ensureContrast(role.hover, role.on, 4.5);
+      role.hover = ensureContrast(role.hover, base.bg, 3);
+      return [id, role];
     }),
   ) as Record<WarmAccentId, RoleSet>;
   return {
@@ -611,21 +625,17 @@ export function renderTokensCss(): string {
   }
   parts.push(block("[data-palette='warm'],\n[data-palette='warm'][data-theme='light']", pick('light')));
   parts.push(block("[data-palette='warm'][data-theme='dark']", pick('dark')));
-  // Remap after pick so warm accents beat Harbor product [data-accent] rules (same specificity needs palette).
+  // Remap after pick so warm accents beat Harbor product [data-accent] rules.
+  // Brand + focus follow the selected accent so links and rings match primary actions.
+  const followAccent = (id: WarmAccentId) => [
+    ...suffixes.map((suffix) => `--ar-accent${suffix}: var(--ar-warm-${id}${suffix});`),
+    ...suffixes.map((suffix) => `--ar-brand${suffix}: var(--ar-warm-${id}${suffix});`),
+    `--ar-focus: var(--ar-warm-${id}-text);`,
+  ];
   for (const id of WARM_ACCENTS) {
-    parts.push(
-      block(
-        `[data-palette='warm'][data-accent='${id}']`,
-        suffixes.map((suffix) => `--ar-accent${suffix}: var(--ar-warm-${id}${suffix});`),
-      ),
-    );
+    parts.push(block(`[data-palette='warm'][data-accent='${id}']`, followAccent(id)));
   }
-  parts.push(
-    block(
-      `[data-palette='warm']:not([data-accent])`,
-      suffixes.map((suffix) => `--ar-accent${suffix}: var(--ar-warm-clay${suffix});`),
-    ),
-  );
+  parts.push(block(`[data-palette='warm']:not([data-accent])`, followAccent('clay')));
 
   return parts.join('\n');
 }
@@ -705,6 +715,31 @@ export function contrastChecks(): ContrastCheck[] {
       warm,
       WARM_ACCENTS.map((id) => [id, warm.warmAccents[id]] as [string, RoleSet]),
     );
+    // Warm primary fills must stay 3:1 against the page (control edge / non-text).
+    for (const id of WARM_ACCENTS) {
+      const role = warm.warmAccents[id];
+      checks.push({
+        palette: 'warm',
+        mode,
+        pair: `${id}.solid on bg`,
+        ratio: contrastRatio(role.solid, warm.bg),
+        min: 3,
+      });
+      checks.push({
+        palette: 'warm',
+        mode,
+        pair: `${id}.hover on bg`,
+        ratio: contrastRatio(role.hover, warm.bg),
+        min: 3,
+      });
+      checks.push({
+        palette: 'warm',
+        mode,
+        pair: `${id}.solid on surface`,
+        ratio: contrastRatio(role.solid, warm.surface),
+        min: 3,
+      });
+    }
   }
   return checks;
 }
