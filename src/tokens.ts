@@ -368,9 +368,11 @@ export function warmSemanticColors(mode: Mode): WarmSemanticColors {
   const warmAccents = Object.fromEntries(
     WARM_ACCENTS.map((id) => {
       let role = roleSet(WARM_ACCENT_SEEDS[id], mode, roleSurfaces, WARM_PALETTE.ink);
-      // Primary fills must keep 3:1 against the page (WCAG 1.4.11), not only label-on-fill.
-      const solid = ensureContrast(role.solid, base.bg, 3);
-      const hover = ensureContrast(role.hover, base.bg, 3);
+      // Primary fills: 3:1 vs page in light (charcoal ink stays deep). In dark, lift to 4.5:1
+      // so selected/primary reads louder than outlined peers and disabled sunken fills.
+      const fillMin = mode === 'dark' ? 4.5 : 3;
+      const solid = ensureContrast(role.solid, base.bg, fillMin);
+      const hover = ensureContrast(role.hover, base.bg, fillMin);
       role = {
         ...role,
         solid,
@@ -381,7 +383,9 @@ export function warmSemanticColors(mode: Mode): WarmSemanticColors {
       role.on = readableOn(role.solid, '#ffffff', WARM_PALETTE.ink);
       role.solid = ensureContrast(role.solid, role.on, 4.5);
       role.hover = ensureContrast(role.hover, role.on, 4.5);
-      role.hover = ensureContrast(role.hover, base.bg, 3);
+      role.hover = ensureContrast(role.hover, base.bg, fillMin);
+      // Soft current-page chips must stay AA after any soft luminance tweaks.
+      role.softText = ensureContrast(role.softText, role.soft, 4.5);
       return [id, role];
     }),
   ) as Record<WarmAccentId, RoleSet>;
@@ -718,28 +722,69 @@ export function contrastChecks(): ContrastCheck[] {
     // Warm primary fills must stay 3:1 against the page (control edge / non-text).
     for (const id of WARM_ACCENTS) {
       const role = warm.warmAccents[id];
+      const fillMin = mode === 'dark' ? 4.5 : 3;
       checks.push({
         palette: 'warm',
         mode,
         pair: `${id}.solid on bg`,
         ratio: contrastRatio(role.solid, warm.bg),
-        min: 3,
+        min: fillMin,
       });
       checks.push({
         palette: 'warm',
         mode,
         pair: `${id}.hover on bg`,
         ratio: contrastRatio(role.hover, warm.bg),
-        min: 3,
+        min: fillMin,
       });
       checks.push({
         palette: 'warm',
         mode,
         pair: `${id}.solid on surface`,
         ratio: contrastRatio(role.solid, warm.surface),
-        min: 3,
+        min: fillMin,
       });
     }
+    const ink = warm.warmAccents.ink;
+    // Selected accent pill / primary label (AA).
+    checks.push({
+      palette: 'warm',
+      mode,
+      pair: 'selected.on on selected.solid (ink)',
+      ratio: contrastRatio(ink.on, ink.solid),
+      min: 4.5,
+    });
+    // Side-nav link text on surface (AA) — body text, not muted brand-link chrome.
+    checks.push({
+      palette: 'warm',
+      mode,
+      pair: 'nav.text on surface',
+      ratio: contrastRatio(warm.text, warm.surface),
+      min: 4.5,
+    });
+    checks.push({
+      palette: 'warm',
+      mode,
+      pair: 'nav.current softText on soft (ink)',
+      ratio: contrastRatio(ink.softText, ink.soft),
+      min: 4.5,
+    });
+    // Disabled control label on disabled fill (AA).
+    checks.push({
+      palette: 'warm',
+      mode,
+      pair: 'disabled.text on surfaceSunken',
+      ratio: contrastRatio(warm.textDisabled, warm.surfaceSunken),
+      min: 4.5,
+    });
+    // Primary fill must stay distinct from the disabled fill (non-text).
+    checks.push({
+      palette: 'warm',
+      mode,
+      pair: 'ink.solid vs disabled surfaceSunken',
+      ratio: contrastRatio(ink.solid, warm.surfaceSunken),
+      min: mode === 'dark' ? 4.5 : 3,
+    });
   }
   return checks;
 }

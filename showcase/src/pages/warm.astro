@@ -75,11 +75,11 @@ const licenses = [
       <div class="warm-lab-shell">
         <aside class="warm-lab-nav" aria-label="Sidebar">
           <p class="ar-eyebrow">AdminRemix</p>
-          <nav class="ar-stack">
-            <a class="ar-link" href="#licenses">Licenses</a>
-            <a class="ar-link" href="#button-row">Devices</a>
-            <a class="ar-link" href="#overlays">Billing</a>
-            <a class="ar-link" href="#toasts">Settings</a>
+          <nav class="warm-lab-nav__list">
+            <a class="warm-lab-nav__link" href="#licenses" aria-current="page">Licenses</a>
+            <a class="warm-lab-nav__link" href="#button-row">Devices</a>
+            <a class="warm-lab-nav__link" href="#overlays">Billing</a>
+            <a class="warm-lab-nav__link" href="#toasts">Settings</a>
           </nav>
         </aside>
         <div class="ar-stack" id="licenses">
@@ -87,26 +87,26 @@ const licenses = [
             <h2>Licenses</h2>
             <p>Sample list page for AssetRemix / AdminRemix parity review.</p>
           </div>
-          <div class="ar-table-wrap">
-            <table class="warm-lab-table">
-              <thead>
-                <tr>
-                  <th scope="col">License</th>
-                  <th scope="col">Seats</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Renews</th>
+          <div class="ar-table-wrap" tabindex="0" aria-label="Licenses table">
+            <table class="ar-table">
+              <thead class="ar-table__header">
+                <tr class="ar-table__row">
+                  <th class="ar-table__head" scope="col">License</th>
+                  <th class="ar-table__head" scope="col">Seats</th>
+                  <th class="ar-table__head" scope="col">Status</th>
+                  <th class="ar-table__head" scope="col">Renews</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody class="ar-table__body">
                 {
                   licenses.map((row) => (
-                    <tr>
-                      <td>{row.name}</td>
-                      <td>{row.seats}</td>
-                      <td>
+                    <tr class="ar-table__row">
+                      <td class="ar-table__cell">{row.name}</td>
+                      <td class="ar-table__cell">{row.seats}</td>
+                      <td class="ar-table__cell">
                         <span class="ar-badge">{row.status}</span>
                       </td>
-                      <td>{row.renews}</td>
+                      <td class="ar-table__cell">{row.renews}</td>
                     </tr>
                   ))
                 }
@@ -159,32 +159,35 @@ const licenses = [
     border-radius: var(--ar-radius-md);
     background: var(--ar-surface);
   }
-  .warm-lab-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--ar-surface);
-    border: 1px solid var(--ar-border);
-    border-radius: var(--ar-radius-md);
-    overflow: hidden;
+  .warm-lab-nav__list {
+    display: grid;
+    gap: 0.25rem;
   }
-  .warm-lab-table th,
-  .warm-lab-table td {
-    text-align: left;
-    padding: 0.75rem 0.85rem;
-    border-bottom: 1px solid var(--ar-border);
+  .warm-lab-nav a.warm-lab-nav__link {
+    display: block;
+    padding: 0.4rem 0.35rem;
+    border-radius: var(--ar-radius-sm);
+    color: var(--ar-text);
+    font-weight: 550;
+    text-decoration: none;
   }
-  .warm-lab-table th {
-    color: var(--ar-text-muted);
-    font-weight: 600;
-    font-size: var(--ar-text-sm);
-    background: var(--ar-surface-subtle);
+  .warm-lab-nav a.warm-lab-nav__link:hover {
+    background: var(--ar-surface-sunken);
+    color: var(--ar-text);
   }
-  .warm-lab-table tr:last-child td {
-    border-bottom: none;
+  .warm-lab-nav a.warm-lab-nav__link[aria-current='page'] {
+    background: var(--ar-accent-soft);
+    color: var(--ar-accent-soft-text);
   }
   .warm-accent-btn[aria-pressed='true'] {
+    background: var(--ar-accent);
+    color: var(--ar-accent-on);
     border-color: var(--ar-accent);
-    color: var(--ar-accent-text);
+    box-shadow: 0 0 0 1px var(--ar-accent);
+  }
+  .warm-accent-btn[aria-pressed='true']:hover {
+    background: var(--ar-accent-hover);
+    color: var(--ar-accent-on);
   }
 </style>
 

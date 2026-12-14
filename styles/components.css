@@ -296,7 +296,8 @@
   display: none;
 }
 
-@media (max-width: 720px) {
+/* Collapse sticky header nav through tablet so links never overlap actions (768/1024). */
+@media (max-width: 1024px) {
   .ar-header__inner {
     position: relative;
     flex-wrap: nowrap;
@@ -357,7 +358,7 @@ body.ar-nav-locked {
   touch-action: none;
 }
 
-@media (min-width: 721px) {
+@media (min-width: 1025px) {
   .ar-header__menu-btn {
     display: none !important;
   }
@@ -797,9 +798,21 @@ body.ar-nav-locked {
 .ar-btn:disabled,
 .ar-btn[aria-disabled='true'] {
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: 1;
   transform: none;
   box-shadow: none;
+  background: var(--ar-surface-sunken);
+  color: var(--ar-text-disabled);
+  border-color: var(--ar-border);
+}
+
+.ar-btn--primary:disabled,
+.ar-btn--primary[aria-disabled='true'],
+.ar-btn--danger:disabled,
+.ar-btn--danger[aria-disabled='true'] {
+  background: var(--ar-surface-sunken);
+  color: var(--ar-text-disabled);
+  border-color: var(--ar-border);
 }
 
 .ar-btn--sm {
