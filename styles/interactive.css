@@ -132,8 +132,19 @@
   color: var(--ar-danger-text);
 }
 
-:is([data-slot='input'] input, [data-slot='combobox-input'] input, [data-slot='textarea'] textarea, textarea[data-slot='textarea']) {
+/* UI SDK React puts data-slot on the control itself (input[data-slot=input]).
+   Keep the older wrapper form ([data-slot=input] input) for compound / web markup. */
+:is(
+  input[data-slot='input'],
+  input[data-slot='combobox-input'],
+  textarea[data-slot='textarea'],
+  [data-slot='input'] input,
+  [data-slot='combobox-input'] input,
+  [data-slot='textarea'] textarea
+) {
   width: 100%;
+  box-sizing: border-box;
+  height: auto;
   min-height: 2.5rem;
   padding: 0.55rem 0.8rem;
   border: 1px solid var(--ar-border-input);
@@ -141,11 +152,19 @@
   background: var(--ar-surface);
   color: var(--ar-text);
   font-size: var(--ar-text-base);
+  line-height: 1.25;
   box-shadow: none;
   transition: border-color var(--ar-duration-fast) var(--ar-ease-out);
 }
 
-:is([data-slot='input'] input, [data-slot='combobox-input'] input, [data-slot='textarea'] textarea, textarea[data-slot='textarea']):hover:not(:focus-visible) {
+:is(
+  input[data-slot='input'],
+  input[data-slot='combobox-input'],
+  textarea[data-slot='textarea'],
+  [data-slot='input'] input,
+  [data-slot='combobox-input'] input,
+  [data-slot='textarea'] textarea
+):hover:not(:focus-visible) {
   border-color: var(--ar-text-subtle);
 }
 
@@ -276,15 +295,25 @@
 
 :is(
   [data-slot='select-trigger'] > button,
+  button[data-slot='select-trigger'],
+  [data-slot='select-trigger']:is(button),
   [data-slot='combobox-trigger'] > button,
+  button[data-slot='combobox-trigger'],
+  [data-slot='combobox-trigger']:is(button),
   [data-slot='menu-trigger'] > button,
+  button[data-slot='menu-trigger'],
   [data-slot='popover-trigger'] > button,
+  button[data-slot='popover-trigger'],
   [data-slot='dialog-trigger'] > button,
-  [data-slot='navigation-menu-trigger'] > button
+  button[data-slot='dialog-trigger'],
+  [data-slot='navigation-menu-trigger'] > button,
+  button[data-slot='navigation-menu-trigger']
 ) {
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-2);
+  box-sizing: border-box;
+  height: auto;
   min-height: 2.5rem;
   padding: 0.5rem 0.85rem;
   border: 1px solid var(--ar-border-input);
@@ -292,6 +321,8 @@
   background: var(--ar-surface);
   color: var(--ar-text);
   font-weight: 500;
+  font-size: var(--ar-text-base);
+  line-height: 1.25;
   cursor: pointer;
 }
 
@@ -346,25 +377,34 @@
 :is(
   [data-slot='button'] > :is(button, a),
   :is(button, a)[data-slot='button'],
+  input[data-slot='input'],
+  input[data-slot='combobox-input'],
+  textarea[data-slot='textarea'],
   [data-slot='input'] input,
   [data-slot='combobox-input'] input,
   [data-slot='textarea'] textarea,
-  textarea[data-slot='textarea'],
   [data-slot='select-trigger'] > button,
+  button[data-slot='select-trigger'],
+  [data-slot='select-trigger']:is(button),
   [data-slot='accordion-trigger'] > button,
   [data-slot='tabs-tab'] > button,
-  [data-slot='dialog-trigger'] > button
+  [data-slot='dialog-trigger'] > button,
+  button[data-slot='dialog-trigger']
 ):is(:focus-visible, :hover:focus-visible) {
   outline: 2px solid var(--ar-focus);
   outline-offset: 2px;
 }
 
 :is(
+  input[data-slot='input'],
+  input[data-slot='combobox-input'],
+  textarea[data-slot='textarea'],
   [data-slot='input'] input,
   [data-slot='combobox-input'] input,
   [data-slot='textarea'] textarea,
-  textarea[data-slot='textarea'],
-  [data-slot='select-trigger'] > button
+  [data-slot='select-trigger'] > button,
+  button[data-slot='select-trigger'],
+  [data-slot='select-trigger']:is(button)
 ):is(:focus-visible, :hover:focus-visible) {
   border-color: var(--ar-focus);
 }
@@ -480,4 +520,25 @@
 [data-slot='table-cell'] {
   padding: var(--ar-space-3);
   vertical-align: middle;
+}
+
+/* Phone / touch: 44px targets + 16px type so iOS does not zoom on focus. */
+@media (max-width: 767px) {
+  :is(
+    input[data-slot='input'],
+    input[data-slot='combobox-input'],
+    textarea[data-slot='textarea'],
+    [data-slot='input'] input,
+    [data-slot='combobox-input'] input,
+    [data-slot='textarea'] textarea,
+    [data-slot='select-trigger'] > button,
+    button[data-slot='select-trigger'],
+    [data-slot='select-trigger']:is(button),
+    [data-slot='combobox-trigger'] > button,
+    button[data-slot='combobox-trigger'],
+    [data-slot='combobox-trigger']:is(button)
+  ) {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
 }
