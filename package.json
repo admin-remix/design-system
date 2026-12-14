@@ -1,9 +1,9 @@
 {
   "name": "@adminremix/design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "AdminRemix Harbor design system: visual tokens and styles over UI SDK behaviors. Apps import only this package.",
+  "description": "AdminRemix Harbor design system: visual tokens, styles, and tree-shakeable React/Vue/Web components over UI SDK behaviors. Apps import only this package.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/admin-remix/design-system.git"
@@ -32,6 +32,7 @@
   "files": [
     "assets",
     "components",
+    "dist",
     "docs",
     "scripts/build-tokens.ts",
     "src",
@@ -51,6 +52,8 @@
     "./motion.css": "./styles/motion.css",
     "./ui-sdk.css": "./styles/ui-bridge.css",
     "./ui-bridge.css": "./styles/ui-bridge.css",
+    "./react.css": "./styles/react.css",
+    "./vue-bridge.css": "./styles/vue-bridge.css",
     "./tailwind-preset": "./tailwind/preset.js",
     "./theme": "./src/theme.ts",
     "./tokens": "./src/tokens.ts",
@@ -83,33 +86,180 @@
     "./web/switch": "./web/switch.ts",
     "./vue": "./vue/index.ts",
     "./vue/agent": "./vue/agent.ts",
-    "./vue/*": "./vue/*.ts"
+    "./vue/*": "./vue/*.ts",
+    "./react/cn": {
+      "types": "./dist/react/cn.d.ts",
+      "import": "./dist/react/cn.js"
+    },
+    "./react/button": {
+      "types": "./dist/react/button.d.ts",
+      "import": "./dist/react/button.js"
+    },
+    "./react/input": {
+      "types": "./dist/react/input.d.ts",
+      "import": "./dist/react/input.js"
+    },
+    "./react/textarea": {
+      "types": "./dist/react/textarea.d.ts",
+      "import": "./dist/react/textarea.js"
+    },
+    "./react/field": {
+      "types": "./dist/react/field.d.ts",
+      "import": "./dist/react/field.js"
+    },
+    "./react/select": {
+      "types": "./dist/react/select.d.ts",
+      "import": "./dist/react/select.js"
+    },
+    "./react/combobox": {
+      "types": "./dist/react/combobox.d.ts",
+      "import": "./dist/react/combobox.js"
+    },
+    "./react/checkbox": {
+      "types": "./dist/react/checkbox.d.ts",
+      "import": "./dist/react/checkbox.js"
+    },
+    "./react/switch": {
+      "types": "./dist/react/switch.d.ts",
+      "import": "./dist/react/switch.js"
+    },
+    "./react/radio-group": {
+      "types": "./dist/react/radio-group.d.ts",
+      "import": "./dist/react/radio-group.js"
+    },
+    "./react/date-picker": {
+      "types": "./dist/react/date-picker.d.ts",
+      "import": "./dist/react/date-picker.js"
+    },
+    "./react/dialog": {
+      "types": "./dist/react/dialog.d.ts",
+      "import": "./dist/react/dialog.js"
+    },
+    "./react/confirm-dialog": {
+      "types": "./dist/react/confirm-dialog.d.ts",
+      "import": "./dist/react/confirm-dialog.js"
+    },
+    "./react/sheet": {
+      "types": "./dist/react/sheet.d.ts",
+      "import": "./dist/react/sheet.js"
+    },
+    "./react/popover": {
+      "types": "./dist/react/popover.d.ts",
+      "import": "./dist/react/popover.js"
+    },
+    "./react/tooltip": {
+      "types": "./dist/react/tooltip.d.ts",
+      "import": "./dist/react/tooltip.js"
+    },
+    "./react/dropdown-menu": {
+      "types": "./dist/react/dropdown-menu.d.ts",
+      "import": "./dist/react/dropdown-menu.js"
+    },
+    "./react/tabs": {
+      "types": "./dist/react/tabs.d.ts",
+      "import": "./dist/react/tabs.js"
+    },
+    "./react/badge": {
+      "types": "./dist/react/badge.d.ts",
+      "import": "./dist/react/badge.js"
+    },
+    "./react/avatar": {
+      "types": "./dist/react/avatar.d.ts",
+      "import": "./dist/react/avatar.js"
+    },
+    "./react/card": {
+      "types": "./dist/react/card.d.ts",
+      "import": "./dist/react/card.js"
+    },
+    "./react/skeleton": {
+      "types": "./dist/react/skeleton.d.ts",
+      "import": "./dist/react/skeleton.js"
+    },
+    "./react/empty-state": {
+      "types": "./dist/react/empty-state.d.ts",
+      "import": "./dist/react/empty-state.js"
+    },
+    "./react/error-state": {
+      "types": "./dist/react/error-state.d.ts",
+      "import": "./dist/react/error-state.js"
+    },
+    "./react/toast": {
+      "types": "./dist/react/toast.d.ts",
+      "import": "./dist/react/toast.js"
+    },
+    "./react/page-header": {
+      "types": "./dist/react/page-header.d.ts",
+      "import": "./dist/react/page-header.js"
+    },
+    "./react/toolbar": {
+      "types": "./dist/react/toolbar.d.ts",
+      "import": "./dist/react/toolbar.js"
+    },
+    "./react/pagination": {
+      "types": "./dist/react/pagination.d.ts",
+      "import": "./dist/react/pagination.js"
+    },
+    "./react/breadcrumbs": {
+      "types": "./dist/react/breadcrumbs.d.ts",
+      "import": "./dist/react/breadcrumbs.js"
+    },
+    "./react/app-shell": {
+      "types": "./dist/react/app-shell.d.ts",
+      "import": "./dist/react/app-shell.js"
+    },
+    "./react/data-table": {
+      "types": "./dist/react/data-table.d.ts",
+      "import": "./dist/react/data-table.js"
+    },
+    "./react/schema-form": {
+      "types": "./dist/react/schema-form.d.ts",
+      "import": "./dist/react/schema-form.js"
+    }
   },
   "scripts": {
     "tokens": "node scripts/build-tokens.ts",
+    "build:react": "tsup",
+    "size": "size-limit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:storybook": "playwright test --config playwright.storybook.config.ts",
     "lint": "tsc --noEmit -p tsconfig.json",
-    "build": "npm run tokens && npm run lint && npm test && npm run test:e2e",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "build": "npm run tokens && npm run build:react && npm run lint && npm test && npm run size",
     "showcase": "npm run build --prefix showcase",
     "showcase:dev": "npm run dev --prefix showcase",
     "vendor:pstack": "bash scripts/vendor-pstack.sh"
   },
   "engines": {
-    "node": ">=22.18"
+    "node": ">=20"
   },
   "dependencies": {
+    "@hookform/resolvers": "^3.10.0",
+    "@tanstack/react-table": "^8.21.2",
+    "@tanstack/react-virtual": "^3.13.0",
     "@ui-sdk/core": "0.1.0-beta.5",
+    "@ui-sdk/react": "0.1.0-beta.5",
     "@ui-sdk/vue": "0.1.0-beta.5",
-    "@ui-sdk/web": "0.1.0-beta.5"
+    "@ui-sdk/web": "0.1.0-beta.5",
+    "react-hook-form": "^7.54.2",
+    "zod": "^3.24.2"
   },
   "peerDependencies": {
     "astro": ">=5",
+    "react": ">=19",
+    "react-dom": ">=19",
     "tailwindcss": ">=3.4",
     "vue": ">=3.5"
   },
   "peerDependenciesMeta": {
     "astro": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
       "optional": true
     },
     "tailwindcss": {
@@ -120,14 +270,35 @@
     }
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.56.1",
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/react-vite": "^11.0.5",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@testing-library/user-event": "^14.6.1",
     "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.3.4",
     "astro": "^7.4.11",
+    "autoprefixer": "^10.4.20",
     "jsdom": "^31.0.1",
-    "typescript": "5.9.3",
+    "lucide-react": "^0.475.0",
+    "postcss": "^8.5.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "size-limit": "^14.3.0",
+    "storybook": "^11.0.5",
+    "tailwindcss": "^3.4.17",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
     "vite": "^7.3.8",
     "vitest": "^5.1.0",
-    "vue": "3.5.22"
+    "vue": "^3.5.22"
   },
   "homepage": "https://github.com/admin-remix/design-system#readme",
   "license": "UNLICENSED"

@@ -1,0 +1,224 @@
+[
+  {
+    "name": "Common bundle (Button, Input, Field, Checkbox, Badge, Card, Skeleton, EmptyState, ErrorState, PageHeader, Breadcrumbs)",
+    "path": [
+      "dist/react/button.js",
+      "dist/react/input.js",
+      "dist/react/field.js",
+      "dist/react/checkbox.js",
+      "dist/react/badge.js",
+      "dist/react/card.js",
+      "dist/react/skeleton.js",
+      "dist/react/empty-state.js",
+      "dist/react/error-state.js",
+      "dist/react/page-header.js",
+      "dist/react/breadcrumbs.js"
+    ],
+    "ignore": ["react", "react-dom"],
+    "limit": "32 kB"
+  },
+  {
+    "name": "RSC: Badge & StatusPill",
+    "path": "dist/react/badge.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "0.6 kB"
+  },
+  {
+    "name": "RSC: Card",
+    "path": "dist/react/card.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "0.6 kB"
+  },
+  {
+    "name": "RSC: Skeleton",
+    "path": "dist/react/skeleton.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "0.8 kB"
+  },
+  {
+    "name": "RSC: EmptyState",
+    "path": "dist/react/empty-state.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "0.9 kB"
+  },
+  {
+    "name": "RSC: ErrorState",
+    "path": "dist/react/error-state.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "0.9 kB"
+  },
+  {
+    "name": "RSC: PageHeader",
+    "path": "dist/react/page-header.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "0.6 kB"
+  },
+  {
+    "name": "RSC: Breadcrumbs",
+    "path": "dist/react/breadcrumbs.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "0.8 kB"
+  },
+  {
+    "name": "Client: Button & IconButton",
+    "path": "dist/react/button.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "12 kB"
+  },
+  {
+    "name": "Client: Input",
+    "path": "dist/react/input.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "13 kB"
+  },
+  {
+    "name": "Client: Textarea",
+    "path": "dist/react/textarea.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "12 kB"
+  },
+  {
+    "name": "Client: Field",
+    "path": "dist/react/field.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "14 kB"
+  },
+  {
+    "name": "Client: Checkbox",
+    "path": "dist/react/checkbox.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "17 kB"
+  },
+  {
+    "name": "Client: Switch",
+    "path": "dist/react/switch.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "13 kB"
+  },
+  {
+    "name": "Client: RadioGroup",
+    "path": "dist/react/radio-group.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "18 kB"
+  },
+  {
+    "name": "Client: Select",
+    "path": "dist/react/select.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "58 kB"
+  },
+  {
+    "name": "Client: Combobox",
+    "path": "dist/react/combobox.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "60 kB"
+  },
+  {
+    "name": "Client: DatePicker (isolated calendar)",
+    "path": "dist/react/date-picker.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "56 kB"
+  },
+  {
+    "name": "Client: Dialog",
+    "path": "dist/react/dialog.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "44 kB"
+  },
+  {
+    "name": "Client: ConfirmDialog",
+    "path": "dist/react/confirm-dialog.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "48 kB"
+  },
+  {
+    "name": "Client: Sheet / Drawer",
+    "path": "dist/react/sheet.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "45 kB"
+  },
+  {
+    "name": "Client: Popover",
+    "path": "dist/react/popover.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "46 kB"
+  },
+  {
+    "name": "Client: Tooltip",
+    "path": "dist/react/tooltip.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "30 kB"
+  },
+  {
+    "name": "Client: DropdownMenu",
+    "path": "dist/react/dropdown-menu.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "54 kB"
+  },
+  {
+    "name": "Client: Tabs",
+    "path": "dist/react/tabs.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "19 kB"
+  },
+  {
+    "name": "Client: Avatar",
+    "path": "dist/react/avatar.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "11 kB"
+  },
+  {
+    "name": "Client: Toast",
+    "path": "dist/react/toast.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "24 kB"
+  },
+  {
+    "name": "Client: Toolbar & FilterBar",
+    "path": "dist/react/toolbar.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "15 kB"
+  },
+  {
+    "name": "Client: Pagination",
+    "path": "dist/react/pagination.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "13 kB"
+  },
+  {
+    "name": "Client: AppShell",
+    "path": "dist/react/app-shell.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "45 kB"
+  },
+  {
+    "name": "Heavy: DataTable (TanStack Table + Virtual)",
+    "path": "dist/react/data-table.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "88 kB"
+  },
+  {
+    "name": "Heavy: SchemaForm (react-hook-form + zod)",
+    "path": "dist/react/schema-form.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "104 kB"
+  },
+  {
+    "name": "CSS: styles/tokens.css",
+    "path": "styles/tokens.css",
+    "rolldown": false,
+    "limit": "3.5 kB"
+  },
+  {
+    "name": "CSS: styles/react.css",
+    "path": "styles/react.css",
+    "rolldown": false,
+    "limit": "9 kB"
+  },
+  {
+    "name": "CSS: styles/vue-bridge.css",
+    "path": "styles/vue-bridge.css",
+    "rolldown": false,
+    "limit": "3 kB"
+  }
+]
