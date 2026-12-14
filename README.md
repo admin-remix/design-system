@@ -118,7 +118,11 @@ GitHub Actions jobs use the org variable `CI_RUNNER`.
 - Unset (default): Blacksmith (`blacksmith-2vcpu-ubuntu-2404`).
 - Set to `ubuntu-latest` (or another GitHub-hosted label): GitHub-hosted runners.
 
-Heavy jobs may use `CI_RUNNER_LARGE` (default `blacksmith-4vcpu-ubuntu-2404`). Prefer the 2-vCPU default when the job fits, because larger runners spend free minutes faster.
+Default jobs use `${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}`.
+
+Large jobs must use `${{ vars.CI_RUNNER_LARGE || vars.CI_RUNNER || 'blacksmith-4vcpu-ubuntu-2404' }}` so setting `CI_RUNNER` alone moves every job (including large ones) back to GitHub-hosted. Prefer the 2-vCPU default when the job fits, because larger runners spend free minutes faster.
+
+This repo does not call `admin-remix/quality-gates` today. If a workflow starts using those reusable workflows, do not pin `@v1` while that tag still hard-codes `ubuntu-latest`. Pin the Blacksmith fix instead (`admin-remix/quality-gates` @ `6ce9a50b51a9c262d9fa534a7183bd431023318d`, from [quality-gates#9](https://github.com/admin-remix/quality-gates/pull/9)) until `v1` moves.
 
 Blacksmith transparent cache covers `actions/setup-node` and `actions/cache` on Blacksmith runners, so those stay on the upstream actions.
 
