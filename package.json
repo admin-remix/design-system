@@ -39,6 +39,7 @@
     "tailwind",
     "web",
     "vue",
+    "react",
     "README.md",
     "AGENTS.md"
   ],
@@ -83,7 +84,11 @@
     "./web/switch": "./web/switch.ts",
     "./vue": "./vue/index.ts",
     "./vue/agent": "./vue/agent.ts",
-    "./vue/*": "./vue/*.ts"
+    "./vue/*": "./vue/*.ts",
+    "./react": "./react/index.ts",
+    "./react/agent": "./react/agent.ts",
+    "./react/table": "./react/table.tsx",
+    "./react/*": "./react/*.ts"
   },
   "scripts": {
     "tokens": "node scripts/build-tokens.ts",
@@ -93,6 +98,7 @@
     "build": "npm run tokens && npm run lint && npm test && npm run test:e2e",
     "showcase": "npm run build --prefix showcase",
     "showcase:dev": "npm run dev --prefix showcase",
+    "react:gzip": "node scripts/react-gzip-report.mjs",
     "vendor:pstack": "bash scripts/vendor-pstack.sh"
   },
   "engines": {
@@ -100,16 +106,25 @@
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.5",
+    "@ui-sdk/react": "0.1.0-beta.5",
     "@ui-sdk/vue": "0.1.0-beta.5",
     "@ui-sdk/web": "0.1.0-beta.5"
   },
   "peerDependencies": {
     "astro": ">=5",
+    "react": ">=19",
+    "react-dom": ">=19",
     "tailwindcss": ">=3.4",
     "vue": ">=3.5"
   },
   "peerDependenciesMeta": {
     "astro": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
       "optional": true
     },
     "tailwindcss": {
@@ -121,9 +136,16 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/jsdom": "^30.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "astro": "^7.4.11",
     "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "5.9.3",
     "vite": "^7.3.8",
     "vitest": "^5.1.0",

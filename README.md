@@ -30,7 +30,7 @@ Local monorepo / marketing site workspace:
 
 or `"file:../design-system"` while developing against a sibling clone.
 
-Do **not** add `@ui-sdk/core`, `@ui-sdk/web`, or `@ui-sdk/vue` to the app — they are dependencies of this package.
+Do **not** add `@ui-sdk/core`, `@ui-sdk/web`, `@ui-sdk/vue`, or `@ui-sdk/react` to the app — they are dependencies of this package.
 
 Do **not** shim or override this package’s `sideEffects` to CSS-only (`["*.css"]`). Vite production builds will drop `import '@adminremix/design-system/web'` / `/client` and no `ar-*` elements will register. Keep our published `sideEffects` (CSS + `web/**` + `vue/**`).
 
@@ -91,6 +91,20 @@ import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionP
 ```
 
 Agent bridge: `@adminremix/design-system/vue/agent`.
+
+## AssetRemix (React / Next.js)
+
+```ts
+import '@adminremix/design-system/styles.css'
+import { Button } from '@adminremix/design-system/react/button'
+import { Field, FieldLabel } from '@adminremix/design-system/react/field'
+import { Input } from '@adminremix/design-system/react/input'
+import { createAgent } from '@adminremix/design-system/react/agent'
+```
+
+Prefer per-component entries (`./react/button`, `./react/dialog`, …) for tree-shaking. `./react/table` is Harbor CSS + React wrappers (no UI SDK table). Entries include `'use client'` for App Router.
+
+Agent bridge: `@adminremix/design-system/react/agent`.
 
 ## Theming
 

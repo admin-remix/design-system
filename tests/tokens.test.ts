@@ -58,7 +58,12 @@ describe('design tokens', () => {
         source === 'vitest' ||
         source === 'jsdom' ||
         source === 'vite' ||
+        source === 'esbuild' ||
+        source === 'react' ||
+        source === 'react-dom' ||
+        source === 'react/jsx-runtime' ||
         source === '@playwright/test' ||
+        source.startsWith('@testing-library/') ||
         source.startsWith('@types/')
       ) {
         return true;
@@ -66,7 +71,7 @@ describe('design tokens', () => {
       // UI SDK stays internal to sealed adapters and the styles bridge.
       if (source.startsWith('@ui-sdk/')) {
         const rel = relative(packageRoot, file).replaceAll('\\', '/');
-        return /^(web|vue|styles|tests)\//.test(rel);
+        return /^(web|vue|react|styles|tests)\//.test(rel);
       }
       return false;
     };
@@ -76,7 +81,7 @@ describe('design tokens', () => {
         if (entry.name === 'node_modules' || entry.name === 'showcase' || entry.name === '.agents' || entry.name === '.cursor') continue;
         const path = resolve(dir, entry.name);
         if (entry.isDirectory()) walk(path);
-        else if (/\.(astro|css|js|mjs|ts)$/.test(entry.name)) files.push(path);
+        else if (/\.(astro|css|js|mjs|ts|tsx)$/.test(entry.name)) files.push(path);
       }
     };
     walk(packageRoot);
