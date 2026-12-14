@@ -5,39 +5,33 @@
  * diff equal to main). Only an explicit inert-docs allowlist may skip.
  */
 
-const INERT_PREFIXES = ['docs/', '.agents/', '.cursor/'];
+const INERT_PREFIXES = ['docs/', '.agents/', '.cursor/'] as const;
 
-/**
- * @param {string} path
- * @returns {boolean}
- */
-export function isInertPath(path) {
+export function isInertPath(path: string): boolean {
   const normalized = String(path || '')
     .replaceAll('\\', '/')
     .replace(/^\.\//, '');
   if (!normalized || normalized.endsWith('/')) return false;
   if (normalized.endsWith('.md')) return true;
-  return INERT_PREFIXES.some((prefix) => normalized === prefix.slice(0, -1) || normalized.startsWith(prefix));
+  return INERT_PREFIXES.some(
+    (prefix) => normalized === prefix.slice(0, -1) || normalized.startsWith(prefix),
+  );
 }
 
-/**
- * @param {Iterable<string> | null | undefined} paths
- * @returns {boolean}
- */
-export function isHeavyChange(paths) {
+export function isHeavyChange(paths: Iterable<string> | null | undefined): boolean {
   const list = [...(paths ?? [])].map((p) => String(p).trim()).filter(Boolean);
   if (list.length === 0) return true;
   return list.some((path) => !isInertPath(path));
 }
 
-function readPathsFromArgv(argv) {
+function readPathsFromArgv(argv: string[]): string[] | null {
   if (argv.includes('--stdin')) return null;
   return argv.filter((a) => a !== '--stdin');
 }
 
-async function readStdinPaths() {
-  const chunks = [];
-  for await (const chunk of process.stdin) chunks.push(chunk);
+async function readStdinPaths(): Promise<string[]> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of process.stdin) chunks.push(chunk as Buffer);
   return Buffer.concat(chunks)
     .toString('utf8')
     .split(/\r?\n/)
@@ -45,14 +39,18 @@ async function readStdinPaths() {
     .filter(Boolean);
 }
 
-async function main(argv = process.argv.slice(2)) {
+async function main(argv = process.argv.slice(2)): Promise<void> {
   const fromArgv = readPathsFromArgv(argv);
   const paths = fromArgv === null ? await readStdinPaths() : fromArgv;
   const heavy = isHeavyChange(paths);
   process.stdout.write(heavy ? 'true\n' : 'false\n');
 }
 
-if (process.argv[1]?.endsWith('ci-change-classifier.mjs')) {
+const invoked =
+  process.argv[1]?.endsWith('ci-change-classifier.ts') ||
+  process.argv[1]?.endsWith('ci-change-classifier.ts') === true;
+
+if (invoked) {
   main().catch((err) => {
     console.error(err);
     process.exit(1);

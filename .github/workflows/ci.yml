@@ -40,14 +40,14 @@ jobs:
               reason=missing-before
             else
               mapfile -t files < <(git diff --name-only "$before" "${{ github.sha }}")
-              heavy="$(printf '%s\n' "${files[@]-}" | node scripts/ci-change-classifier.mjs --stdin)"
+              heavy="$(printf '%s\n' "${files[@]-}" | node --experimental-strip-types scripts/ci-change-classifier.ts --stdin)"
               reason=push-diff
             fi
           elif [[ "${{ github.event_name }}" == "pull_request" ]]; then
             base_ref="${{ github.base_ref }}"
             git fetch --no-tags origin "$base_ref"
             mapfile -t files < <(git diff --name-only "origin/${base_ref}...${{ github.sha }}")
-            heavy="$(printf '%s\n' "${files[@]-}" | node scripts/ci-change-classifier.mjs --stdin)"
+            heavy="$(printf '%s\n' "${files[@]-}" | node --experimental-strip-types scripts/ci-change-classifier.ts --stdin)"
             reason=pull-request
           else
             reason=unknown-event

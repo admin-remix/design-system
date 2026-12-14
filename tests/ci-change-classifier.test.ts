@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isHeavyChange, isInertPath } from '../scripts/ci-change-classifier.mjs';
+import { isHeavyChange, isInertPath } from '../scripts/ci-change-classifier.ts';
 
 describe('isInertPath', () => {
   it('allows markdown anywhere', () => {
