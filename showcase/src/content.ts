@@ -39,6 +39,7 @@ export const nav = {
     { href: href(ids.tour), label: 'Product tour band' },
     { href: href(ids.pricing), label: 'Plan table' },
     { href: '/components', label: 'Interactive kit' },
+    { href: '/react', label: 'React kit' },
   ],
   more: {
     label: 'More sections',
