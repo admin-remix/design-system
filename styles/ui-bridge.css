@@ -22,3 +22,23 @@
   --ui-font-sans: var(--ar-font-sans);
   --ui-font-mono: var(--ar-font-mono);
 }
+
+/* Product app surface: violet/indigo primary action family; red reserved strictly for destructive. */
+[data-surface='app'],
+.ar-app {
+  --ui-background: var(--ar-surface);
+  --ui-foreground: var(--ar-text);
+  --ui-muted: var(--ar-surface-muted);
+  --ui-muted-foreground: var(--ar-text-muted);
+  --ui-border: var(--ar-border);
+  --ui-input: var(--ar-border-input);
+  --ui-primary: var(--ar-action);
+  --ui-primary-hover: var(--ar-action-hover);
+  --ui-primary-foreground: var(--ar-action-on);
+  --ui-accent: var(--ar-action-soft);
+  --ui-accent-foreground: var(--ar-action-soft-text);
+  --ui-destructive: var(--ar-danger);
+  --ui-destructive-foreground: var(--ar-danger-on);
+  --ui-ring: var(--ar-app-focus);
+  --ui-ring-border: var(--ar-app-focus);
+}

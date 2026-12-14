@@ -66,17 +66,52 @@ describe('design tokens', () => {
       // UI SDK stays internal to sealed adapters and the styles bridge.
       if (source.startsWith('@ui-sdk/')) {
         const rel = relative(packageRoot, file).replaceAll('\\', '/');
-        return /^(web|vue|styles|tests)\//.test(rel);
+        return /^(web|vue|react|styles|tests)\//.test(rel);
+      }
+      // React library, Storybook stories, and React tests may import approved React runtime/UI deps.
+      const rel = relative(packageRoot, file).replaceAll('\\', '/');
+      if (/^(react|stories|\.storybook|tests|scripts|tsup\.config|vitest\.config|playwright\..*config|tailwind\.react\.config)/.test(rel)) {
+        const reactAllowed = [
+          'react',
+          'react-dom',
+          '@tanstack/react-table',
+          '@tanstack/react-virtual',
+          'react-hook-form',
+          '@hookform/resolvers',
+          'zod',
+          'class-variance-authority',
+          'clsx',
+          'tailwind-merge',
+          'lucide-react',
+          '@testing-library/',
+          '@storybook/',
+          '@axe-core/playwright',
+          '@vitejs/plugin-react',
+          'tsup',
+          'tailwindcss',
+        ];
+        if (reactAllowed.some((pkg) => source === pkg || source.startsWith(`${pkg}/`) || (pkg.endsWith('/') && source.startsWith(pkg)))) {
+          return true;
+        }
       }
       return false;
     };
     const files: string[] = [];
     const walk = (dir: string) => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
-        if (entry.name === 'node_modules' || entry.name === 'showcase' || entry.name === '.agents' || entry.name === '.cursor') continue;
+        if (
+          entry.name === 'node_modules' ||
+          entry.name === 'showcase' ||
+          entry.name === 'dist' ||
+          entry.name === 'storybook-static' ||
+          entry.name === '.agents' ||
+          entry.name === '.cursor'
+        ) {
+          continue;
+        }
         const path = resolve(dir, entry.name);
         if (entry.isDirectory()) walk(path);
-        else if (/\.(astro|css|js|mjs|ts)$/.test(entry.name)) files.push(path);
+        else if (/\.(astro|css|js|mjs|ts|tsx)$/.test(entry.name)) files.push(path);
       }
     };
     walk(packageRoot);

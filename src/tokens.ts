@@ -86,6 +86,15 @@ const STATUS_SEEDS = {
   info: SHUFFLE.violet500,
 } as const;
 
+/**
+ * Product application action seeds (AssetRemix violet/purple family + info blue).
+ * Red/coral is strictly reserved for destructive actions (`status.danger`) and validation errors.
+ */
+export const APP_SEEDS = {
+  action: '#7957d5',
+  actionInfo: '#116fd6',
+} as const;
+
 export interface RoleSet {
   solid: string;
   hover: string;
@@ -99,10 +108,13 @@ export interface RoleSet {
 export interface SemanticColors {
   bg: string;
   bgSubtle: string;
+  bgApp: string;
   surface: string;
   surfaceSubtle: string;
+  surfaceMuted: string;
   surfaceSunken: string;
   border: string;
+  borderSubtle: string;
   borderStrong: string;
   borderInput: string;
   text: string;
@@ -114,6 +126,9 @@ export interface SemanticColors {
   inverseMuted: string;
   inverseBorder: string;
   focus: string;
+  appFocus: string;
+  action: RoleSet;
+  actionInfo: RoleSet;
   brand: RoleSet;
   products: Record<AccentId, RoleSet>;
   status: Record<keyof typeof STATUS_SEEDS, RoleSet>;
@@ -158,17 +173,22 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
   const light = mode === 'light';
   const bg = light ? SHUFFLE.cream50 : SHUFFLE.night900;
   const bgSubtle = light ? mix(SHUFFLE.cream50, 0.55, SHUFFLE.white) : neutral(seed, 0.18, 1.4);
+  const bgApp = light ? '#f6f7f9' : '#120e22';
   const surface = light ? SHUFFLE.white : neutral(seed, 0.2, 1.4);
   const surfaceSubtle = light ? mix(SHUFFLE.cream50, 0.35, SHUFFLE.white) : neutral(seed, 0.225, 1.4);
+  const surfaceMuted = light ? '#f2f4f7' : neutral(seed, 0.24, 1.3);
   const surfaceSunken = light ? mix(SHUFFLE.apricot300, 0.12, SHUFFLE.cream50) : neutral(seed, 0.145, 1.4);
   const border = light ? neutral(seed, 0.88) : neutral(seed, 0.3, 1.4);
+  const borderSubtle = light ? '#edf0f5' : neutral(seed, 0.25, 1.2);
   const borderStrong = light ? neutral(seed, 0.8) : neutral(seed, 0.4, 1.4);
   const borderInput = ensureContrast(light ? neutral(seed, 0.68) : neutral(seed, 0.5, 1.3), surface, 3);
   const text = light ? seed.ink : SHUFFLE.cream50;
   let textMuted = ensureContrast(light ? neutral(seed, 0.42, 1.6) : neutral(seed, 0.78, 1.0), bgSubtle, 4.5);
   textMuted = ensureContrast(textMuted, surfaceSunken, 4.5);
+  textMuted = ensureContrast(textMuted, surfaceMuted, 4.5);
   let textSubtle = ensureContrast(light ? neutral(seed, 0.5, 1.6) : neutral(seed, 0.7, 1.0), bgSubtle, 4.5);
   textSubtle = ensureContrast(textSubtle, surfaceSunken, 4.5);
+  textSubtle = ensureContrast(textSubtle, surfaceMuted, 4.5);
   const inverseBg = light ? seed.ink : SHUFFLE.cream50;
   const inverseSurface = light ? shiftLightness(seed.ink, 0.07) : mix(SHUFFLE.cream50, 0.08, SHUFFLE.apricot300);
   const inverseText = light ? SHUFFLE.white : seed.ink;
@@ -182,7 +202,9 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
   const glowBase = seed.mesh.indigo;
   const glowAlpha = light ? 0.26 : 0.34;
   const glowPeak = mix(glowBase, glowAlpha, bg);
-  const roleSurfaces = [bgSubtle, surface, surfaceSubtle, surfaceSunken, bg];
+  const roleSurfaces = [bgSubtle, bgApp, surface, surfaceSubtle, surfaceMuted, surfaceSunken, bg];
+  const action = roleSet(APP_SEEDS.action, mode, roleSurfaces, seed.ink);
+  const actionInfo = roleSet(APP_SEEDS.actionInfo, mode, roleSurfaces, seed.ink);
   // Coral Ink solid / Coral Deep hover / white label — pinned for AA (brand.json).
   const brandSoft = roleSet(SHUFFLE.coral600, mode, roleSurfaces, seed.ink);
   const brandTextSeed = light ? SHUFFLE.coral600 : SHUFFLE.coral500;
@@ -208,10 +230,13 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
   return {
     bg,
     bgSubtle,
+    bgApp,
     surface,
     surfaceSubtle,
+    surfaceMuted,
     surfaceSunken,
     border,
+    borderSubtle,
     borderStrong,
     borderInput,
     text,
@@ -223,6 +248,9 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
     inverseMuted,
     inverseBorder,
     focus: brand.text,
+    appFocus: action.text,
+    action,
+    actionInfo,
     brand,
     products,
     status,
@@ -338,10 +366,13 @@ function colorVars(colors: SemanticColors, mode: Mode): string[] {
     ...shuffleVars(),
     `--ar-bg: ${colors.bg};`,
     `--ar-bg-subtle: ${colors.bgSubtle};`,
+    `--ar-bg-app: ${colors.bgApp};`,
     `--ar-surface: ${colors.surface};`,
     `--ar-surface-subtle: ${colors.surfaceSubtle};`,
+    `--ar-surface-muted: ${colors.surfaceMuted};`,
     `--ar-surface-sunken: ${colors.surfaceSunken};`,
     `--ar-border: ${colors.border};`,
+    `--ar-border-subtle: ${colors.borderSubtle};`,
     `--ar-border-strong: ${colors.borderStrong};`,
     `--ar-border-input: ${colors.borderInput};`,
     `--ar-text: ${colors.text};`,
@@ -353,6 +384,9 @@ function colorVars(colors: SemanticColors, mode: Mode): string[] {
     `--ar-inverse-muted: ${colors.inverseMuted};`,
     `--ar-inverse-border: ${colors.inverseBorder};`,
     `--ar-focus: ${colors.focus};`,
+    `--ar-app-focus: ${colors.appFocus};`,
+    ...roleVars('--ar-action', colors.action),
+    ...roleVars('--ar-action-info', colors.actionInfo),
     ...roleVars('--ar-brand', colors.brand),
     ...ACCENTS.flatMap((id) => roleVars(`--ar-product-${id}`, colors.products[id])),
     ...Object.entries(colors.status).flatMap(([key, role]) => roleVars(`--ar-${key}`, role)),
@@ -401,6 +435,10 @@ export function renderTokensCss(): string {
     `--ar-container-narrow: 720px;`,
     `--ar-gutter: 1.5rem;`,
     `--ar-header-height: 64px;`,
+    `--ar-sidebar-width: 240px;`,
+    `--ar-sidebar-collapsed: 64px;`,
+    `--ar-topbar-height: 56px;`,
+    `--ar-drawer-max-width: 420px;`,
   ];
   const parts = [
     '/* Generated by scripts/build-tokens.ts from src/tokens.ts. Do not edit by hand. */\n',
@@ -452,14 +490,17 @@ export function contrastChecks(): ContrastCheck[] {
     for (const [name, bg] of Object.entries({
       bg: c.bg,
       bgSubtle: c.bgSubtle,
+      bgApp: c.bgApp,
       surface: c.surface,
       surfaceSubtle: c.surfaceSubtle,
+      surfaceMuted: c.surfaceMuted,
       surfaceSunken: c.surfaceSunken,
     })) {
       add(`text on ${name}`, c.text, bg);
       add(`textMuted on ${name}`, c.textMuted, bg);
       add(`textSubtle on ${name}`, c.textSubtle, bg);
       add(`focus on ${name}`, c.focus, bg, 3);
+      add(`appFocus on ${name}`, c.appFocus, bg, 3);
     }
     add('borderInput on surface', c.borderInput, c.surface, 3);
     add('text on hero glow', c.text, c.glowPeak);
@@ -469,6 +510,8 @@ export function contrastChecks(): ContrastCheck[] {
     add('inverseMuted on inverseBg', c.inverseMuted, c.inverseBg);
     add('inverseMuted on inverseSurface', c.inverseMuted, c.inverseSurface);
     const roles: [string, RoleSet][] = [
+      ['action', c.action],
+      ['actionInfo', c.actionInfo],
       ['brand', c.brand],
       ...ACCENTS.map((id) => [id, c.products[id]] as [string, RoleSet]),
       ...Object.entries(c.status),
@@ -478,7 +521,9 @@ export function contrastChecks(): ContrastCheck[] {
       add(`${name}.on on ${name}.hover`, role.on, role.hover);
       add(`${name}.text on surface`, role.text, c.surface);
       add(`${name}.text on bgSubtle`, role.text, c.bgSubtle);
+      add(`${name}.text on bgApp`, role.text, c.bgApp);
       add(`${name}.text on surfaceSubtle`, role.text, c.surfaceSubtle);
+      add(`${name}.text on surfaceMuted`, role.text, c.surfaceMuted);
       add(`${name}.text on surfaceSunken`, role.text, c.surfaceSunken);
       add(`${name}.softText on ${name}.soft`, role.softText, role.soft);
     }
