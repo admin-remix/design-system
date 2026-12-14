@@ -77,6 +77,26 @@
   background: var(--ar-surface-sunken);
 }
 
+:is(
+  .ar-button--danger[data-slot='button'],
+  .ar-button--danger [data-slot='button'],
+  .ar-button--danger > :is(button, a),
+  :is(button, a).ar-button--danger
+) {
+  background: var(--ar-danger);
+  color: var(--ar-danger-on);
+  border-color: transparent;
+}
+
+:is(
+  .ar-button--danger[data-slot='button'],
+  .ar-button--danger [data-slot='button'],
+  .ar-button--danger > :is(button, a),
+  :is(button, a).ar-button--danger
+):hover {
+  background: var(--ar-danger-hover);
+}
+
 [data-slot='field'] {
   display: grid;
   gap: var(--ar-space-2);

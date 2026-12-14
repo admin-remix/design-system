@@ -1,17 +1,29 @@
 import '@adminremix/design-system/web';
 import { initHarborMotion } from '@adminremix/design-system/motion';
-import { resolveMode } from '@adminremix/design-system/theme';
+import { resolveMode, resolvePalette, resolveWarmAccent } from '@adminremix/design-system/theme';
 import { toast } from '@adminremix/design-system/web/toast';
 import { fields, themeLink, toasts } from '../content.ts';
 
-const mode = resolveMode(new URLSearchParams(location.search));
+const params = new URLSearchParams(location.search);
+const mode = resolveMode(params);
+const palette = resolvePalette(params);
 document.documentElement.dataset.theme = mode;
+if (palette === 'warm') {
+  document.documentElement.dataset.palette = 'warm';
+  document.documentElement.dataset.accent = resolveWarmAccent(params);
+} else {
+  delete document.documentElement.dataset.palette;
+}
+
 const themeAnchor = document.querySelector('#theme-link');
 if (themeAnchor instanceof HTMLAnchorElement) {
   const dark = mode === 'dark';
   themeAnchor.textContent = dark ? themeLink.toLight : themeLink.toDark;
-  const path = location.pathname;
-  themeAnchor.href = dark ? path : `${path}?theme=dark`;
+  const next = new URLSearchParams(params);
+  if (dark) next.delete('theme');
+  else next.set('theme', 'dark');
+  const query = next.toString();
+  themeAnchor.href = query ? `${location.pathname}?${query}` : location.pathname;
 }
 
 initHarborMotion();

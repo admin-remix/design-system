@@ -19,6 +19,30 @@ export const ACCENT_NAMES: Record<AccentId, string> = {
   mes: 'Meet Enhancement Suite',
 };
 
+/** Opt-in warm paper palette. Harbor remains the default on :root. */
+export const PALETTE_IDS = ['harbor', 'warm'] as const;
+export type PaletteId = (typeof PALETTE_IDS)[number];
+export const DEFAULT_PALETTE: PaletteId = 'harbor';
+
+/** Accents for `data-palette='warm'`. Same neutrals; one muted primary each. */
+export const WARM_ACCENTS = ['clay', 'ink', 'sage'] as const;
+export type WarmAccentId = (typeof WARM_ACCENTS)[number];
+export const DEFAULT_WARM_ACCENT: WarmAccentId = 'clay';
+
+export const WARM_ACCENT_NAMES: Record<WarmAccentId, string> = {
+  clay: 'Clay',
+  ink: 'Ink',
+  sage: 'Sage',
+};
+
+export interface BrandPin {
+  solid: string;
+  hover: string;
+  on: string;
+  textLight: string;
+  textDark: string;
+}
+
 export interface PaletteSeed {
   id: string;
   name: string;
@@ -27,8 +51,14 @@ export interface PaletteSeed {
   neutral: { hue: number; chroma: number };
   /** Darkest text and inverse surfaces. */
   ink: string;
+  /** Light mode page background. */
+  paper: string;
+  /** Dark mode page background. */
+  canvas: string;
   /** AdminRemix base action color. Product accents sit beside it. */
   brand: string;
+  /** When set, brand solid/hover/on are fixed (Shuffle Coral Ink). */
+  brandPin?: BrandPin;
   products: Record<Exclude<AccentId, 'adminremix'>, string>;
   /** Mesh / aurora gradient stops (brand-agnostic atmosphere). */
   mesh: {
@@ -37,6 +67,8 @@ export interface PaletteSeed {
     cyan: string;
     coral: string;
   };
+  /** Status seeds override (warm uses slate info, not ultraviolet). */
+  status?: Partial<Record<'success' | 'warning' | 'danger' | 'info', string>>;
 }
 
 /** Shuffle brand tokens (version C). coral-500 is display/mark only on light. */
@@ -62,8 +94,17 @@ export const PALETTE = {
   summary: 'Shuffle brand — Night Vinyl, Coral Ink, Ultraviolet–Apricot–Coral mesh.',
   neutral: { hue: 265, chroma: 0.02 },
   ink: SHUFFLE.night900,
+  paper: SHUFFLE.cream50,
+  canvas: SHUFFLE.night900,
   /** Coral Ink — links, coral text, primary buttons with white label on light. */
   brand: SHUFFLE.coral600,
+  brandPin: {
+    solid: SHUFFLE.coral600,
+    hover: SHUFFLE.coral700,
+    on: SHUFFLE.white,
+    textLight: SHUFFLE.coral600,
+    textDark: SHUFFLE.coral500,
+  },
   products: {
     assetremix: SHUFFLE.violet500,
     'chromebook-getter': SHUFFLE.coral600,
@@ -76,6 +117,52 @@ export const PALETTE = {
     coral: SHUFFLE.coral500,
   },
 } as const satisfies PaletteSeed;
+
+/**
+ * Warm paper seeds — our own ivory / ink / muted accent take. Not Anthropic hexes.
+ * Opt-in via `data-palette='warm'`; Harbor stays default.
+ */
+export const WARM = {
+  paper: '#F6F3EE',
+  ink: '#1A1814',
+  clay: '#B65A3C',
+  charcoal: '#3A3530',
+  sage: '#5F6B45',
+  info: '#4A5D73',
+  apricot: '#E8A06A',
+} as const;
+
+export const WARM_PALETTE = {
+  id: 'warm',
+  name: 'Warm Paper',
+  summary: 'Ivory paper, warm near-black ink, one muted accent (clay / ink / sage).',
+  neutral: { hue: 55, chroma: 0.016 },
+  ink: WARM.ink,
+  paper: WARM.paper,
+  canvas: WARM.ink,
+  brand: WARM.clay,
+  products: {
+    assetremix: WARM.charcoal,
+    'chromebook-getter': WARM.sage,
+    mes: WARM.clay,
+  },
+  mesh: {
+    indigo: WARM.charcoal,
+    violet: WARM.clay,
+    cyan: WARM.apricot,
+    coral: WARM.sage,
+  },
+  status: {
+    danger: SHUFFLE.coral700,
+    info: WARM.info,
+  },
+} as const satisfies PaletteSeed;
+
+export const WARM_ACCENT_SEEDS: Record<WarmAccentId, string> = {
+  clay: WARM.clay,
+  ink: WARM.charcoal,
+  sage: WARM.sage,
+};
 
 export type Mode = 'light' | 'dark';
 
@@ -108,6 +195,8 @@ export interface SemanticColors {
   text: string;
   textMuted: string;
   textSubtle: string;
+  /** Disabled control label — AA against content surfaces (not opacity-only). */
+  textDisabled: string;
   inverseBg: string;
   inverseSurface: string;
   inverseText: string;
@@ -129,6 +218,10 @@ export interface SemanticColors {
   meshCoral: string;
   glass: string;
   glassBorder: string;
+}
+
+export interface WarmSemanticColors extends SemanticColors {
+  warmAccents: Record<WarmAccentId, RoleSet>;
 }
 
 function neutral(seed: PaletteSeed, l: number, chromaScale = 1): string {
@@ -154,23 +247,61 @@ function roleSet(solidSeed: string, mode: Mode, surfaces: string[], ink: string)
   return { solid, hover, on, text, soft, softText, border };
 }
 
+function buildBrand(
+  seed: PaletteSeed,
+  mode: Mode,
+  roleSurfaces: string[],
+  glowPeak: string,
+): RoleSet {
+  const light = mode === 'light';
+  if (seed.brandPin) {
+    const pin = seed.brandPin;
+    const brandSoft = roleSet(pin.solid, mode, roleSurfaces, seed.ink);
+    const brandTextSeed = light ? pin.textLight : pin.textDark;
+    return {
+      solid: pin.solid,
+      hover: pin.hover,
+      on: pin.on,
+      text: ensureContrast(brandTextSeed, glowPeak, 4.5),
+      soft: brandSoft.soft,
+      softText: ensureContrast(brandTextSeed, brandSoft.soft, 4.5),
+      border: brandSoft.border,
+    };
+  }
+  const brand = roleSet(seed.brand, mode, roleSurfaces, seed.ink);
+  return {
+    ...brand,
+    text: ensureContrast(brand.text, glowPeak, 4.5),
+  };
+}
+
 export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
   const light = mode === 'light';
-  const bg = light ? SHUFFLE.cream50 : SHUFFLE.night900;
-  const bgSubtle = light ? mix(SHUFFLE.cream50, 0.55, SHUFFLE.white) : neutral(seed, 0.18, 1.4);
+  const paper = seed.paper;
+  const canvas = seed.canvas;
+  const bg = light ? paper : canvas;
+  const bgSubtle = light ? mix(paper, 0.55, SHUFFLE.white) : neutral(seed, 0.18, 1.4);
   const surface = light ? SHUFFLE.white : neutral(seed, 0.2, 1.4);
-  const surfaceSubtle = light ? mix(SHUFFLE.cream50, 0.35, SHUFFLE.white) : neutral(seed, 0.225, 1.4);
-  const surfaceSunken = light ? mix(SHUFFLE.apricot300, 0.12, SHUFFLE.cream50) : neutral(seed, 0.145, 1.4);
+  const surfaceSubtle = light ? mix(paper, 0.35, SHUFFLE.white) : neutral(seed, 0.225, 1.4);
+  const sunkenMix = seed.id === 'harbor' ? SHUFFLE.apricot300 : seed.mesh.cyan;
+  const surfaceSunken = light ? mix(sunkenMix, 0.12, paper) : neutral(seed, 0.145, 1.4);
   const border = light ? neutral(seed, 0.88) : neutral(seed, 0.3, 1.4);
   const borderStrong = light ? neutral(seed, 0.8) : neutral(seed, 0.4, 1.4);
   const borderInput = ensureContrast(light ? neutral(seed, 0.68) : neutral(seed, 0.5, 1.3), surface, 3);
-  const text = light ? seed.ink : SHUFFLE.cream50;
+  const text = light ? seed.ink : paper;
   let textMuted = ensureContrast(light ? neutral(seed, 0.42, 1.6) : neutral(seed, 0.78, 1.0), bgSubtle, 4.5);
   textMuted = ensureContrast(textMuted, surfaceSunken, 4.5);
   let textSubtle = ensureContrast(light ? neutral(seed, 0.5, 1.6) : neutral(seed, 0.7, 1.0), bgSubtle, 4.5);
   textSubtle = ensureContrast(textSubtle, surfaceSunken, 4.5);
-  const inverseBg = light ? seed.ink : SHUFFLE.cream50;
-  const inverseSurface = light ? shiftLightness(seed.ink, 0.07) : mix(SHUFFLE.cream50, 0.08, SHUFFLE.apricot300);
+  let textDisabled = ensureContrast(light ? neutral(seed, 0.55, 1.2) : neutral(seed, 0.62, 1.0), surface, 4.5);
+  textDisabled = [bg, bgSubtle, surfaceSubtle, surfaceSunken].reduce(
+    (color, next) => ensureContrast(color, next, 4.5),
+    textDisabled,
+  );
+  const inverseBg = light ? seed.ink : paper;
+  const inverseSurface = light
+    ? shiftLightness(seed.ink, 0.07)
+    : mix(paper, 0.08, seed.id === 'harbor' ? SHUFFLE.apricot300 : seed.mesh.cyan);
   const inverseText = light ? SHUFFLE.white : seed.ink;
   const inverseMuted = ensureContrast(
     ensureContrast(light ? neutral(seed, 0.78) : neutral(seed, 0.4, 1.4), inverseBg, 4.5),
@@ -183,26 +314,16 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
   const glowAlpha = light ? 0.26 : 0.34;
   const glowPeak = mix(glowBase, glowAlpha, bg);
   const roleSurfaces = [bgSubtle, surface, surfaceSubtle, surfaceSunken, bg];
-  // Coral Ink solid / Coral Deep hover / white label — pinned for AA (brand.json).
-  const brandSoft = roleSet(SHUFFLE.coral600, mode, roleSurfaces, seed.ink);
-  const brandTextSeed = light ? SHUFFLE.coral600 : SHUFFLE.coral500;
-  const brand: RoleSet = {
-    solid: SHUFFLE.coral600,
-    hover: SHUFFLE.coral700,
-    on: SHUFFLE.white,
-    text: ensureContrast(brandTextSeed, glowPeak, 4.5),
-    soft: brandSoft.soft,
-    softText: ensureContrast(light ? SHUFFLE.coral600 : SHUFFLE.coral500, brandSoft.soft, 4.5),
-    border: brandSoft.border,
-  };
+  const brand = buildBrand(seed, mode, roleSurfaces, glowPeak);
   const products = {
     adminremix: brand,
     assetremix: roleSet(seed.products.assetremix, mode, roleSurfaces, seed.ink),
     'chromebook-getter': roleSet(seed.products['chromebook-getter'], mode, roleSurfaces, seed.ink),
     mes: roleSet(seed.products.mes, mode, roleSurfaces, seed.ink),
   };
+  const statusSeeds = { ...STATUS_SEEDS, ...seed.status };
   const status = Object.fromEntries(
-    Object.entries(STATUS_SEEDS).map(([key, value]) => [key, roleSet(value, mode, roleSurfaces, seed.ink)]),
+    Object.entries(statusSeeds).map(([key, value]) => [key, roleSet(value, mode, roleSurfaces, seed.ink)]),
   ) as SemanticColors['status'];
 
   return {
@@ -217,6 +338,7 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
     text,
     textMuted,
     textSubtle,
+    textDisabled,
     inverseBg,
     inverseSurface,
     inverseText,
@@ -237,6 +359,23 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
     meshCoral: seed.mesh.coral,
     glass: light ? withAlpha(SHUFFLE.white, 0.78) : withAlpha(neutral(seed, 0.2, 1.4), 0.78),
     glassBorder: light ? withAlpha(SHUFFLE.white, 0.55) : withAlpha(SHUFFLE.white, 0.12),
+  };
+}
+
+export function warmSemanticColors(mode: Mode): WarmSemanticColors {
+  const base = semanticColors(WARM_PALETTE, mode);
+  const roleSurfaces = [base.bgSubtle, base.surface, base.surfaceSubtle, base.surfaceSunken, base.bg];
+  const warmAccents = Object.fromEntries(
+    WARM_ACCENTS.map((id) => {
+      const role = roleSet(WARM_ACCENT_SEEDS[id], mode, roleSurfaces, WARM_PALETTE.ink);
+      return [id, { ...role, text: ensureContrast(role.text, base.glowPeak, 4.5) }];
+    }),
+  ) as Record<WarmAccentId, RoleSet>;
+  return {
+    ...base,
+    brand: warmAccents.clay,
+    focus: warmAccents.clay.text,
+    warmAccents,
   };
 }
 
@@ -292,6 +431,8 @@ export const motion = {
 export const fonts = {
   sans: "'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   display: "'Bricolage Grotesque', 'Inter', ui-sans-serif, system-ui, sans-serif",
+  /** Optional heading pairing — apps may point `--ar-font-display` at this. Inter stays default. */
+  serif: "'Literata', 'Source Serif 4', Georgia, 'Times New Roman', serif",
   mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
 } as const;
 
@@ -347,6 +488,7 @@ function colorVars(colors: SemanticColors, mode: Mode): string[] {
     `--ar-text: ${colors.text};`,
     `--ar-text-muted: ${colors.textMuted};`,
     `--ar-text-subtle: ${colors.textSubtle};`,
+    `--ar-text-disabled: ${colors.textDisabled};`,
     `--ar-inverse-bg: ${colors.inverseBg};`,
     `--ar-inverse-surface: ${colors.inverseSurface};`,
     `--ar-inverse-text: ${colors.inverseText};`,
@@ -384,6 +526,7 @@ export function renderTokensCss(): string {
   const scale = [
     `--ar-font-sans: ${fonts.sans};`,
     `--ar-font-display: ${fonts.display};`,
+    `--ar-font-serif: ${fonts.serif};`,
     `--ar-font-mono: ${fonts.mono};`,
     ...Object.entries(typeScale).flatMap(([key, [size, lineHeight]]) => [
       `--ar-text-${key}: ${size};`,
@@ -432,56 +575,136 @@ export function renderTokensCss(): string {
       ),
     );
   }
+
+  // Opt-in warm paper. Higher-specificity selectors beat Harbor theme/accent rules.
+  const warmLight = warmSemanticColors('light');
+  const warmDark = warmSemanticColors('dark');
+  const warmColorLines = (colors: WarmSemanticColors, mode: Mode) => [
+    ...colorVars(colors, mode),
+    ...WARM_ACCENTS.flatMap((id) => roleVars(`--ar-warm-${id}`, colors.warmAccents[id])),
+  ];
+  parts.push(
+    block(
+      "[data-palette='warm'],\n[data-palette='warm'][data-theme='light']",
+      warmColorLines(warmLight, 'light'),
+    ),
+  );
+  parts.push(block("[data-palette='warm'][data-theme='dark']", warmColorLines(warmDark, 'dark')));
+
+  const warmLiterals = (mode: Mode, role: RoleSet) =>
+    roleValues(role).map((value, i) => `--ar-accent-${mode}${suffixes[i]}: ${value};`);
+  // Default warm accent is clay when palette=warm without data-accent (or with clay).
+  parts.push(
+    block(`[data-palette='warm']:not([data-accent]),\n[data-palette='warm'][data-accent='clay']`, [
+      ...warmLiterals('light', warmLight.warmAccents.clay),
+      ...warmLiterals('dark', warmDark.warmAccents.clay),
+    ]),
+  );
+  for (const id of WARM_ACCENTS) {
+    if (id === 'clay') continue;
+    parts.push(
+      block(`[data-palette='warm'][data-accent='${id}']`, [
+        ...warmLiterals('light', warmLight.warmAccents[id]),
+        ...warmLiterals('dark', warmDark.warmAccents[id]),
+      ]),
+    );
+  }
+  parts.push(block("[data-palette='warm'],\n[data-palette='warm'][data-theme='light']", pick('light')));
+  parts.push(block("[data-palette='warm'][data-theme='dark']", pick('dark')));
+  // Remap after pick so warm accents beat Harbor product [data-accent] rules (same specificity needs palette).
+  for (const id of WARM_ACCENTS) {
+    parts.push(
+      block(
+        `[data-palette='warm'][data-accent='${id}']`,
+        suffixes.map((suffix) => `--ar-accent${suffix}: var(--ar-warm-${id}${suffix});`),
+      ),
+    );
+  }
+  parts.push(
+    block(
+      `[data-palette='warm']:not([data-accent])`,
+      suffixes.map((suffix) => `--ar-accent${suffix}: var(--ar-warm-clay${suffix});`),
+    ),
+  );
+
   return parts.join('\n');
 }
 
 export interface ContrastCheck {
+  palette: PaletteId;
   mode: Mode;
   pair: string;
   ratio: number;
   min: number;
 }
 
+function pushContrastChecks(
+  checks: ContrastCheck[],
+  palette: PaletteId,
+  mode: Mode,
+  c: SemanticColors,
+  extraRoles: [string, RoleSet][] = [],
+): void {
+  const add = (pair: string, fg: string, bg: string, min = 4.5) =>
+    checks.push({ palette, mode, pair, ratio: contrastRatio(fg, bg), min });
+  for (const [name, bg] of Object.entries({
+    bg: c.bg,
+    bgSubtle: c.bgSubtle,
+    surface: c.surface,
+    surfaceSubtle: c.surfaceSubtle,
+    surfaceSunken: c.surfaceSunken,
+  })) {
+    add(`text on ${name}`, c.text, bg);
+    add(`textMuted on ${name}`, c.textMuted, bg);
+    add(`textSubtle on ${name}`, c.textSubtle, bg);
+    add(`textDisabled on ${name}`, c.textDisabled, bg);
+    add(`focus on ${name}`, c.focus, bg, 3);
+    add(`brand.text (link) on ${name}`, c.brand.text, bg);
+  }
+  add('borderInput on surface', c.borderInput, c.surface, 3);
+  add('text on hero glow', c.text, c.glowPeak);
+  add('textMuted on hero glow', c.textMuted, c.glowPeak);
+  add('brand.text on hero glow', c.brand.text, c.glowPeak);
+  add('inverseText on inverseBg', c.inverseText, c.inverseBg);
+  add('inverseMuted on inverseBg', c.inverseMuted, c.inverseBg);
+  add('inverseMuted on inverseSurface', c.inverseMuted, c.inverseSurface);
+  const roles: [string, RoleSet][] = [
+    ['brand', c.brand],
+    ...extraRoles,
+    ...Object.entries(c.status),
+  ];
+  for (const [name, role] of roles) {
+    add(`${name}.on on ${name}.solid`, role.on, role.solid);
+    add(`${name}.on on ${name}.hover`, role.on, role.hover);
+    add(`${name}.text on surface`, role.text, c.surface);
+    add(`${name}.text on bg`, role.text, c.bg);
+    add(`${name}.text on bgSubtle`, role.text, c.bgSubtle);
+    add(`${name}.text on surfaceSubtle`, role.text, c.surfaceSubtle);
+    add(`${name}.text on surfaceSunken`, role.text, c.surfaceSunken);
+    add(`${name}.softText on ${name}.soft`, role.softText, role.soft);
+  }
+}
+
 /** Every foreground and background pairing the components use, with its WCAG AA minimum. */
 export function contrastChecks(): ContrastCheck[] {
   const checks: ContrastCheck[] = [];
   for (const mode of ['light', 'dark'] as Mode[]) {
-    const c = semanticColors(PALETTE, mode);
-    const add = (pair: string, fg: string, bg: string, min = 4.5) =>
-      checks.push({ mode, pair, ratio: contrastRatio(fg, bg), min });
-    for (const [name, bg] of Object.entries({
-      bg: c.bg,
-      bgSubtle: c.bgSubtle,
-      surface: c.surface,
-      surfaceSubtle: c.surfaceSubtle,
-      surfaceSunken: c.surfaceSunken,
-    })) {
-      add(`text on ${name}`, c.text, bg);
-      add(`textMuted on ${name}`, c.textMuted, bg);
-      add(`textSubtle on ${name}`, c.textSubtle, bg);
-      add(`focus on ${name}`, c.focus, bg, 3);
-    }
-    add('borderInput on surface', c.borderInput, c.surface, 3);
-    add('text on hero glow', c.text, c.glowPeak);
-    add('textMuted on hero glow', c.textMuted, c.glowPeak);
-    add('brand.text on hero glow', c.brand.text, c.glowPeak);
-    add('inverseText on inverseBg', c.inverseText, c.inverseBg);
-    add('inverseMuted on inverseBg', c.inverseMuted, c.inverseBg);
-    add('inverseMuted on inverseSurface', c.inverseMuted, c.inverseSurface);
-    const roles: [string, RoleSet][] = [
-      ['brand', c.brand],
-      ...ACCENTS.map((id) => [id, c.products[id]] as [string, RoleSet]),
-      ...Object.entries(c.status),
-    ];
-    for (const [name, role] of roles) {
-      add(`${name}.on on ${name}.solid`, role.on, role.solid);
-      add(`${name}.on on ${name}.hover`, role.on, role.hover);
-      add(`${name}.text on surface`, role.text, c.surface);
-      add(`${name}.text on bgSubtle`, role.text, c.bgSubtle);
-      add(`${name}.text on surfaceSubtle`, role.text, c.surfaceSubtle);
-      add(`${name}.text on surfaceSunken`, role.text, c.surfaceSunken);
-      add(`${name}.softText on ${name}.soft`, role.softText, role.soft);
-    }
+    const harbor = semanticColors(PALETTE, mode);
+    pushContrastChecks(
+      checks,
+      'harbor',
+      mode,
+      harbor,
+      ACCENTS.map((id) => [id, harbor.products[id]] as [string, RoleSet]),
+    );
+    const warm = warmSemanticColors(mode);
+    pushContrastChecks(
+      checks,
+      'warm',
+      mode,
+      warm,
+      WARM_ACCENTS.map((id) => [id, warm.warmAccents[id]] as [string, RoleSet]),
+    );
   }
   return checks;
 }

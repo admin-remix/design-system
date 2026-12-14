@@ -866,6 +866,21 @@ body.ar-nav-locked {
   background: var(--ar-surface-sunken);
 }
 
+.ar-btn--danger {
+  background: var(--ar-danger);
+  color: var(--ar-danger-on);
+  border-color: transparent;
+  box-shadow:
+    var(--ar-shadow-sm),
+    0 0 0 1px color-mix(in oklab, var(--ar-danger) 40%, transparent);
+}
+
+.ar-btn--danger:hover:not(:disabled) {
+  background: var(--ar-danger-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--ar-shadow-md);
+}
+
 .ar-btn__icon {
   display: inline-flex;
   width: 16px;
@@ -957,7 +972,7 @@ body.ar-nav-locked {
 .ar-select select:disabled {
   cursor: not-allowed;
   background: var(--ar-surface-sunken);
-  color: var(--ar-text-muted);
+  color: var(--ar-text-disabled);
 }
 
 .ar-select {
