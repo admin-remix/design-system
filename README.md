@@ -122,6 +122,8 @@ Heavy jobs may use `CI_RUNNER_LARGE` (default `blacksmith-4vcpu-ubuntu-2404`). P
 
 Blacksmith transparent cache covers `actions/setup-node` and `actions/cache` on Blacksmith runners, so those stay on the upstream actions.
 
+Docs-only PRs (markdown under the repo root, `docs/`, `.agents/`, `.cursor/`) skip the heavy `test` job. The always-running `ci` job still reports success so branch protection does not hang. Prefer requiring the `ci` check rather than `test`.
+
 ## Release
 
 1. Bump `version` in `package.json`.

@@ -6,23 +6,71 @@ on:
     tags: ['v*']
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
-  test:
+  changes:
     runs-on: ${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 5
+    outputs:
+      heavy: ${{ steps.filter.outputs.heavy }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            heavy:
+              - '**'
+              - '!**/*.md'
+              - '!docs/**'
+              - '!.agents/**'
+              - '!.cursor/**'
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
+    runs-on: ${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            showcase/package-lock.json
+      - run: npm ci --no-audit --no-fund
       - name: tokens.css is generated from src/tokens.ts
         run: npm run tokens && git diff --exit-code styles/tokens.css
       - run: npm run lint
       - run: npm test
       - name: Showcase build
-        run: npm install --no-audit --no-fund --prefix showcase && npm run build --prefix showcase
+        run: npm ci --no-audit --no-fund --prefix showcase && npm run build --prefix showcase
       - name: Tag matches package.json version
         if: startsWith(github.ref, 'refs/tags/v')
         run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
       - name: Installed files
         run: npm pack --dry-run
+
+  ci:
+    needs: [changes, test]
+    if: always() && !cancelled()
+    runs-on: ${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 5
+    steps:
+      - name: Require test when the change is heavy
+        run: |
+          set -euo pipefail
+          if [ "${{ needs.changes.result }}" != "success" ]; then
+            echo "changes job failed"
+            exit 1
+          fi
+          if [ "${{ needs.changes.outputs.heavy }}" = "true" ] && [ "${{ needs.test.result }}" != "success" ]; then
+            echo "test job required for heavy changes; result=${{ needs.test.result }}"
+            exit 1
+          fi
+          echo "CI gate passed (heavy=${{ needs.changes.outputs.heavy }}, test=${{ needs.test.result }})"
