@@ -507,10 +507,13 @@ function DataTable({
           children: row.getVisibleCells().map((cell) => {
             const meta = cell.column.columnDef.meta;
             const isUtility = cell.column.id === SELECT_COL_ID || cell.column.id === EXPAND_COL_ID;
+            const raw = cell.getValue();
+            const tip = !isUtility && (typeof raw === "string" || typeof raw === "number") ? String(raw) : void 0;
             return /* @__PURE__ */ jsx4(
               "td",
               {
                 "data-align": meta?.align,
+                title: tip,
                 className: cn(
                   "ar-r-table__cell",
                   isUtility && "ar-r-table__cell--utility",

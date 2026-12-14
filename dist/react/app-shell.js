@@ -1,6 +1,9 @@
 'use client';
 "use client";
 import {
+  CommandTrigger
+} from "./chunk-XEGXDVH6.js";
+import {
   Sheet,
   SheetBackdrop,
   SheetContent,
@@ -27,6 +30,8 @@ function AppShell({
   headerLeft,
   headerRight,
   sidebarFooter,
+  onOpenCommandPalette,
+  commandPaletteLabel = "Search\u2026",
   defaultCollapsed = false,
   collapsible = true,
   children,
@@ -132,7 +137,15 @@ function AppShell({
                   children: /* @__PURE__ */ jsx(MenuIcon, { width: 18, height: 18 })
                 }
               ),
-              headerLeft
+              headerLeft,
+              onOpenCommandPalette ? /* @__PURE__ */ jsx(
+                CommandTrigger,
+                {
+                  label: commandPaletteLabel,
+                  onClick: onOpenCommandPalette,
+                  "aria-label": "Open command palette"
+                }
+              ) : null
             ] }),
             headerRight ? /* @__PURE__ */ jsx("div", { className: "ar-r-shell__topbar-right", children: headerRight }) : null
           ] }),

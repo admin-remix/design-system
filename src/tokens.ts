@@ -173,15 +173,17 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
   const light = mode === 'light';
   const bg = light ? SHUFFLE.cream50 : SHUFFLE.night900;
   const bgSubtle = light ? mix(SHUFFLE.cream50, 0.55, SHUFFLE.white) : neutral(seed, 0.18, 1.4);
-  const bgApp = light ? '#f6f7f9' : '#120e22';
+  // App chrome defaults toward Linear/Attio neutrals (near-white canvas, zinc hairlines).
+  // Marketing Shuffle cream remains on `--ar-bg` for brand surfaces.
+  const bgApp = light ? '#fafafa' : '#120e22';
   const surface = light ? SHUFFLE.white : neutral(seed, 0.2, 1.4);
-  const surfaceSubtle = light ? mix(SHUFFLE.cream50, 0.35, SHUFFLE.white) : neutral(seed, 0.225, 1.4);
-  const surfaceMuted = light ? '#f2f4f7' : neutral(seed, 0.24, 1.3);
-  const surfaceSunken = light ? mix(SHUFFLE.apricot300, 0.12, SHUFFLE.cream50) : neutral(seed, 0.145, 1.4);
-  const border = light ? neutral(seed, 0.88) : neutral(seed, 0.3, 1.4);
-  const borderSubtle = light ? '#edf0f5' : neutral(seed, 0.25, 1.2);
-  const borderStrong = light ? neutral(seed, 0.8) : neutral(seed, 0.4, 1.4);
-  const borderInput = ensureContrast(light ? neutral(seed, 0.68) : neutral(seed, 0.5, 1.3), surface, 3);
+  const surfaceSubtle = light ? '#f4f4f5' : neutral(seed, 0.225, 1.4);
+  const surfaceMuted = light ? '#f4f4f5' : neutral(seed, 0.24, 1.3);
+  const surfaceSunken = light ? '#f4f4f5' : neutral(seed, 0.145, 1.4);
+  const border = light ? '#e4e4e7' : neutral(seed, 0.3, 1.4);
+  const borderSubtle = light ? '#f4f4f5' : neutral(seed, 0.25, 1.2);
+  const borderStrong = light ? '#d4d4d8' : neutral(seed, 0.4, 1.4);
+  const borderInput = ensureContrast(light ? '#d4d4d8' : neutral(seed, 0.5, 1.3), surface, 3);
   const text = light ? seed.ink : SHUFFLE.cream50;
   let textMuted = ensureContrast(light ? neutral(seed, 0.42, 1.6) : neutral(seed, 0.78, 1.0), bgSubtle, 4.5);
   textMuted = ensureContrast(textMuted, surfaceSunken, 4.5);
@@ -298,22 +300,26 @@ export const space = {
   32: '8rem',
 } as const;
 
+/** 6–8px product radius scale (Linear / Attio / shadcn-adjacent). */
 export const radius = {
   xs: '4px',
-  sm: '8px',
-  md: '10px',
-  lg: '14px',
-  xl: '18px',
-  '2xl': '24px',
+  sm: '6px',
+  md: '8px',
+  lg: '10px',
+  xl: '12px',
+  '2xl': '16px',
   full: '9999px',
 } as const;
 
+/** Product UI motion: 150ms ease for interactive chrome. */
 export const motion = {
-  duration: { fast: '140ms', base: '220ms', slow: '380ms', drift: '18s' },
+  duration: { fast: '150ms', base: '150ms', slow: '250ms', drift: '18s' },
   ease: {
     out: 'cubic-bezier(0.16, 1, 0.3, 1)',
     inOut: 'cubic-bezier(0.65, 0, 0.35, 1)',
     spring: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    /** Alias used by app chrome transitions. */
+    ease: 'ease',
   },
 } as const;
 
@@ -336,13 +342,14 @@ function roleVars(prefix: string, role: RoleSet): string[] {
 }
 
 function layeredShadow(color: string, mode: Mode): Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', string> {
-  const a = (n: number) => withAlpha(color, mode === 'light' ? n : n * 1.6);
+  // Minimal elevation — hairline borders carry hierarchy more than shadows.
+  const a = (n: number) => withAlpha(color, mode === 'light' ? n : n * 1.5);
   return {
-    xs: `0 1px 1px ${a(0.04)}, 0 1px 2px ${a(0.04)}`,
-    sm: `0 1px 2px ${a(0.05)}, 0 4px 12px ${a(0.06)}`,
-    md: `0 2px 4px ${a(0.04)}, 0 8px 24px ${a(0.08)}, 0 16px 40px ${a(0.06)}`,
-    lg: `0 4px 8px ${a(0.05)}, 0 16px 40px ${a(0.1)}, 0 32px 64px ${a(0.08)}`,
-    xl: `0 8px 16px ${a(0.06)}, 0 24px 48px ${a(0.12)}, 0 48px 80px ${a(0.1)}`,
+    xs: `0 1px 2px ${a(0.04)}`,
+    sm: `0 1px 2px ${a(0.05)}`,
+    md: `0 2px 8px ${a(0.06)}`,
+    lg: `0 4px 16px ${a(0.08)}`,
+    xl: `0 8px 24px ${a(0.1)}`,
   };
 }
 
@@ -431,13 +438,14 @@ export function renderTokensCss(): string {
     `--ar-ease-out: ${motion.ease.out};`,
     `--ar-ease-in-out: ${motion.ease.inOut};`,
     `--ar-ease-spring: ${motion.ease.spring};`,
+    `--ar-ease: ${motion.ease.ease};`,
     `--ar-container: 1160px;`,
     `--ar-container-narrow: 720px;`,
     `--ar-gutter: 1.5rem;`,
-    `--ar-header-height: 64px;`,
+    `--ar-header-height: 52px;`,
     `--ar-sidebar-width: 240px;`,
-    `--ar-sidebar-collapsed: 64px;`,
-    `--ar-topbar-height: 56px;`,
+    `--ar-sidebar-collapsed: 56px;`,
+    `--ar-topbar-height: 52px;`,
     `--ar-drawer-max-width: 420px;`,
   ];
   const parts = [

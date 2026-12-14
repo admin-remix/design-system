@@ -37,11 +37,11 @@ import { SchemaForm } from '@adminremix/design-system/react/schema-form';
 
 ### Server Components (no `'use client'`)
 
-`badge`, `card`, `skeleton`, `empty-state`, `error-state`, `page-header`, `breadcrumbs`, `cn`
+`badge`, `card`, `kbd`, `truncated`, `skeleton`, `empty-state`, `error-state`, `page-header`, `breadcrumbs`, `cn`
 
 ### Client Components (`'use client'` only where needed)
 
-`button`, `input`, `textarea`, `field`, `select`, `combobox`, `checkbox`, `switch`, `radio-group`, `date-picker`, `dialog`, `confirm-dialog`, `sheet`, `popover`, `tooltip`, `dropdown-menu`, `tabs`, `avatar`, `toast`, `toolbar`, `pagination`, `app-shell`, `data-table`, `schema-form`
+`button`, `input`, `textarea`, `field`, `select`, `combobox`, `checkbox`, `switch`, `radio-group`, `date-picker`, `dialog`, `confirm-dialog`, `sheet`, `popover`, `tooltip`, `dropdown-menu`, `tabs`, `avatar`, `toast`, `toolbar`, `pagination`, `app-shell`, `command-trigger`, `data-table`, `schema-form`
 
 Heavy deps stay isolated:
 

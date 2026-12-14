@@ -473,10 +473,16 @@ export function DataTable<TData>({
           {row.getVisibleCells().map((cell) => {
             const meta = cell.column.columnDef.meta as HarborColumnMeta | undefined;
             const isUtility = cell.column.id === SELECT_COL_ID || cell.column.id === EXPAND_COL_ID;
+            const raw = cell.getValue();
+            const tip =
+              !isUtility && (typeof raw === 'string' || typeof raw === 'number')
+                ? String(raw)
+                : undefined;
             return (
               <td
                 key={cell.id}
                 data-align={meta?.align}
+                title={tip}
                 className={cn(
                   'ar-r-table__cell',
                   isUtility && 'ar-r-table__cell--utility',

@@ -171,6 +171,14 @@
       "types": "./dist/react/card.d.ts",
       "import": "./dist/react/card.js"
     },
+    "./react/kbd": {
+      "types": "./dist/react/kbd.d.ts",
+      "import": "./dist/react/kbd.js"
+    },
+    "./react/truncated": {
+      "types": "./dist/react/truncated.d.ts",
+      "import": "./dist/react/truncated.js"
+    },
     "./react/skeleton": {
       "types": "./dist/react/skeleton.d.ts",
       "import": "./dist/react/skeleton.js"
@@ -206,6 +214,10 @@
     "./react/app-shell": {
       "types": "./dist/react/app-shell.d.ts",
       "import": "./dist/react/app-shell.js"
+    },
+    "./react/command-trigger": {
+      "types": "./dist/react/command-trigger.d.ts",
+      "import": "./dist/react/command-trigger.js"
     },
     "./react/data-table": {
       "types": "./dist/react/data-table.d.ts",

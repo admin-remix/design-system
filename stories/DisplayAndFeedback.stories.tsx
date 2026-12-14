@@ -12,9 +12,11 @@ import {
 } from '../react/components/card';
 import { EmptyState } from '../react/components/empty-state';
 import { ErrorState } from '../react/components/error-state';
+import { Kbd } from '../react/components/kbd';
 import { SkeletonTable, SkeletonText } from '../react/components/skeleton';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '../react/components/tabs';
 import { ToastProvider, useToast } from '../react/components/toast';
+import { Truncated } from '../react/components/truncated';
 
 const meta: Meta = {
   title: 'Primitives/Display & Feedback',
@@ -94,6 +96,15 @@ export const BadgesAvatarsCardsAndTabs: Story = {
           <StatusPill variant="success">Synced</StatusPill>
           <StatusPill variant="warning">Renewal due</StatusPill>
           <StatusPill variant="danger">Revoked</StatusPill>
+          <span style={{ display: 'inline-flex', gap: '0.25rem', alignItems: 'center', fontSize: '0.8125rem' }}>
+            Open palette <Kbd>⌘</Kbd>
+            <Kbd>K</Kbd>
+          </span>
+          <div style={{ width: 140 }}>
+            <Truncated tip="Adobe Creative Cloud Enterprise — Marketing">
+              Adobe Creative Cloud Enterprise — Marketing
+            </Truncated>
+          </div>
         </div>
 
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>

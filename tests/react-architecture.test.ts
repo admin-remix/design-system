@@ -13,6 +13,8 @@ const RSC_ENTRIES = [
   'cn',
   'badge',
   'card',
+  'kbd',
+  'truncated',
   'skeleton',
   'empty-state',
   'error-state',
@@ -43,6 +45,7 @@ const CLIENT_ENTRIES = [
   'toolbar',
   'pagination',
   'app-shell',
+  'command-trigger',
   'data-table',
   'schema-form',
 ] as const;

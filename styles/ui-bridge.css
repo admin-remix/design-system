@@ -23,9 +23,40 @@
   --ui-font-mono: var(--ar-font-mono);
 }
 
-/* Product app surface: violet/indigo primary action family; red reserved strictly for destructive. */
+/* Product app surface: Linear / Attio / Vercel-adjacent neutrals.
+   Violet primary; red reserved strictly for destructive. Inter for all UI chrome. */
 [data-surface='app'],
 .ar-app {
+  --ar-bg: #fafafa;
+  --ar-bg-subtle: #f4f4f5;
+  --ar-bg-app: #fafafa;
+  --ar-surface: #ffffff;
+  --ar-surface-subtle: #fafafa;
+  --ar-surface-muted: #f4f4f5;
+  --ar-surface-sunken: #f4f4f5;
+  --ar-border: #e4e4e7;
+  --ar-border-subtle: #f4f4f5;
+  --ar-border-strong: #d4d4d8;
+  --ar-border-input: #d4d4d8;
+  --ar-text: #18181b;
+  --ar-text-muted: #52525b;
+  --ar-text-subtle: #71717a;
+  --ar-radius-xs: 4px;
+  --ar-radius-sm: 6px;
+  --ar-radius-md: 8px;
+  --ar-radius-lg: 10px;
+  --ar-shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --ar-shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --ar-shadow-md: 0 2px 8px rgba(24, 24, 27, 0.06);
+  --ar-duration-fast: 150ms;
+  --ar-duration-base: 150ms;
+  --ar-ease: ease;
+  --ar-ease-out: ease;
+  --ar-font-display: var(--ar-font-sans);
+  --ar-sidebar-width: 240px;
+  --ar-sidebar-collapsed: 56px;
+  --ar-topbar-height: 52px;
+
   --ui-background: var(--ar-surface);
   --ui-foreground: var(--ar-text);
   --ui-muted: var(--ar-surface-muted);
@@ -41,4 +72,28 @@
   --ui-destructive-foreground: var(--ar-danger-on);
   --ui-ring: var(--ar-app-focus);
   --ui-ring-border: var(--ar-app-focus);
+  --ui-radius: var(--ar-radius-md);
+  --ui-shadow: var(--ar-shadow-sm);
+}
+
+[data-theme='dark'][data-surface='app'],
+[data-theme='dark'] .ar-app,
+[data-surface='app'][data-theme='dark'] {
+  --ar-bg: #09090b;
+  --ar-bg-subtle: #18181b;
+  --ar-bg-app: #09090b;
+  --ar-surface: #09090b;
+  --ar-surface-subtle: #18181b;
+  --ar-surface-muted: #18181b;
+  --ar-surface-sunken: #27272a;
+  --ar-border: #27272a;
+  --ar-border-subtle: #18181b;
+  --ar-border-strong: #3f3f46;
+  --ar-border-input: #3f3f46;
+  --ar-text: #fafafa;
+  --ar-text-muted: #a1a1aa;
+  --ar-text-subtle: #71717a;
+  --ar-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --ar-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ar-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.45);
 }

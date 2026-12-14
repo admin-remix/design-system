@@ -31,6 +31,10 @@ export const FullAppShell: Story = {
     return (
       <AppShell
         brand={<span>AssetRemix</span>}
+        onOpenCommandPalette={() => {
+          window.alert('Command palette (⌘K)');
+        }}
+        commandPaletteLabel="Search assets…"
         navigation={[
           {
             id: 'inventory',

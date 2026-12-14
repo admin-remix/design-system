@@ -40,7 +40,7 @@ Static marketing pieces are **CSS classes** under the `ar-` prefix, with optiona
 
 - **ESM only** under `dist/react/*.js` with matching `.d.ts`.
 - **Per-component subpath exports** — import `@adminremix/design-system/react/button`, never a monolith barrel.
-- **RSC-safe** entries omit `'use client'` (`badge`, `card`, `skeleton`, `empty-state`, `error-state`, `page-header`, `breadcrumbs`, `cn`).
+- **RSC-safe** entries omit `'use client'` (`badge`, `card`, `kbd`, `truncated`, `skeleton`, `empty-state`, `error-state`, `page-header`, `breadcrumbs`, `cn`).
 - **Client** entries stamp `'use client'` only where interactivity requires it.
 - Heavy deps stay behind `date-picker`, `data-table`, and `schema-form`.
 - Bundle budgets: `.size-limit.json` (CI `npm run size`).

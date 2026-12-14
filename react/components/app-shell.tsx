@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { MenuIcon, PanelLeftIcon, XIcon } from '../lib/icons';
+import { CommandTrigger } from './command-trigger';
 import { Sheet, SheetBackdrop, SheetContent, SheetTitle } from './sheet';
 
 const AppShellContext = createContext(false);
@@ -31,6 +32,9 @@ export interface AppShellProps {
   headerLeft?: ReactNode;
   headerRight?: ReactNode;
   sidebarFooter?: ReactNode;
+  /** Optional Cmd-K command palette opener shown in the topbar. */
+  onOpenCommandPalette?: () => void;
+  commandPaletteLabel?: string;
   defaultCollapsed?: boolean;
   collapsible?: boolean;
   children: ReactNode;
@@ -51,6 +55,8 @@ export function AppShell({
   headerLeft,
   headerRight,
   sidebarFooter,
+  onOpenCommandPalette,
+  commandPaletteLabel = 'Search…',
   defaultCollapsed = false,
   collapsible = true,
   children,
@@ -184,6 +190,13 @@ export function AppShell({
                 <MenuIcon width={18} height={18} />
               </button>
               {headerLeft}
+              {onOpenCommandPalette ? (
+                <CommandTrigger
+                  label={commandPaletteLabel}
+                  onClick={onOpenCommandPalette}
+                  aria-label="Open command palette"
+                />
+              ) : null}
             </div>
             {headerRight ? <div className="ar-r-shell__topbar-right">{headerRight}</div> : null}
           </header>

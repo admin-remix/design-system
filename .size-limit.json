@@ -30,6 +30,18 @@
     "limit": "0.6 kB"
   },
   {
+    "name": "RSC: Kbd",
+    "path": "dist/react/kbd.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "0.4 kB"
+  },
+  {
+    "name": "RSC: Truncated",
+    "path": "dist/react/truncated.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "0.5 kB"
+  },
+  {
     "name": "RSC: Skeleton",
     "path": "dist/react/skeleton.js",
     "ignore": ["react", "react-dom"],
@@ -189,7 +201,13 @@
     "name": "Client: AppShell",
     "path": "dist/react/app-shell.js",
     "ignore": ["react", "react-dom"],
-    "limit": "45 kB"
+    "limit": "48 kB"
+  },
+  {
+    "name": "Client: CommandTrigger",
+    "path": "dist/react/command-trigger.js",
+    "ignore": ["react", "react-dom"],
+    "limit": "4 kB"
   },
   {
     "name": "Heavy: DataTable (TanStack Table + Virtual)",
@@ -213,7 +231,7 @@
     "name": "CSS: styles/react.css",
     "path": "styles/react.css",
     "rolldown": false,
-    "limit": "9 kB"
+    "limit": "10 kB"
   },
   {
     "name": "CSS: styles/vue-bridge.css",

@@ -23,6 +23,9 @@ interface AppShellProps {
     headerLeft?: ReactNode;
     headerRight?: ReactNode;
     sidebarFooter?: ReactNode;
+    /** Optional Cmd-K command palette opener shown in the topbar. */
+    onOpenCommandPalette?: () => void;
+    commandPaletteLabel?: string;
     defaultCollapsed?: boolean;
     collapsible?: boolean;
     children: ReactNode;
@@ -34,7 +37,7 @@ interface AppShellProps {
  * (a collapsible left sidebar on desktop and a compact drawer on narrow viewports)
  * — never two simultaneous menus.
  */
-declare function AppShell({ brand, brandCompact, navigation, renderNavLink, headerLeft, headerRight, sidebarFooter, defaultCollapsed, collapsible, children, className, }: AppShellProps): react.JSX.Element;
+declare function AppShell({ brand, brandCompact, navigation, renderNavLink, headerLeft, headerRight, sidebarFooter, onOpenCommandPalette, commandPaletteLabel, defaultCollapsed, collapsible, children, className, }: AppShellProps): react.JSX.Element;
 
 export { AppShell };
 export type { AppShellNavItem, AppShellNavSection, AppShellProps };
