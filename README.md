@@ -111,6 +111,17 @@ npm test
 npm run showcase:dev
 ```
 
+## CI runners
+
+GitHub Actions jobs use the org variable `CI_RUNNER`.
+
+- Unset (default): Blacksmith (`blacksmith-2vcpu-ubuntu-2404`).
+- Set to `ubuntu-latest` (or another GitHub-hosted label): GitHub-hosted runners.
+
+Heavy jobs may use `CI_RUNNER_LARGE` (default `blacksmith-4vcpu-ubuntu-2404`). Prefer the 2-vCPU default when the job fits, because larger runners spend free minutes faster.
+
+Blacksmith transparent cache covers `actions/setup-node` and `actions/cache` on Blacksmith runners, so those stay on the upstream actions.
+
 ## Release
 
 1. Bump `version` in `package.json`.
