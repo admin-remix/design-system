@@ -2,7 +2,7 @@
 
 Harbor is AdminRemix’s shared look: the **Shuffle** brand (Night Vinyl ink, Coral Ink actions, Ultraviolet–Apricot–Coral mesh), Bricolage Grotesque + Inter, and product accents with light/dark mode. This package is the **only** place apps should import for UI. Under the hood, Harbor styles sit on [UI SDK](https://ui-sdk.dev/docs) behaviors (keyboard, focus, ARIA, agent actions). **Do not import `@ui-sdk/*` from an app or site** — change UI SDK or Harbor here once, and every consumer picks it up.
 
-**Warm paper (opt-in, not default):** set `data-palette="warm"` with `data-accent="clay" | "ink" | "sage"` (or `?palette=warm&accent=clay`). Same ivory neutrals for all three accents; red stays on destructive only. Optional heading serif lives at `--ar-font-serif` (Literata / Source Serif 4); Inter remains the default body and display stack unless an app re-points `--ar-font-display`. Preview lab: `/warm`.
+**Warm paper (opt-in, not default):** set `data-palette="warm"` on `<html>` (or `?palette=warm`). Default accent is **ink** (charcoal); optional `data-accent="clay" | "sage"`. Same ivory neutrals for all three accents; red stays on destructive only. Optional heading serif lives at `--ar-font-serif` (Literata / Source Serif 4); Inter remains the default body and display stack unless an app re-points `--ar-font-display`. Preview lab: `/warm`.
 
 Brand kit (logo, favicons, OFL fonts): see [`docs/BRAND.md`](docs/BRAND.md).
 

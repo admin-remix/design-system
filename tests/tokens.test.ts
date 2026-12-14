@@ -70,18 +70,23 @@ describe('design tokens', () => {
     expect(resolvePalette(new URLSearchParams())).toBe('harbor');
     expect(resolvePalette(new URLSearchParams('palette=warm'))).toBe('warm');
     expect(resolvePalette(new URLSearchParams('palette=signal'))).toBe('harbor');
-    expect(resolveWarmAccent(new URLSearchParams())).toBe('clay');
+    expect(resolveWarmAccent(new URLSearchParams())).toBe('ink');
     expect(resolveWarmAccent(new URLSearchParams('accent=sage'))).toBe('sage');
-    expect(resolveWarmAccent(new URLSearchParams('accent=violet'))).toBe('clay');
+    expect(resolveWarmAccent(new URLSearchParams('accent=violet'))).toBe('ink');
   });
 
-  it('builds warm accents from the shared paper neutrals', () => {
+  it('builds warm accents from the shared paper neutrals with ink as default brand', () => {
     const light = warmSemanticColors('light');
+    const dark = warmSemanticColors('dark');
     expect(light.bg).toBe(WARM.paper);
     expect(light.text).toBe(WARM.ink);
+    expect(light.brand.solid).toBe(light.warmAccents.ink.solid);
     expect(light.warmAccents.clay.solid).toBe(WARM.clay);
     expect(light.warmAccents.ink.solid).toBe(WARM.charcoal);
     expect(light.warmAccents.sage.solid).toBe(WARM.sage);
+    // Primary charcoal must stay distinct from destructive red in both modes.
+    expect(light.warmAccents.ink.solid.toLowerCase()).not.toBe(light.status.danger.solid.toLowerCase());
+    expect(dark.warmAccents.ink.solid.toLowerCase()).not.toBe(dark.status.danger.solid.toLowerCase());
     expect(light.status.danger.solid.toLowerCase()).not.toBe(light.brand.solid.toLowerCase());
   });
 

@@ -36,7 +36,7 @@ export function resolvePalette(params: URLSearchParams): PaletteId {
   return isPalette(palette) ? palette : DEFAULT_PALETTE;
 }
 
-/** `?accent=clay|ink|sage` under warm. Clay is the default warm accent. */
+/** `?accent=clay|ink|sage` under warm. Ink is the default warm accent. */
 export function resolveWarmAccent(params: URLSearchParams): WarmAccentId {
   const accent = params.get('accent');
   return isWarmAccent(accent) ? accent : DEFAULT_WARM_ACCENT;

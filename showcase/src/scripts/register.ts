@@ -22,7 +22,7 @@ function themeHrefFor(nextMode: 'light' | 'dark'): string {
   else next.delete('theme');
   if (document.documentElement.dataset.palette === 'warm') {
     next.set('palette', 'warm');
-    next.set('accent', document.documentElement.dataset.accent || 'clay');
+    next.set('accent', document.documentElement.dataset.accent || 'ink');
   }
   const query = next.toString();
   return query ? `${location.pathname}?${query}` : location.pathname;

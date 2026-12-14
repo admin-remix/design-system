@@ -43,7 +43,7 @@ const headerLinks = nav.links.map((link) => ({ href: link.href, label: link.labe
           root.setAttribute('data-palette', 'warm');
           root.setAttribute(
             'data-accent',
-            accent === 'ink' || accent === 'sage' || accent === 'clay' ? accent : 'clay',
+            accent === 'ink' || accent === 'sage' || accent === 'clay' ? accent : 'ink',
           );
         } else {
           root.removeAttribute('data-palette');

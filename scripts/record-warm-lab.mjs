@@ -10,10 +10,10 @@ const context = await browser.newContext({
   recordVideo: { dir: outDir, size: { width: 1440, height: 1100 } },
 });
 const page = await context.newPage();
-await page.goto('http://127.0.0.1:4321/warm?palette=warm&accent=clay', { waitUntil: 'networkidle' });
+await page.goto('http://127.0.0.1:4321/warm?palette=warm', { waitUntil: 'networkidle' });
 await page.waitForTimeout(800);
 
-for (const accent of ['ink', 'sage', 'clay']) {
+for (const accent of ['clay', 'sage', 'ink']) {
   await page.locator(`[data-warm-accent="${accent}"]`).click();
   await page.waitForTimeout(900);
   await page.locator('#warm-toast button, #warm-toast').first().click();

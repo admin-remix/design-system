@@ -440,21 +440,21 @@
   --ar-inverse-text: #FFFFFF;
   --ar-inverse-muted: #c0b5ae;
   --ar-inverse-border: #423f3b;
-  --ar-focus: #8b3313;
-  --ar-brand: #B65A3C;
-  --ar-brand-hover: #a2482a;
+  --ar-focus: #3A3530;
+  --ar-brand: #3A3530;
+  --ar-brand-hover: #2b2621;
   --ar-brand-on: #ffffff;
-  --ar-brand-text: #8b3313;
-  --ar-brand-soft: #feefea;
-  --ar-brand-soft-text: #a94e30;
-  --ar-brand-border: #fbc2b0;
-  --ar-product-adminremix: #B65A3C;
-  --ar-product-adminremix-hover: #a2482a;
+  --ar-brand-text: #3A3530;
+  --ar-brand-soft: #f4f2f0;
+  --ar-brand-soft-text: #3A3530;
+  --ar-brand-border: #d4d0cd;
+  --ar-product-adminremix: #3A3530;
+  --ar-product-adminremix-hover: #2b2621;
   --ar-product-adminremix-on: #ffffff;
-  --ar-product-adminremix-text: #8b3313;
-  --ar-product-adminremix-soft: #feefea;
-  --ar-product-adminremix-soft-text: #a94e30;
-  --ar-product-adminremix-border: #fbc2b0;
+  --ar-product-adminremix-text: #3A3530;
+  --ar-product-adminremix-soft: #f4f2f0;
+  --ar-product-adminremix-soft-text: #3A3530;
+  --ar-product-adminremix-border: #d4d0cd;
   --ar-product-assetremix: #3A3530;
   --ar-product-assetremix-hover: #2b2621;
   --ar-product-assetremix-on: #ffffff;
@@ -571,21 +571,21 @@
   --ar-inverse-text: #1A1814;
   --ar-inverse-muted: #52453c;
   --ar-inverse-border: #c8c3bf;
-  --ar-focus: #cd6f51;
-  --ar-brand: #B65A3C;
-  --ar-brand-hover: #a54b2d;
+  --ar-focus: #8f8983;
+  --ar-brand: #6b6660;
+  --ar-brand-hover: #6b6660;
   --ar-brand-on: #ffffff;
-  --ar-brand-text: #cd6f51;
-  --ar-brand-soft: #3e1b10;
-  --ar-brand-soft-text: #d07254;
-  --ar-brand-border: #6a3828;
-  --ar-product-adminremix: #B65A3C;
-  --ar-product-adminremix-hover: #a2482a;
+  --ar-brand-text: #8f8983;
+  --ar-brand-soft: #282624;
+  --ar-brand-soft-text: #928c86;
+  --ar-brand-border: #4a4744;
+  --ar-product-adminremix: #3A3530;
+  --ar-product-adminremix-hover: #2b2621;
   --ar-product-adminremix-on: #ffffff;
-  --ar-product-adminremix-text: #cd6f51;
-  --ar-product-adminremix-soft: #3e1b10;
-  --ar-product-adminremix-soft-text: #d07254;
-  --ar-product-adminremix-border: #6a3828;
+  --ar-product-adminremix-text: #8f8983;
+  --ar-product-adminremix-soft: #282624;
+  --ar-product-adminremix-soft-text: #928c86;
+  --ar-product-adminremix-border: #4a4744;
   --ar-product-assetremix: #3A3530;
   --ar-product-assetremix-hover: #2b2621;
   --ar-product-assetremix-on: #ffffff;
@@ -676,23 +676,6 @@
 }
 
 [data-palette='warm']:not([data-accent]),
-[data-palette='warm'][data-accent='clay'] {
-  --ar-accent-light: #B65A3C;
-  --ar-accent-light-hover: #a2482a;
-  --ar-accent-light-on: #ffffff;
-  --ar-accent-light-text: #8b3313;
-  --ar-accent-light-soft: #feefea;
-  --ar-accent-light-soft-text: #a94e30;
-  --ar-accent-light-border: #fbc2b0;
-  --ar-accent-dark: #B65A3C;
-  --ar-accent-dark-hover: #a54b2d;
-  --ar-accent-dark-on: #ffffff;
-  --ar-accent-dark-text: #cd6f51;
-  --ar-accent-dark-soft: #3e1b10;
-  --ar-accent-dark-soft-text: #d07254;
-  --ar-accent-dark-border: #6a3828;
-}
-
 [data-palette='warm'][data-accent='ink'] {
   --ar-accent-light: #3A3530;
   --ar-accent-light-hover: #2b2621;
@@ -708,6 +691,23 @@
   --ar-accent-dark-soft: #282624;
   --ar-accent-dark-soft-text: #928c86;
   --ar-accent-dark-border: #4a4744;
+}
+
+[data-palette='warm'][data-accent='clay'] {
+  --ar-accent-light: #B65A3C;
+  --ar-accent-light-hover: #a2482a;
+  --ar-accent-light-on: #ffffff;
+  --ar-accent-light-text: #8b3313;
+  --ar-accent-light-soft: #feefea;
+  --ar-accent-light-soft-text: #a94e30;
+  --ar-accent-light-border: #fbc2b0;
+  --ar-accent-dark: #B65A3C;
+  --ar-accent-dark-hover: #a54b2d;
+  --ar-accent-dark-on: #ffffff;
+  --ar-accent-dark-text: #cd6f51;
+  --ar-accent-dark-soft: #3e1b10;
+  --ar-accent-dark-soft-text: #d07254;
+  --ar-accent-dark-border: #6a3828;
 }
 
 [data-palette='warm'][data-accent='sage'] {
@@ -803,19 +803,19 @@
 }
 
 [data-palette='warm']:not([data-accent]) {
-  --ar-accent: var(--ar-warm-clay);
-  --ar-accent-hover: var(--ar-warm-clay-hover);
-  --ar-accent-on: var(--ar-warm-clay-on);
-  --ar-accent-text: var(--ar-warm-clay-text);
-  --ar-accent-soft: var(--ar-warm-clay-soft);
-  --ar-accent-soft-text: var(--ar-warm-clay-soft-text);
-  --ar-accent-border: var(--ar-warm-clay-border);
-  --ar-brand: var(--ar-warm-clay);
-  --ar-brand-hover: var(--ar-warm-clay-hover);
-  --ar-brand-on: var(--ar-warm-clay-on);
-  --ar-brand-text: var(--ar-warm-clay-text);
-  --ar-brand-soft: var(--ar-warm-clay-soft);
-  --ar-brand-soft-text: var(--ar-warm-clay-soft-text);
-  --ar-brand-border: var(--ar-warm-clay-border);
-  --ar-focus: var(--ar-warm-clay-text);
+  --ar-accent: var(--ar-warm-ink);
+  --ar-accent-hover: var(--ar-warm-ink-hover);
+  --ar-accent-on: var(--ar-warm-ink-on);
+  --ar-accent-text: var(--ar-warm-ink-text);
+  --ar-accent-soft: var(--ar-warm-ink-soft);
+  --ar-accent-soft-text: var(--ar-warm-ink-soft-text);
+  --ar-accent-border: var(--ar-warm-ink-border);
+  --ar-brand: var(--ar-warm-ink);
+  --ar-brand-hover: var(--ar-warm-ink-hover);
+  --ar-brand-on: var(--ar-warm-ink-on);
+  --ar-brand-text: var(--ar-warm-ink-text);
+  --ar-brand-soft: var(--ar-warm-ink-soft);
+  --ar-brand-soft-text: var(--ar-warm-ink-soft-text);
+  --ar-brand-border: var(--ar-warm-ink-border);
+  --ar-focus: var(--ar-warm-ink-text);
 }

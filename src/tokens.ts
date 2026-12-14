@@ -27,7 +27,7 @@ export const DEFAULT_PALETTE: PaletteId = 'harbor';
 /** Accents for `data-palette='warm'`. Same neutrals; one muted primary each. */
 export const WARM_ACCENTS = ['clay', 'ink', 'sage'] as const;
 export type WarmAccentId = (typeof WARM_ACCENTS)[number];
-export const DEFAULT_WARM_ACCENT: WarmAccentId = 'clay';
+export const DEFAULT_WARM_ACCENT: WarmAccentId = 'ink';
 
 export const WARM_ACCENT_NAMES: Record<WarmAccentId, string> = {
   clay: 'Clay',
@@ -135,12 +135,12 @@ export const WARM = {
 export const WARM_PALETTE = {
   id: 'warm',
   name: 'Warm Paper',
-  summary: 'Ivory paper, warm near-black ink, one muted accent (clay / ink / sage).',
+  summary: 'Ivory paper, warm near-black ink, default charcoal accent (ink); clay and sage remain options.',
   neutral: { hue: 55, chroma: 0.016 },
   ink: WARM.ink,
   paper: WARM.paper,
   canvas: WARM.ink,
-  brand: WARM.clay,
+  brand: WARM.charcoal,
   products: {
     assetremix: WARM.charcoal,
     'chromebook-getter': WARM.sage,
@@ -387,8 +387,8 @@ export function warmSemanticColors(mode: Mode): WarmSemanticColors {
   ) as Record<WarmAccentId, RoleSet>;
   return {
     ...base,
-    brand: warmAccents.clay,
-    focus: warmAccents.clay.text,
+    brand: warmAccents.ink,
+    focus: warmAccents.ink.text,
     warmAccents,
   };
 }
@@ -607,15 +607,15 @@ export function renderTokensCss(): string {
 
   const warmLiterals = (mode: Mode, role: RoleSet) =>
     roleValues(role).map((value, i) => `--ar-accent-${mode}${suffixes[i]}: ${value};`);
-  // Default warm accent is clay when palette=warm without data-accent (or with clay).
+  // Default warm accent is ink when palette=warm without data-accent (or with ink).
   parts.push(
-    block(`[data-palette='warm']:not([data-accent]),\n[data-palette='warm'][data-accent='clay']`, [
-      ...warmLiterals('light', warmLight.warmAccents.clay),
-      ...warmLiterals('dark', warmDark.warmAccents.clay),
+    block(`[data-palette='warm']:not([data-accent]),\n[data-palette='warm'][data-accent='ink']`, [
+      ...warmLiterals('light', warmLight.warmAccents.ink),
+      ...warmLiterals('dark', warmDark.warmAccents.ink),
     ]),
   );
   for (const id of WARM_ACCENTS) {
-    if (id === 'clay') continue;
+    if (id === 'ink') continue;
     parts.push(
       block(`[data-palette='warm'][data-accent='${id}']`, [
         ...warmLiterals('light', warmLight.warmAccents[id]),
@@ -635,7 +635,7 @@ export function renderTokensCss(): string {
   for (const id of WARM_ACCENTS) {
     parts.push(block(`[data-palette='warm'][data-accent='${id}']`, followAccent(id)));
   }
-  parts.push(block(`[data-palette='warm']:not([data-accent])`, followAccent('clay')));
+  parts.push(block(`[data-palette='warm']:not([data-accent])`, followAccent(DEFAULT_WARM_ACCENT)));
 
   return parts.join('\n');
 }

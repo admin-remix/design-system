@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import { buttonClass } from '../content.ts';
 
 const accents = [
-  { id: 'clay', label: 'Clay' },
   { id: 'ink', label: 'Ink' },
+  { id: 'clay', label: 'Clay' },
   { id: 'sage', label: 'Sage' },
 ] as const;
 
@@ -24,7 +24,7 @@ const licenses = [
         <h1>Harbor warm theme lab</h1>
         <p>
           Ivory paper, warm ink, one muted accent. Default Harbor is unchanged. Open with
-          <code>?palette=warm&amp;accent=clay|ink|sage</code>.
+          <code>?palette=warm</code> (ink default) or <code>&amp;accent=clay|sage</code>.
         </p>
       </div>
 
@@ -193,7 +193,7 @@ const licenses = [
   import { syncWarmThemeLink } from '../scripts/register.ts';
 
   function syncAccentButtons() {
-    const current = document.documentElement.dataset.accent || 'clay';
+    const current = document.documentElement.dataset.accent || 'ink';
     document.querySelectorAll<HTMLButtonElement>('.warm-accent-btn').forEach((btn) => {
       btn.setAttribute('aria-pressed', btn.dataset.warmAccent === current ? 'true' : 'false');
     });
@@ -201,7 +201,7 @@ const licenses = [
 
   document.documentElement.dataset.palette = 'warm';
   if (!document.documentElement.dataset.accent) {
-    document.documentElement.dataset.accent = 'clay';
+    document.documentElement.dataset.accent = 'ink';
   }
   syncAccentButtons();
   syncWarmThemeLink();

@@ -17,7 +17,7 @@ Apps and sites import **only** from `@adminremix/design-system`. They never impo
 | `@adminremix/design-system/ui-sdk.css` | Alias | Same as `ui-bridge.css` (Harbor → UI SDK variable bridge) |
 | `@adminremix/design-system/ui-bridge.css` | Tailwind / split imports | `--ui-*` bridged from `--ar-*` |
 | `@adminremix/design-system/tokens` | TS apps | Typed Harbor + opt-in warm paper palette, type scale, space, radius, motion |
-| `@adminremix/design-system/theme` | Any | `resolveMode` for `?theme=dark`, `resolvePalette` for `?palette=warm`, `resolveWarmAccent` for `?accent=clay|ink|sage` |
+| `@adminremix/design-system/theme` | Any | `resolveMode` for `?theme=dark`, `resolvePalette` for `?palette=warm`, `resolveWarmAccent` for `?accent=ink|clay|sage` (ink default) |
 | `@adminremix/design-system/color` | TS apps | OKLCH helpers used by the token pipeline |
 | `@adminremix/design-system/motion` | Sites | `initHarborMotion` / reveal / counters / magnetic / product video / tour / tilt |
 | `@adminremix/design-system/tailwind-preset` | Tailwind apps | Preset wired to Harbor CSS variables |
