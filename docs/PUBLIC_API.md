@@ -79,3 +79,5 @@ Utility classes: `.ar-text-gradient`, `.ar-section--angled`, `.ar-card--glass`, 
 ## Agent-ready goal
 
 Interactive controls must stay operable by AI agents and assistive tech: correct roles, stable accessible names, keyboard support, and predictable DOM. Prefer Harbor interactive parts over bare `<button>` / `<input>` so `createAgent` can see them.
+
+<!-- ci path-filter probe -->
