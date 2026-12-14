@@ -191,11 +191,7 @@ export function AppShell({
               </button>
               {headerLeft}
               {onOpenCommandPalette ? (
-                <CommandTrigger
-                  label={commandPaletteLabel}
-                  onClick={onOpenCommandPalette}
-                  aria-label="Open command palette"
-                />
+                <CommandTrigger label={commandPaletteLabel} onClick={onOpenCommandPalette} />
               ) : null}
             </div>
             {headerRight ? <div className="ar-r-shell__topbar-right">{headerRight}</div> : null}

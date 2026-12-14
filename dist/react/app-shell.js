@@ -138,14 +138,7 @@ function AppShell({
                 }
               ),
               headerLeft,
-              onOpenCommandPalette ? /* @__PURE__ */ jsx(
-                CommandTrigger,
-                {
-                  label: commandPaletteLabel,
-                  onClick: onOpenCommandPalette,
-                  "aria-label": "Open command palette"
-                }
-              ) : null
+              onOpenCommandPalette ? /* @__PURE__ */ jsx(CommandTrigger, { label: commandPaletteLabel, onClick: onOpenCommandPalette }) : null
             ] }),
             headerRight ? /* @__PURE__ */ jsx("div", { className: "ar-r-shell__topbar-right", children: headerRight }) : null
           ] }),

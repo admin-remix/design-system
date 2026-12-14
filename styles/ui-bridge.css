@@ -92,7 +92,8 @@
   --ar-border-input: #3f3f46;
   --ar-text: #fafafa;
   --ar-text-muted: #a1a1aa;
-  --ar-text-subtle: #71717a;
+  /* Keep subtle ≥ AA on near-black app chrome (#09090b). */
+  --ar-text-subtle: #a1a1aa;
   --ar-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
   --ar-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --ar-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.45);
