@@ -380,9 +380,9 @@ export function warmSemanticColors(mode: Mode): WarmSemanticColors {
       if (id === 'ink' && mode === 'dark') {
         // Inverted primary (Linear/Vercel): ivory fill + near-black label so the
         // CTA reads as the loudest control, not a mid-grey disabled chrome.
-        const on = WARM_PALETTE.ink;
-        let solid = WARM_PALETTE.paper;
-        let hover = shiftLightness(WARM_PALETTE.paper, -0.05);
+        const on: string = WARM_PALETTE.ink;
+        let solid: string = WARM_PALETTE.paper;
+        let hover: string = shiftLightness(WARM_PALETTE.paper, -0.05);
         solid = ensureContrast(solid, on, 7);
         hover = ensureContrast(hover, on, 7);
         if (hexToOklch(hover).l >= hexToOklch(solid).l) {
