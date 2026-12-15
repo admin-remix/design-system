@@ -33,10 +33,18 @@ textarea {
   font: inherit;
 }
 
-button:not([data-slot]),
-input:not([data-slot]),
-select:not([data-slot]),
-textarea:not([data-slot]) {
+/*
+  Zero-specificity reset so Tailwind / utility `color` classes (e.g.
+  `.text-primary-foreground`) win over this inherit. Without :where(),
+  `button:not([data-slot])` (0,1,1) beat `.text-*-foreground` (0,1,0) and
+  painted body text onto ink/primary fills — black-on-black.
+*/
+:where(
+  button:not([data-slot]),
+  input:not([data-slot]),
+  select:not([data-slot]),
+  textarea:not([data-slot])
+) {
   color: inherit;
 }
 

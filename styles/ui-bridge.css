@@ -1,16 +1,27 @@
 :root,
 [data-theme='light'],
 [data-theme='dark'],
-[data-accent] {
+[data-accent],
+[data-palette='warm'] {
   --ui-background: var(--ar-surface);
   --ui-foreground: var(--ar-text);
+  --ui-card: var(--ar-surface);
+  --ui-card-foreground: var(--ar-text);
+  --ui-popover: var(--ar-surface);
+  --ui-popover-foreground: var(--ar-text);
   --ui-muted: var(--ar-surface-sunken);
   --ui-muted-foreground: var(--ar-text-muted);
   --ui-border: var(--ar-border);
   --ui-input: var(--ar-border-input);
   --ui-primary: var(--ar-accent);
   --ui-primary-foreground: var(--ar-accent-on);
-  --ui-destructive: var(--ar-danger-text);
+  --ui-secondary: var(--ar-surface-sunken);
+  --ui-secondary-foreground: var(--ar-text);
+  --ui-accent: var(--ar-accent-soft);
+  --ui-accent-foreground: var(--ar-accent-text);
+  /* Filled destructive controls use the solid + on pair (not danger-text). */
+  --ui-destructive: var(--ar-danger);
+  --ui-destructive-foreground: var(--ar-danger-on);
   --ui-ring: var(--ar-focus);
   --ui-ring-border: var(--ar-focus);
   --ui-overlay: color-mix(in oklab, #0b1a30 52%, transparent);
