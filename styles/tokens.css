@@ -443,7 +443,7 @@
   --ar-focus: #3A3530;
   --ar-brand: #3A3530;
   --ar-brand-hover: #2b2621;
-  --ar-brand-on: #ffffff;
+  --ar-brand-on: #F6F3EE;
   --ar-brand-text: #3A3530;
   --ar-brand-soft: #f4f2f0;
   --ar-brand-soft-text: #3A3530;
@@ -530,7 +530,7 @@
   --ar-warm-clay-border: #fbc2b0;
   --ar-warm-ink: #3A3530;
   --ar-warm-ink-hover: #2b2621;
-  --ar-warm-ink-on: #ffffff;
+  --ar-warm-ink-on: #F6F3EE;
   --ar-warm-ink-text: #3A3530;
   --ar-warm-ink-soft: #f4f2f0;
   --ar-warm-ink-soft-text: #3A3530;
@@ -679,7 +679,7 @@
 [data-palette='warm'][data-accent='ink'] {
   --ar-accent-light: #3A3530;
   --ar-accent-light-hover: #2b2621;
-  --ar-accent-light-on: #ffffff;
+  --ar-accent-light-on: #F6F3EE;
   --ar-accent-light-text: #3A3530;
   --ar-accent-light-soft: #f4f2f0;
   --ar-accent-light-soft-text: #3A3530;

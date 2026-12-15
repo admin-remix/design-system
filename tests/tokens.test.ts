@@ -84,10 +84,52 @@ describe('design tokens', () => {
     expect(light.warmAccents.clay.solid).toBe(WARM.clay);
     expect(light.warmAccents.ink.solid).toBe(WARM.charcoal);
     expect(light.warmAccents.sage.solid).toBe(WARM.sage);
+    // Ink primary on-color is ivory paper in light (never near-black on charcoal).
+    expect(light.warmAccents.ink.on.toLowerCase()).toBe(WARM.paper.toLowerCase());
+    expect(contrastRatio(light.warmAccents.ink.on, light.warmAccents.ink.solid)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(dark.warmAccents.ink.on, dark.warmAccents.ink.solid)).toBeGreaterThanOrEqual(4.5);
     // Primary charcoal must stay distinct from destructive red in both modes.
     expect(light.warmAccents.ink.solid.toLowerCase()).not.toBe(light.status.danger.solid.toLowerCase());
     expect(dark.warmAccents.ink.solid.toLowerCase()).not.toBe(dark.status.danger.solid.toLowerCase());
     expect(light.status.danger.solid.toLowerCase()).not.toBe(light.brand.solid.toLowerCase());
+  });
+
+  it('covers every button variant/state and filled surface pair in contrastChecks', () => {
+    const pairs = new Set(contrastChecks().map((c) => c.pair));
+    for (const required of [
+      'button.primary.on on solid',
+      'button.primary.on on hover',
+      'button.primary.on on active(=hover)',
+      'button.secondary.text on surfaceSunken',
+      'button.outline.text on surface',
+      'button.ghost.text on surface',
+      'button.destructive.on on solid',
+      'button.icon.primary.on on solid',
+      'button.disabled.text on surfaceSunken',
+      'button.focus ring on bg',
+      'badge.accent.softText on soft',
+      'badge.success.softText on soft',
+      'badge.neutral.muted on surfaceSunken',
+      'toast.text on surface',
+      'tooltip.inverseText on inverseBg',
+      'nav.current text on surfaceSunken',
+    ]) {
+      expect(pairs.has(required)).toBe(true);
+    }
+    // Light + dark for warm ink primary must both be present and AA.
+    const inkPrimary = contrastChecks().filter(
+      (c) => c.palette === 'warm' && c.pair === 'button.primary.on on solid',
+    );
+    expect(inkPrimary.map((c) => c.mode).sort()).toEqual(['dark', 'light']);
+    for (const check of inkPrimary) {
+      expect(check.ratio).toBeGreaterThanOrEqual(check.min);
+    }
+  });
+
+  it('keeps the unscoped control color reset at zero specificity via :where()', () => {
+    const base = readFileSync(new URL('../styles/base.css', import.meta.url), 'utf8');
+    expect(base).toMatch(/:where\(\s*button:not\(\[data-slot\]\)/);
+    expect(base).not.toMatch(/^button:not\(\[data-slot\]\),\s*$/m);
   });
 
   it('imports nothing outside the package', () => {
@@ -212,11 +254,15 @@ describe('design tokens', () => {
       ['--ui-foreground', '--ar-text'],
       ['--ui-primary', '--ar-accent'],
       ['--ui-primary-foreground', '--ar-accent-on'],
+      ['--ui-secondary', '--ar-surface-sunken'],
+      ['--ui-secondary-foreground', '--ar-text'],
+      ['--ui-destructive', '--ar-danger'],
+      ['--ui-destructive-foreground', '--ar-danger-on'],
       ['--ui-ring', '--ar-focus'],
-      ['--ui-destructive', '--ar-danger-text'],
     ]) {
       expect(bridge).toContain(`${pair[0]}: var(${pair[1]})`);
     }
+    expect(bridge).toContain("[data-palette='warm']");
     const components = read('components.css');
     for (const name of [
       '.ar-hero',

@@ -373,14 +373,21 @@ export function warmSemanticColors(mode: Mode): WarmSemanticColors {
       const fillMin = mode === 'dark' ? 4.5 : 3;
       const solid = ensureContrast(role.solid, base.bg, fillMin);
       const hover = ensureContrast(role.hover, base.bg, fillMin);
+      // Ink primary fills use ivory paper (#F6F3EE) as on-color in light so
+      // primary/CTA labels stay on-brand (never near-black on charcoal).
+      // Dark ink solids are lifted mid-tones, so on stays near-black ink.
+      const onLight = id === 'ink' ? WARM_PALETTE.paper : '#ffffff';
       role = {
         ...role,
         solid,
         hover,
-        on: readableOn(solid, '#ffffff', WARM_PALETTE.ink),
+        on: readableOn(solid, onLight, WARM_PALETTE.ink),
         text: ensureContrast(role.text, base.glowPeak, 4.5),
       };
-      role.on = readableOn(role.solid, '#ffffff', WARM_PALETTE.ink);
+      role.on = readableOn(role.solid, onLight, WARM_PALETTE.ink);
+      if (id === 'ink' && mode === 'light') {
+        role.on = WARM_PALETTE.paper;
+      }
       role.solid = ensureContrast(role.solid, role.on, 4.5);
       role.hover = ensureContrast(role.hover, role.on, 4.5);
       role.hover = ensureContrast(role.hover, base.bg, fillMin);
@@ -769,6 +776,13 @@ export function contrastChecks(): ContrastCheck[] {
       ratio: contrastRatio(ink.softText, ink.soft),
       min: 4.5,
     });
+    checks.push({
+      palette: 'warm',
+      mode,
+      pair: 'nav.current text on surfaceSunken',
+      ratio: contrastRatio(warm.text, warm.surfaceSunken),
+      min: 4.5,
+    });
     // Disabled control label on disabled fill (AA).
     checks.push({
       palette: 'warm',
@@ -785,6 +799,65 @@ export function contrastChecks(): ContrastCheck[] {
       ratio: contrastRatio(ink.solid, warm.surfaceSunken),
       min: mode === 'dark' ? 4.5 : 3,
     });
+
+    pushComponentContrastChecks(checks, 'warm', mode, warm, ink);
   }
   return checks;
+}
+
+/**
+ * Foreground/background pairs every Harbor button variant + common filled
+ * surfaces (badge, chip, toast, tooltip, selected nav) resolve to via tokens.
+ * Text AA 4.5:1; icon/focus non-text AA 3:1. No suppressions.
+ */
+function pushComponentContrastChecks(
+  checks: ContrastCheck[],
+  palette: PaletteId,
+  mode: Mode,
+  c: SemanticColors,
+  primary: RoleSet,
+): void {
+  const add = (pair: string, fg: string, bg: string, min = 4.5) =>
+    checks.push({ palette, mode, pair, ratio: contrastRatio(fg, bg), min });
+
+  // Button — primary (default / loading spinner uses currentColor)
+  add('button.primary.on on solid', primary.on, primary.solid);
+  add('button.primary.on on hover', primary.on, primary.hover);
+  add('button.primary.on on active(=hover)', primary.on, primary.hover);
+  // Button — secondary
+  add('button.secondary.text on surfaceSunken', c.text, c.surfaceSunken);
+  add('button.secondary.text on muted(hover)', c.text, c.surfaceSunken);
+  // Button — outline / ghost (default + hover)
+  add('button.outline.text on surface', c.text, c.surface);
+  add('button.outline.text on bg', c.text, c.bg);
+  add('button.ghost.text on surface', c.text, c.surface);
+  add('button.ghost.text on surfaceSunken(hover)', c.text, c.surfaceSunken);
+  // Button — destructive
+  add('button.destructive.on on solid', c.status.danger.on, c.status.danger.solid);
+  add('button.destructive.on on hover', c.status.danger.on, c.status.danger.hover);
+  // Button — icon (same FG/BG as variant; non-text icon target 3:1 floor still met by 4.5)
+  add('button.icon.primary.on on solid', primary.on, primary.solid, 3);
+  // Button — disabled / loading (disabled fill)
+  add('button.disabled.text on surfaceSunken', c.textDisabled, c.surfaceSunken);
+  // Focus ring (non-text)
+  add('button.focus ring on bg', c.focus, c.bg, 3);
+  add('button.focus ring on surface', c.focus, c.surface, 3);
+
+  // Badges / soft chips (status + accent)
+  for (const [name, role] of [
+    ['badge.accent', primary],
+    ['badge.success', c.status.success],
+    ['badge.warning', c.status.warning],
+    ['badge.danger', c.status.danger],
+    ['badge.info', c.status.info],
+  ] as [string, RoleSet][]) {
+    add(`${name}.softText on soft`, role.softText, role.soft);
+  }
+  add('badge.neutral.muted on surfaceSunken', c.textMuted, c.surfaceSunken);
+
+  // Toast / tooltip (surface + inverse)
+  add('toast.text on surface', c.text, c.surface);
+  add('toast.muted on surface', c.textMuted, c.surface);
+  add('tooltip.inverseText on inverseBg', c.inverseText, c.inverseBg);
+  add('tooltip.inverseMuted on inverseBg', c.inverseMuted, c.inverseBg);
 }
