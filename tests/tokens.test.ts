@@ -304,6 +304,10 @@ describe('design tokens', () => {
     expect(components).toContain('.ar-header__menu-btn');
     expect(components).toContain('.is-nav-open');
     expect(components).toContain('html.ar-nav-locked');
+    // Opaque sticky header — scrolled content must not show through the bar.
+    expect(components).toMatch(
+      /\.ar-header\s*\{[\s\S]*?position:\s*sticky;[\s\S]*?z-index:\s*40;[\s\S]*?background:\s*var\(--ar-surface\);/
+    );
     expect(components).toMatch(/\.ar-header\.is-nav-open\s+\.ar-nav[\s\S]*background:\s*var\(--ar-surface\)/);
     expect(components).toContain('.ar-logo');
     expect(read('fonts.css')).toContain('font-display: swap');
