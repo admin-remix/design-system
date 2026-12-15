@@ -372,40 +372,87 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
 export function warmSemanticColors(mode: Mode): WarmSemanticColors {
   const base = semanticColors(WARM_PALETTE, mode);
   const roleSurfaces = [base.bgSubtle, base.surface, base.surfaceSubtle, base.surfaceSunken, base.bg];
+  // Dark soft chips / pills scrape AA at ~4.5 — require a clearer floor.
+  const softMin = mode === 'dark' ? 5.5 : 4.5;
   const warmAccents = Object.fromEntries(
     WARM_ACCENTS.map((id) => {
       let role = roleSet(WARM_ACCENT_SEEDS[id], mode, roleSurfaces, WARM_PALETTE.ink);
-      // Primary fills: 3:1 vs page in light (charcoal ink stays deep). In dark, lift to 4.5:1
-      // so selected/primary reads louder than outlined peers and disabled sunken fills.
-      const fillMin = mode === 'dark' ? 4.5 : 3;
-      const solid = ensureContrast(role.solid, base.bg, fillMin);
-      const hover = ensureContrast(role.hover, base.bg, fillMin);
-      // Ink primary fills use ivory paper (#F6F3EE) as on-color in light so
-      // primary/CTA labels stay on-brand (never near-black on charcoal).
-      // Dark ink solids are lifted mid-tones, so on stays near-black ink.
-      const onLight = id === 'ink' ? WARM_PALETTE.paper : '#ffffff';
-      role = {
-        ...role,
-        solid,
-        hover,
-        on: readableOn(solid, onLight, WARM_PALETTE.ink),
-        text: ensureContrast(role.text, base.glowPeak, 4.5),
-      };
-      role.on = readableOn(role.solid, onLight, WARM_PALETTE.ink);
-      if (id === 'ink' && mode === 'light') {
-        role.on = WARM_PALETTE.paper;
+      if (id === 'ink' && mode === 'dark') {
+        // Inverted primary (Linear/Vercel): ivory fill + near-black label so the
+        // CTA reads as the loudest control, not a mid-grey disabled chrome.
+        const on = WARM_PALETTE.ink;
+        let solid = WARM_PALETTE.paper;
+        let hover = shiftLightness(WARM_PALETTE.paper, -0.05);
+        solid = ensureContrast(solid, on, 7);
+        hover = ensureContrast(hover, on, 7);
+        if (hexToOklch(hover).l >= hexToOklch(solid).l) {
+          hover = ensureContrast(shiftLightness(solid, -0.04), on, 7);
+        }
+        role = {
+          ...role,
+          solid,
+          hover,
+          on,
+          text: ensureContrast(role.text, base.glowPeak, 4.5),
+        };
+      } else {
+        // Primary fills: 3:1 vs page in light. Non-ink dark accents stay 4.5:1
+        // so selected/primary reads louder than outlined peers.
+        const fillMin = mode === 'dark' ? 4.5 : 3;
+        const solid = ensureContrast(role.solid, base.bg, fillMin);
+        const hover = ensureContrast(role.hover, base.bg, fillMin);
+        // Light ink: charcoal fill + ivory label (never near-black on charcoal).
+        const onLight = id === 'ink' ? WARM_PALETTE.paper : '#ffffff';
+        role = {
+          ...role,
+          solid,
+          hover,
+          on: readableOn(solid, onLight, WARM_PALETTE.ink),
+          text: ensureContrast(role.text, base.glowPeak, 4.5),
+        };
+        role.on = readableOn(role.solid, onLight, WARM_PALETTE.ink);
+        if (id === 'ink' && mode === 'light') {
+          role.on = WARM_PALETTE.paper;
+        }
+        // Primary / selected label AAA floor (7:1) for ink; AA for other accents.
+        const onMin = id === 'ink' ? 7 : 4.5;
+        role.solid = ensureContrast(role.solid, role.on, onMin);
+        role.hover = ensureContrast(role.hover, role.on, onMin);
+        role.hover = ensureContrast(role.hover, base.bg, fillMin);
       }
-      role.solid = ensureContrast(role.solid, role.on, 4.5);
-      role.hover = ensureContrast(role.hover, role.on, 4.5);
-      role.hover = ensureContrast(role.hover, base.bg, fillMin);
-      // Soft current-page chips / nav must stay AA after any soft luminance tweaks.
-      role.softText = ensureContrast(role.softText, role.soft, 4.5);
-      role.text = ensureContrast(role.text, role.soft, 4.5);
+      // Soft current-page chips / nav: 5.5:1 in dark, AA in light; ink nav-current AAA.
+      const inkSoftMin = id === 'ink' ? 7 : softMin;
+      role.softText = ensureContrast(role.softText, role.soft, inkSoftMin);
+      role.text = ensureContrast(role.text, role.soft, inkSoftMin);
       return [id, role];
     }),
   ) as Record<WarmAccentId, RoleSet>;
+
+  // Destructive solid buttons: AAA label contrast in both modes (warm only).
+  const danger = { ...base.status.danger };
+  danger.on = readableOn(danger.solid, '#ffffff', WARM_PALETTE.ink);
+  danger.solid = ensureContrast(danger.solid, danger.on, 7);
+  danger.hover = ensureContrast(danger.hover, danger.on, 7);
+  if (hexToOklch(danger.hover).l === hexToOklch(danger.solid).l) {
+    const delta = hexToOklch(danger.on).l > 0.5 ? -0.05 : 0.05;
+    danger.hover = ensureContrast(shiftLightness(danger.solid, delta), danger.on, 7);
+  }
+  danger.softText = ensureContrast(danger.softText, danger.soft, softMin);
+  danger.text = ensureContrast(danger.text, danger.soft, softMin);
+
+  const status = Object.fromEntries(
+    Object.entries(base.status).map(([key, role]) => {
+      if (key === 'danger') return [key, danger];
+      const next = { ...role };
+      next.softText = ensureContrast(next.softText, next.soft, softMin);
+      next.text = ensureContrast(next.text, next.soft, softMin);
+      return [key, next];
+    }),
+  ) as SemanticColors['status'];
+
   return {
     ...base,
+    status,
     brand: warmAccents.ink,
     focus: warmAccents.ink.text,
     warmAccents,
@@ -676,6 +723,8 @@ function pushContrastChecks(
 ): void {
   const add = (pair: string, fg: string, bg: string, min = 4.5) =>
     checks.push({ palette, mode, pair, ratio: contrastRatio(fg, bg), min });
+  // Warm dark soft chips scraped AA at ~4.5; require a clearer soft-fill floor.
+  const softFloor = palette === 'warm' && mode === 'dark' ? 5.5 : 4.5;
   for (const [name, bg] of Object.entries({
     bg: c.bg,
     bgSubtle: c.bgSubtle,
@@ -710,8 +759,8 @@ function pushContrastChecks(
     add(`${name}.text on bgSubtle`, role.text, c.bgSubtle);
     add(`${name}.text on surfaceSubtle`, role.text, c.surfaceSubtle);
     add(`${name}.text on surfaceSunken`, role.text, c.surfaceSunken);
-    add(`${name}.text on ${name}.soft`, role.text, role.soft);
-    add(`${name}.softText on ${name}.soft`, role.softText, role.soft);
+    add(`${name}.text on ${name}.soft`, role.text, role.soft, softFloor);
+    add(`${name}.softText on ${name}.soft`, role.softText, role.soft, softFloor);
   }
 }
 
@@ -762,13 +811,13 @@ export function contrastChecks(): ContrastCheck[] {
       });
     }
     const ink = warm.warmAccents.ink;
-    // Selected accent pill / primary label (AA).
+    // Selected accent pill / primary label (AAA).
     checks.push({
       palette: 'warm',
       mode,
       pair: 'selected.on on selected.solid (ink)',
       ratio: contrastRatio(ink.on, ink.solid),
-      min: 4.5,
+      min: 7,
     });
     // Side-nav link text on surface (AA) — body text, not muted brand-link chrome.
     checks.push({
@@ -783,14 +832,14 @@ export function contrastChecks(): ContrastCheck[] {
       mode,
       pair: 'nav.current softText on soft (ink)',
       ratio: contrastRatio(ink.softText, ink.soft),
-      min: 4.5,
+      min: 7,
     });
     checks.push({
       palette: 'warm',
       mode,
       pair: 'nav.current text on surfaceSunken',
       ratio: contrastRatio(warm.text, warm.surfaceSunken),
-      min: 4.5,
+      min: 7,
     });
     // Disabled control label on disabled fill (AA).
     checks.push({
@@ -817,7 +866,8 @@ export function contrastChecks(): ContrastCheck[] {
 /**
  * Foreground/background pairs every Harbor button variant + common filled
  * surfaces (badge, chip, toast, tooltip, selected nav) resolve to via tokens.
- * Text AA 4.5:1; icon/focus non-text AA 3:1. No suppressions.
+ * Primary/destructive labels + selected/nav-current: AAA 7:1. Dark soft fills:
+ * 5.5:1. Other text AA 4.5:1; focus non-text AA 3:1. No suppressions.
  */
 function pushComponentContrastChecks(
   checks: ContrastCheck[],
@@ -828,11 +878,12 @@ function pushComponentContrastChecks(
 ): void {
   const add = (pair: string, fg: string, bg: string, min = 4.5) =>
     checks.push({ palette, mode, pair, ratio: contrastRatio(fg, bg), min });
+  const softFloor = palette === 'warm' && mode === 'dark' ? 5.5 : 4.5;
 
-  // Button — primary (default / loading spinner uses currentColor)
-  add('button.primary.on on solid', primary.on, primary.solid);
-  add('button.primary.on on hover', primary.on, primary.hover);
-  add('button.primary.on on active(=hover)', primary.on, primary.hover);
+  // Button — primary (default / loading spinner uses currentColor) — AAA
+  add('button.primary.on on solid', primary.on, primary.solid, 7);
+  add('button.primary.on on hover', primary.on, primary.hover, 7);
+  add('button.primary.on on active(=hover)', primary.on, primary.hover, 7);
   // Button — secondary
   add('button.secondary.text on surfaceSunken', c.text, c.surfaceSunken);
   add('button.secondary.text on muted(hover)', c.text, c.surfaceSunken);
@@ -841,11 +892,11 @@ function pushComponentContrastChecks(
   add('button.outline.text on bg', c.text, c.bg);
   add('button.ghost.text on surface', c.text, c.surface);
   add('button.ghost.text on surfaceSunken(hover)', c.text, c.surfaceSunken);
-  // Button — destructive
-  add('button.destructive.on on solid', c.status.danger.on, c.status.danger.solid);
-  add('button.destructive.on on hover', c.status.danger.on, c.status.danger.hover);
-  // Button — icon (same FG/BG as variant; non-text icon target 3:1 floor still met by 4.5)
-  add('button.icon.primary.on on solid', primary.on, primary.solid, 3);
+  // Button — destructive — AAA
+  add('button.destructive.on on solid', c.status.danger.on, c.status.danger.solid, 7);
+  add('button.destructive.on on hover', c.status.danger.on, c.status.danger.hover, 7);
+  // Button — icon primary (same FG/BG as primary; AAA so dark mid-grey cannot scrape by)
+  add('button.icon.primary.on on solid', primary.on, primary.solid, 7);
   // Button — disabled / loading (disabled fill)
   add('button.disabled.text on surfaceSunken', c.textDisabled, c.surfaceSunken);
   // Focus ring (non-text)
@@ -860,7 +911,8 @@ function pushComponentContrastChecks(
     ['badge.danger', c.status.danger],
     ['badge.info', c.status.info],
   ] as [string, RoleSet][]) {
-    add(`${name}.softText on soft`, role.softText, role.soft);
+    const floor = name === 'badge.accent' ? 7 : softFloor;
+    add(`${name}.softText on soft`, role.softText, role.soft, floor);
   }
   add('badge.neutral.muted on surfaceSunken', c.textMuted, c.surfaceSunken);
 

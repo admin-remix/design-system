@@ -84,11 +84,15 @@ describe('design tokens', () => {
     expect(light.warmAccents.clay.solid).toBe(WARM.clay);
     expect(light.warmAccents.ink.solid).toBe(WARM.charcoal);
     expect(light.warmAccents.sage.solid).toBe(WARM.sage);
-    // Ink primary on-color is ivory paper in light (never near-black on charcoal).
+    // Light: charcoal fill + ivory label. Dark: inverted ivory fill + near-black label.
     expect(light.warmAccents.ink.on.toLowerCase()).toBe(WARM.paper.toLowerCase());
-    expect(contrastRatio(light.warmAccents.ink.on, light.warmAccents.ink.solid)).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio(dark.warmAccents.ink.on, dark.warmAccents.ink.solid)).toBeGreaterThanOrEqual(4.5);
-    // Primary charcoal must stay distinct from destructive red in both modes.
+    expect(light.warmAccents.ink.solid.toLowerCase()).toBe(WARM.charcoal.toLowerCase());
+    expect(dark.warmAccents.ink.solid.toLowerCase()).toBe(WARM.paper.toLowerCase());
+    expect(dark.warmAccents.ink.on.toLowerCase()).toBe(WARM.ink.toLowerCase());
+    expect(contrastRatio(light.warmAccents.ink.on, light.warmAccents.ink.solid)).toBeGreaterThanOrEqual(7);
+    expect(contrastRatio(dark.warmAccents.ink.on, dark.warmAccents.ink.solid)).toBeGreaterThanOrEqual(7);
+    expect(hexToOklch(dark.warmAccents.ink.hover).l).toBeLessThan(hexToOklch(dark.warmAccents.ink.solid).l);
+    // Primary fill must stay distinct from destructive red in both modes.
     expect(light.warmAccents.ink.solid.toLowerCase()).not.toBe(light.status.danger.solid.toLowerCase());
     expect(dark.warmAccents.ink.solid.toLowerCase()).not.toBe(dark.status.danger.solid.toLowerCase());
     expect(light.status.danger.solid.toLowerCase()).not.toBe(light.brand.solid.toLowerCase());
