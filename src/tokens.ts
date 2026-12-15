@@ -234,12 +234,14 @@ function roleSet(solidSeed: string, mode: Mode, surfaces: string[], ink: string)
   const solid = ensureContrast(solidSeed, on, 4.5);
   const awayFromOn = on === '#ffffff' ? -0.06 : 0.06;
   const hover = ensureContrast(shiftLightness(solid, base.l < 0.3 ? -awayFromOn : awayFromOn), on, 4.5);
-  const text = surfaces.reduce((color, surface) => ensureContrast(color, surface, 4.5), solid);
+  const textOnSurfaces = surfaces.reduce((color, surface) => ensureContrast(color, surface, 4.5), solid);
   const soft =
     mode === 'light'
       ? oklchToHex({ l: 0.962, c: Math.min(0.04, base.c * 0.3), h: base.h })
       : oklchToHex({ l: 0.27, c: Math.min(0.06, base.c * 0.45), h: base.h });
-  const softText = ensureContrast(text, soft, 4.5);
+  // Pills / selected nav often paint role.text on role.soft — keep both AA.
+  const softText = ensureContrast(textOnSurfaces, soft, 4.5);
+  const text = ensureContrast(textOnSurfaces, soft, 4.5);
   const border =
     mode === 'light'
       ? oklchToHex({ l: 0.86, c: Math.min(0.09, base.c * 0.55), h: base.h })
@@ -258,11 +260,16 @@ function buildBrand(
     const pin = seed.brandPin;
     const brandSoft = roleSet(pin.solid, mode, roleSurfaces, seed.ink);
     const brandTextSeed = light ? pin.textLight : pin.textDark;
+    const text = ensureContrast(
+      ensureContrast(brandTextSeed, glowPeak, 4.5),
+      brandSoft.soft,
+      4.5,
+    );
     return {
       solid: pin.solid,
       hover: pin.hover,
       on: pin.on,
-      text: ensureContrast(brandTextSeed, glowPeak, 4.5),
+      text,
       soft: brandSoft.soft,
       softText: ensureContrast(brandTextSeed, brandSoft.soft, 4.5),
       border: brandSoft.border,
@@ -271,7 +278,7 @@ function buildBrand(
   const brand = roleSet(seed.brand, mode, roleSurfaces, seed.ink);
   return {
     ...brand,
-    text: ensureContrast(brand.text, glowPeak, 4.5),
+    text: ensureContrast(ensureContrast(brand.text, glowPeak, 4.5), brand.soft, 4.5),
   };
 }
 
@@ -391,8 +398,9 @@ export function warmSemanticColors(mode: Mode): WarmSemanticColors {
       role.solid = ensureContrast(role.solid, role.on, 4.5);
       role.hover = ensureContrast(role.hover, role.on, 4.5);
       role.hover = ensureContrast(role.hover, base.bg, fillMin);
-      // Soft current-page chips must stay AA after any soft luminance tweaks.
+      // Soft current-page chips / nav must stay AA after any soft luminance tweaks.
       role.softText = ensureContrast(role.softText, role.soft, 4.5);
+      role.text = ensureContrast(role.text, role.soft, 4.5);
       return [id, role];
     }),
   ) as Record<WarmAccentId, RoleSet>;
@@ -702,6 +710,7 @@ function pushContrastChecks(
     add(`${name}.text on bgSubtle`, role.text, c.bgSubtle);
     add(`${name}.text on surfaceSubtle`, role.text, c.surfaceSubtle);
     add(`${name}.text on surfaceSunken`, role.text, c.surfaceSunken);
+    add(`${name}.text on ${name}.soft`, role.text, role.soft);
     add(`${name}.softText on ${name}.soft`, role.softText, role.soft);
   }
 }
