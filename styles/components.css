@@ -145,15 +145,15 @@
   transform: translateY(0);
 }
 
-/* Header */
+/* Header — opaque surface so scrolled content never shows through the bar */
 .ar-header {
   position: sticky;
   top: 0;
   z-index: 40;
   border-bottom: 1px solid color-mix(in oklab, var(--ar-border) 70%, transparent);
-  background: color-mix(in oklab, var(--ar-surface) 72%, transparent);
-  backdrop-filter: saturate(1.8) blur(18px);
-  -webkit-backdrop-filter: saturate(1.8) blur(18px);
+  background: var(--ar-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .ar-header.is-nav-open {
@@ -296,7 +296,8 @@
   display: none;
 }
 
-@media (max-width: 720px) {
+/* Collapse sticky header nav through tablet so links never overlap actions (768/1024). */
+@media (max-width: 1024px) {
   .ar-header__inner {
     position: relative;
     flex-wrap: nowrap;
@@ -357,7 +358,7 @@ body.ar-nav-locked {
   touch-action: none;
 }
 
-@media (min-width: 721px) {
+@media (min-width: 1025px) {
   .ar-header__menu-btn {
     display: none !important;
   }
@@ -797,9 +798,21 @@ body.ar-nav-locked {
 .ar-btn:disabled,
 .ar-btn[aria-disabled='true'] {
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: 1;
   transform: none;
   box-shadow: none;
+  background: var(--ar-surface-sunken);
+  color: var(--ar-text-disabled);
+  border-color: var(--ar-border);
+}
+
+.ar-btn--primary:disabled,
+.ar-btn--primary[aria-disabled='true'],
+.ar-btn--danger:disabled,
+.ar-btn--danger[aria-disabled='true'] {
+  background: var(--ar-surface-sunken);
+  color: var(--ar-text-disabled);
+  border-color: var(--ar-border);
 }
 
 .ar-btn--sm {
@@ -864,6 +877,21 @@ body.ar-nav-locked {
 
 .ar-btn--ghost:hover:not(:disabled) {
   background: var(--ar-surface-sunken);
+}
+
+.ar-btn--danger {
+  background: var(--ar-danger);
+  color: var(--ar-danger-on);
+  border-color: transparent;
+  box-shadow:
+    var(--ar-shadow-sm),
+    0 0 0 1px color-mix(in oklab, var(--ar-danger) 40%, transparent);
+}
+
+.ar-btn--danger:hover:not(:disabled) {
+  background: var(--ar-danger-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--ar-shadow-md);
 }
 
 .ar-btn__icon {
@@ -957,7 +985,7 @@ body.ar-nav-locked {
 .ar-select select:disabled {
   cursor: not-allowed;
   background: var(--ar-surface-sunken);
-  color: var(--ar-text-muted);
+  color: var(--ar-text-disabled);
 }
 
 .ar-select {

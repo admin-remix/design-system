@@ -23,6 +23,7 @@
     "stories/**/*.ts",
     "stories/**/*.tsx",
     "scripts/**/*.ts",
+    "scripts/**/*.mjs",
     "tests/**/*.ts",
     "tests/**/*.tsx",
     "tailwind/**/*.js"

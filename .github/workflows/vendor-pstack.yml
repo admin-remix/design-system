@@ -18,9 +18,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # This job commits and pushes. Do not cancel in-flight runs mid-push.
+  cancel-in-progress: false
+
 jobs:
   vendor:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/vendor-pstack.sh $SHA

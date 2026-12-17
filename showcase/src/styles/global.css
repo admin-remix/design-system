@@ -20,6 +20,20 @@ body {
   font-weight: 600;
 }
 
+.ar-code-block {
+  margin: 0;
+  padding: var(--ar-space-4);
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-md);
+  background: var(--ar-surface-sunken);
+  color: var(--ar-text);
+  font-family: var(--ar-font-mono);
+  font-size: var(--ar-text-sm);
+  line-height: var(--ar-leading-sm);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
 /* Mesh canvas */
 .ar-mesh-canvas {
   position: absolute;

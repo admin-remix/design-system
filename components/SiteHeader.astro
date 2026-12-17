@@ -161,7 +161,7 @@ const navId = 'ar-site-nav';
       document.addEventListener('astro:page-load', closeOnNav);
       document.addEventListener('astro:before-preparation', closeOnNav);
 
-      const mq = window.matchMedia('(min-width: 721px)');
+      const mq = window.matchMedia('(min-width: 1025px)');
       const sync = () => {
         if (mq.matches) setOpen(false);
       };

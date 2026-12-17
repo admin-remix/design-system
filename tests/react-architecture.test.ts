@@ -51,8 +51,10 @@ const CLIENT_ENTRIES = [
 ] as const;
 
 describe('React library tree-shaking, RSC, and design-bar invariants', () => {
-  it('does not expose a monolithic ./react barrel export', () => {
-    expect(pkg.exports['./react']).toBeUndefined();
+  it('keeps per-component ./react/<entry> exports for tree-shaking (barrel optional)', () => {
+    // Main added an optional ./react barrel for agent/table convenience; per-entry
+    // dist paths remain the tree-shakeable contract for Harbor components.
+    expect(pkg.exports['./react']).toBe('./react/index.ts');
     for (const entry of [...RSC_ENTRIES, ...CLIENT_ENTRIES]) {
       expect(pkg.exports[`./react/${entry}`]).toBeDefined();
     }

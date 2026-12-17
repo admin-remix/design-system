@@ -1,31 +1,54 @@
 ---
 import SiteHeader from '@adminremix/design-system/components/SiteHeader.astro';
 import '../styles/global.css';
-import { resolveMode } from '@adminremix/design-system/theme';
+import { resolveMode, resolvePalette, resolveWarmAccent } from '@adminremix/design-system/theme';
 import { brand, lede, nav, themeLink, toasts } from '../content.ts';
 
 const mode = resolveMode(Astro.url.searchParams);
+const onWarmLab = Astro.url.pathname === '/warm' || Astro.url.pathname === '/warm/';
+const palette = onWarmLab ? 'warm' : resolvePalette(Astro.url.searchParams);
+const warmAccent = resolveWarmAccent(Astro.url.searchParams);
 const themeLabel = mode === 'dark' ? themeLink.toLight : themeLink.toDark;
-const themeHref = mode === 'dark' ? Astro.url.pathname : `${Astro.url.pathname}?theme=dark`;
-const preview = Astro.url.searchParams.has('theme');
+const themeParams = new URLSearchParams(Astro.url.searchParams);
+if (mode === 'dark') themeParams.delete('theme');
+else themeParams.set('theme', 'dark');
+const themeQuery = themeParams.toString();
+const themeHref = themeQuery ? `${Astro.url.pathname}?${themeQuery}` : Astro.url.pathname;
+const preview = Astro.url.searchParams.has('theme') || Astro.url.searchParams.has('palette');
+const htmlAccent = palette === 'warm' ? warmAccent : undefined;
 
 /* Primary row only — secondary links live in-page anchors; keeps one horizontal header. */
 const headerLinks = nav.links.map((link) => ({ href: link.href, label: link.label }));
 ---
 
 <!doctype html>
-<html lang="en" data-theme={mode}>
+<html
+  lang="en"
+  data-theme={mode}
+  data-palette={palette === 'warm' ? 'warm' : undefined}
+  data-accent={htmlAccent}
+>
   <head>
     <script is:inline>
       /* Module scripts are deferred, so the query theme has to land before the stylesheet. */
       (function () {
         var params = new URLSearchParams(location.search);
         var theme = params.get('theme');
-        document.documentElement.setAttribute(
-          'data-theme',
-          theme === 'dark' || theme === 'light' ? theme : 'light',
-        );
-        if (!params.has('theme')) return;
+        var palette = params.get('palette');
+        var accent = params.get('accent');
+        var root = document.documentElement;
+        var onWarmLab = location.pathname === '/warm' || location.pathname === '/warm/';
+        root.setAttribute('data-theme', theme === 'dark' || theme === 'light' ? theme : 'light');
+        if (palette === 'warm' || onWarmLab) {
+          root.setAttribute('data-palette', 'warm');
+          root.setAttribute(
+            'data-accent',
+            accent === 'ink' || accent === 'sage' || accent === 'clay' ? accent : 'ink',
+          );
+        } else {
+          root.removeAttribute('data-palette');
+        }
+        if (!params.has('theme') && !params.has('palette') && !onWarmLab) return;
         var robots = document.createElement('meta');
         robots.name = 'robots';
         robots.content = 'noindex';

@@ -6,15 +6,71 @@ on:
     tags: ['v*']
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
+  changes:
+    runs-on: ${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 5
+    outputs:
+      heavy: ${{ steps.classify.outputs.heavy }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: classify
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          heavy=true
+          reason=default
+
+          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            reason=tag
+          elif [[ "${{ github.event_name }}" == "push" && "${{ github.ref }}" == "refs/heads/main" ]]; then
+            reason=main-push
+          elif [[ "${{ github.event_name }}" == "push" ]]; then
+            before="${{ github.event.before }}"
+            if [[ -z "$before" || "$before" =~ ^0+$ ]]; then
+              reason=unknown-before
+            elif ! git cat-file -e "${before}^{commit}" 2>/dev/null; then
+              reason=missing-before
+            else
+              mapfile -t files < <(git diff --name-only "$before" "${{ github.sha }}")
+              heavy="$(printf '%s\n' "${files[@]-}" | node --experimental-strip-types scripts/ci-change-classifier.ts --stdin)"
+              reason=push-diff
+            fi
+          elif [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            base_ref="${{ github.base_ref }}"
+            git fetch --no-tags origin "$base_ref"
+            mapfile -t files < <(git diff --name-only "origin/${base_ref}...${{ github.sha }}")
+            heavy="$(printf '%s\n' "${files[@]-}" | node --experimental-strip-types scripts/ci-change-classifier.ts --stdin)"
+            reason=pull-request
+          else
+            reason=unknown-event
+          fi
+
+          echo "heavy=${heavy}" >> "$GITHUB_OUTPUT"
+          echo "classified heavy=${heavy} reason=${reason}"
+
   test:
-    runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.result == 'success' && needs.changes.outputs.heavy == 'true'
+    runs-on: ${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            showcase/package-lock.json
+      - run: npm ci --no-audit --no-fund
       - name: tokens.css is generated from src/tokens.ts
         run: npm run tokens && git diff --exit-code styles/tokens.css
       - name: React ESM build is committed
@@ -30,9 +86,32 @@ jobs:
       - name: Storybook axe + visual + overflow
         run: npm run test:storybook
       - name: Showcase build
-        run: npm install --no-audit --no-fund --prefix showcase && npm run build --prefix showcase
+        run: npm ci --no-audit --no-fund --prefix showcase && npm run build --prefix showcase
       - name: Tag matches package.json version
         if: startsWith(github.ref, 'refs/tags/v')
         run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
       - name: Installed files
         run: npm pack --dry-run
+
+  ci:
+    needs: [changes, test]
+    if: always()
+    runs-on: ${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}
+    timeout-minutes: 5
+    steps:
+      - name: Require test when code changed
+        run: |
+          set -euo pipefail
+          changes="${{ needs.changes.result }}"
+          heavy="${{ needs.changes.outputs.heavy }}"
+          test_result="${{ needs.test.result }}"
+
+          if [ "$changes" != "success" ]; then
+            echo "change detection result=${changes} (must succeed)"
+            exit 1
+          fi
+          if [ "$heavy" = "true" ] && [ "$test_result" != "success" ]; then
+            echo "test required for heavy changes; result=${test_result}"
+            exit 1
+          fi
+          echo "CI gate passed (heavy=${heavy}, test=${test_result})"

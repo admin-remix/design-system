@@ -33,10 +33,18 @@ textarea {
   font: inherit;
 }
 
-button:not([data-slot]),
-input:not([data-slot]),
-select:not([data-slot]),
-textarea:not([data-slot]) {
+/*
+  Zero-specificity reset so Tailwind / utility `color` classes (e.g.
+  `.text-primary-foreground`) win over this inherit. Without :where(),
+  `button:not([data-slot])` (0,1,1) beat `.text-*-foreground` (0,1,0) and
+  painted body text onto ink/primary fills — black-on-black.
+*/
+:where(
+  button:not([data-slot]),
+  input:not([data-slot]),
+  select:not([data-slot]),
+  textarea:not([data-slot])
+) {
   color: inherit;
 }
 
@@ -77,7 +85,7 @@ p {
   text-wrap: pretty;
 }
 
-a:not([data-slot]):not(.ar-btn):not(.ar-brand):not(.ar-nav a):not(.ar-logo-strip__mark):not(.ar-footer__links a):not(.ar-card):not(.ar-skip) {
+a:not([data-slot]):not(.ar-btn):not(.ar-brand):not(.ar-nav a):not(.ar-logo-strip__mark):not(.ar-footer__links a):not(.ar-card):not(.ar-skip):not(.warm-lab-nav__link) {
   color: var(--ar-brand-text);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
