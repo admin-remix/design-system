@@ -39,6 +39,7 @@ export const nav = {
     { href: href(ids.tour), label: 'Product tour band' },
     { href: href(ids.pricing), label: 'Plan table' },
     { href: '/components', label: 'Interactive kit' },
+    { href: '/react', label: 'React kit' },
   ],
   more: {
     label: 'More sections',
@@ -51,7 +52,7 @@ export const nav = {
   },
 } as const;
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'lg';
 
 export function buttonClass(variant: ButtonVariant, size?: ButtonSize): string {

@@ -16,8 +16,8 @@ Apps and sites import **only** from `@adminremix/design-system`. They never impo
 | `@adminremix/design-system/motion.css` | Tailwind / split imports | Reveal, stagger, lift, tilt, gradient drift |
 | `@adminremix/design-system/ui-sdk.css` | Alias | Same as `ui-bridge.css` (Harbor → UI SDK variable bridge) |
 | `@adminremix/design-system/ui-bridge.css` | Tailwind / split imports | `--ui-*` bridged from `--ar-*` |
-| `@adminremix/design-system/tokens` | TS apps | Typed Harbor palette, type scale, space, radius, motion |
-| `@adminremix/design-system/theme` | Any | `resolveMode` for `?theme=dark` review links |
+| `@adminremix/design-system/tokens` | TS apps | Typed Harbor + opt-in warm paper palette, type scale, space, radius, motion |
+| `@adminremix/design-system/theme` | Any | `resolveMode` for `?theme=dark`, `resolvePalette` for `?palette=warm`, `resolveWarmAccent` for `?accent=ink|clay|sage` (ink default) |
 | `@adminremix/design-system/color` | TS apps | OKLCH helpers used by the token pipeline |
 | `@adminremix/design-system/motion` | Sites | `initHarborMotion` / reveal / counters / magnetic / product video / tour / tilt |
 | `@adminremix/design-system/tailwind-preset` | Tailwind apps | Preset wired to Harbor CSS variables |
@@ -29,6 +29,10 @@ Apps and sites import **only** from `@adminremix/design-system`. They never impo
 | `@adminremix/design-system/vue` | AssetRemix (Vue) | Harbor-named Vue parts for interactive components |
 | `@adminremix/design-system/vue/<name>` | AssetRemix (Vue) | One interactive component |
 | `@adminremix/design-system/vue/agent` | AssetRemix (Vue) | Vue `createAgent` bridge |
+| `@adminremix/design-system/react` | AssetRemix (React / Next.js) | Harbor-named React parts for interactive components |
+| `@adminremix/design-system/react/<name>` | AssetRemix (React / Next.js) | One interactive component (button, field, dialog, …) |
+| `@adminremix/design-system/react/agent` | AssetRemix (React / Next.js) | React `createAgent` bridge |
+| `@adminremix/design-system/react/table` | AssetRemix (React / Next.js) | Table styling primitives (`Table`, `TableRow`, …) |
 | `@adminremix/design-system/components/*` | Astro sites | Static Astro marketing components (see below) |
 
 Static marketing pieces are **CSS classes** under the `ar-` prefix, with optional Astro wrappers under `components/`. No framework import required beyond the stylesheet for class-only usage.
@@ -72,11 +76,12 @@ Utility classes: `.ar-text-gradient`, `.ar-section--angled`, `.ar-card--glass`, 
    `qg-vue/no-direct-ui-sdk-import` and `qg-frontend/no-direct-ui-sdk-import`.
    No public export path of this package re-exports a `@ui-sdk/*` module specifier for apps to copy.
 2. Web tags are Harbor-prefixed (`ar-accordion`, `ar-dialog`, …), not `ui-*`.
-3. Vue exports use Harbor names (`Accordion`, `Dialog`, …) from our package paths only.
-4. `@ui-sdk/core`, `@ui-sdk/web`, and `@ui-sdk/vue` are dependencies of this package only. Consumers do not add them to their own `package.json`.
+3. Vue and React exports use Harbor names (`Accordion`, `Dialog`, …) from our package paths only.
+4. `@ui-sdk/core`, `@ui-sdk/web`, `@ui-sdk/vue`, and `@ui-sdk/react` are dependencies of this package. Consumers do not add them.
 5. Pin exact beta versions here. Bump them in this repo only.
 6. Public API changes are **additive**. Do not rename existing CSS classes, Astro props, or export paths used by the marketing site.
 7. **`package.json` `sideEffects` must keep `web/` (and `vue/`) registration modules.** Side-effect-only imports like `import '@adminremix/design-system/web'` or `/client` call `createParts` / register `ar-*` custom elements. A consumer (or shim) that rewrites this package’s `sideEffects` to only `*.css` will let Vite/Rollup tree-shake those registrations out and every interactive control goes dead. Do not narrow `sideEffects` to CSS-only. See `tests/side-effects-bundle.test.ts`.
+8. React entries start with `'use client'` so Next.js App Router can import them from Server Components. Table styling primitives are Harbor-owned (no UI SDK table); interactive parts re-export `@ui-sdk/react/*` under Harbor paths only.
 
 ## Agent-ready goal
 

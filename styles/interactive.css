@@ -29,6 +29,20 @@
   background: var(--ar-accent-hover);
 }
 
+:is(
+  [data-slot='button'][data-disabled] > :is(button, a),
+  [data-slot='button'] > :is(button, a):disabled,
+  :is(button, a)[data-slot='button']:disabled,
+  :is(button, a)[data-slot='button'][aria-disabled='true']
+) {
+  cursor: not-allowed;
+  opacity: 1;
+  background: var(--ar-surface-sunken);
+  color: var(--ar-text-disabled);
+  border-color: var(--ar-border);
+  box-shadow: none;
+}
+
 .ar-btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -77,6 +91,26 @@
   background: var(--ar-surface-sunken);
 }
 
+:is(
+  .ar-button--danger[data-slot='button'],
+  .ar-button--danger [data-slot='button'],
+  .ar-button--danger > :is(button, a),
+  :is(button, a).ar-button--danger
+) {
+  background: var(--ar-danger);
+  color: var(--ar-danger-on);
+  border-color: transparent;
+}
+
+:is(
+  .ar-button--danger[data-slot='button'],
+  .ar-button--danger [data-slot='button'],
+  .ar-button--danger > :is(button, a),
+  :is(button, a).ar-button--danger
+):hover {
+  background: var(--ar-danger-hover);
+}
+
 [data-slot='field'] {
   display: grid;
   gap: var(--ar-space-2);
@@ -98,8 +132,19 @@
   color: var(--ar-danger-text);
 }
 
-:is([data-slot='input'] input, [data-slot='combobox-input'] input, [data-slot='textarea'] textarea, textarea[data-slot='textarea']) {
+/* UI SDK React puts data-slot on the control itself (input[data-slot=input]).
+   Keep the older wrapper form ([data-slot=input] input) for compound / web markup. */
+:is(
+  input[data-slot='input'],
+  input[data-slot='combobox-input'],
+  textarea[data-slot='textarea'],
+  [data-slot='input'] input,
+  [data-slot='combobox-input'] input,
+  [data-slot='textarea'] textarea
+) {
   width: 100%;
+  box-sizing: border-box;
+  height: auto;
   min-height: 2.5rem;
   padding: 0.55rem 0.8rem;
   border: 1px solid var(--ar-border-input);
@@ -107,11 +152,19 @@
   background: var(--ar-surface);
   color: var(--ar-text);
   font-size: var(--ar-text-base);
+  line-height: 1.25;
   box-shadow: none;
   transition: border-color var(--ar-duration-fast) var(--ar-ease-out);
 }
 
-:is([data-slot='input'] input, [data-slot='combobox-input'] input, [data-slot='textarea'] textarea, textarea[data-slot='textarea']):hover:not(:focus-visible) {
+:is(
+  input[data-slot='input'],
+  input[data-slot='combobox-input'],
+  textarea[data-slot='textarea'],
+  [data-slot='input'] input,
+  [data-slot='combobox-input'] input,
+  [data-slot='textarea'] textarea
+):hover:not(:focus-visible) {
   border-color: var(--ar-text-subtle);
 }
 
@@ -242,15 +295,25 @@
 
 :is(
   [data-slot='select-trigger'] > button,
+  button[data-slot='select-trigger'],
+  [data-slot='select-trigger']:is(button),
   [data-slot='combobox-trigger'] > button,
+  button[data-slot='combobox-trigger'],
+  [data-slot='combobox-trigger']:is(button),
   [data-slot='menu-trigger'] > button,
+  button[data-slot='menu-trigger'],
   [data-slot='popover-trigger'] > button,
+  button[data-slot='popover-trigger'],
   [data-slot='dialog-trigger'] > button,
-  [data-slot='navigation-menu-trigger'] > button
+  button[data-slot='dialog-trigger'],
+  [data-slot='navigation-menu-trigger'] > button,
+  button[data-slot='navigation-menu-trigger']
 ) {
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-2);
+  box-sizing: border-box;
+  height: auto;
   min-height: 2.5rem;
   padding: 0.5rem 0.85rem;
   border: 1px solid var(--ar-border-input);
@@ -258,6 +321,8 @@
   background: var(--ar-surface);
   color: var(--ar-text);
   font-weight: 500;
+  font-size: var(--ar-text-base);
+  line-height: 1.25;
   cursor: pointer;
 }
 
@@ -312,29 +377,168 @@
 :is(
   [data-slot='button'] > :is(button, a),
   :is(button, a)[data-slot='button'],
+  input[data-slot='input'],
+  input[data-slot='combobox-input'],
+  textarea[data-slot='textarea'],
   [data-slot='input'] input,
   [data-slot='combobox-input'] input,
   [data-slot='textarea'] textarea,
-  textarea[data-slot='textarea'],
   [data-slot='select-trigger'] > button,
+  button[data-slot='select-trigger'],
+  [data-slot='select-trigger']:is(button),
   [data-slot='accordion-trigger'] > button,
   [data-slot='tabs-tab'] > button,
-  [data-slot='dialog-trigger'] > button
+  [data-slot='dialog-trigger'] > button,
+  button[data-slot='dialog-trigger']
 ):is(:focus-visible, :hover:focus-visible) {
   outline: 2px solid var(--ar-focus);
   outline-offset: 2px;
 }
 
 :is(
+  input[data-slot='input'],
+  input[data-slot='combobox-input'],
+  textarea[data-slot='textarea'],
   [data-slot='input'] input,
   [data-slot='combobox-input'] input,
   [data-slot='textarea'] textarea,
-  textarea[data-slot='textarea'],
-  [data-slot='select-trigger'] > button
+  [data-slot='select-trigger'] > button,
+  button[data-slot='select-trigger'],
+  [data-slot='select-trigger']:is(button)
 ):is(:focus-visible, :hover:focus-visible) {
   border-color: var(--ar-focus);
 }
 
 .ar-cta :is([data-slot='button'] > :is(button, a), :is(button, a)[data-slot='button']):is(:focus-visible, :hover:focus-visible) {
   outline-color: var(--ar-inverse-text);
+}
+
+.ar-table-wrap,
+[data-slot='table-wrap'] {
+  width: 100%;
+  max-width: 100%;
+  /* Always reserve a scrollbar track so wide tables never look silently clipped. */
+  overflow-x: scroll;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-md);
+  background: var(--ar-surface);
+  /* Visible scroll affordance when the table is wider than the viewport. */
+  background-image:
+    linear-gradient(to right, var(--ar-surface), var(--ar-surface)),
+    linear-gradient(to right, var(--ar-surface), var(--ar-surface)),
+    linear-gradient(to right, color-mix(in oklab, var(--ar-text) 28%, transparent), transparent 70%),
+    linear-gradient(to left, color-mix(in oklab, var(--ar-text) 28%, transparent), transparent 70%);
+  background-position:
+    left center,
+    right center,
+    left center,
+    right center;
+  background-repeat: no-repeat;
+  background-size:
+    2.25rem 100%,
+    2.25rem 100%,
+    1.15rem 100%,
+    1.15rem 100%;
+  background-attachment: local, local, scroll, scroll;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--ar-text) 45%, transparent) transparent;
+}
+
+.ar-table-wrap::-webkit-scrollbar,
+[data-slot='table-wrap']::-webkit-scrollbar {
+  height: 0.55rem;
+}
+
+.ar-table-wrap::-webkit-scrollbar-thumb,
+[data-slot='table-wrap']::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--ar-text) 42%, transparent);
+  border-radius: 999px;
+}
+
+.ar-table-wrap::-webkit-scrollbar-track,
+[data-slot='table-wrap']::-webkit-scrollbar-track {
+  background: color-mix(in oklab, var(--ar-surface-sunken) 70%, transparent);
+}
+
+.ar-table,
+[data-slot='table'] {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  caption-side: bottom;
+  font-size: var(--ar-text-sm);
+  line-height: var(--ar-leading-sm);
+  color: var(--ar-text);
+}
+
+.ar-table__caption,
+[data-slot='table-caption'] {
+  margin-top: var(--ar-space-3);
+  color: var(--ar-text-muted);
+  text-align: left;
+}
+
+.ar-table__header,
+[data-slot='table-header'] {
+  border-bottom: 1px solid var(--ar-border);
+}
+
+.ar-table__footer,
+[data-slot='table-footer'] {
+  border-top: 1px solid var(--ar-border);
+  background: var(--ar-surface-sunken);
+  font-weight: 600;
+}
+
+.ar-table__row,
+[data-slot='table-row'] {
+  border-bottom: 1px solid var(--ar-border);
+  transition: background-color var(--ar-duration-fast) var(--ar-ease-out);
+}
+
+.ar-table__body [data-slot='table-row']:hover,
+.ar-table__body .ar-table__row:hover {
+  background: var(--ar-surface-subtle);
+}
+
+.ar-table__head,
+[data-slot='table-head'] {
+  height: 2.75rem;
+  padding: 0 var(--ar-space-3);
+  text-align: left;
+  vertical-align: middle;
+  font-weight: 600;
+  color: var(--ar-text-muted);
+  white-space: nowrap;
+}
+
+.ar-table__cell,
+[data-slot='table-cell'] {
+  padding: var(--ar-space-3);
+  vertical-align: middle;
+}
+
+/* Phone / touch: 44px targets + 16px type so iOS does not zoom on focus. */
+@media (max-width: 767px) {
+  :is(
+    input[data-slot='input'],
+    input[data-slot='combobox-input'],
+    textarea[data-slot='textarea'],
+    [data-slot='input'] input,
+    [data-slot='combobox-input'] input,
+    [data-slot='textarea'] textarea,
+    [data-slot='select-trigger'] > button,
+    button[data-slot='select-trigger'],
+    [data-slot='select-trigger']:is(button),
+    [data-slot='combobox-trigger'] > button,
+    button[data-slot='combobox-trigger'],
+    [data-slot='combobox-trigger']:is(button)
+  ) {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
 }

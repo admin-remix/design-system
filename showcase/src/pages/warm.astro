@@ -1,0 +1,230 @@
+---
+import Base from '../layouts/Base.astro';
+import { buttonClass } from '../content.ts';
+
+const accents = [
+  { id: 'ink', label: 'Ink' },
+  { id: 'clay', label: 'Clay' },
+  { id: 'sage', label: 'Sage' },
+] as const;
+
+const licenses = [
+  { name: 'Lincoln High · 1:1 cart', seats: 420, status: 'Active', renews: '2027-06-30' },
+  { name: 'River District fleet', seats: 180, status: 'Expiring', renews: '2026-04-12' },
+  { name: 'North County labs', seats: 96, status: 'Active', renews: '2027-01-15' },
+  { name: 'Pilot — MES overlay', seats: 24, status: 'Trial', renews: '2026-05-01' },
+];
+---
+
+<Base>
+  <section class="ar-section warm-lab" style="padding-top: 2rem;">
+    <div class="ar-container ar-stack">
+      <div class="ar-section-head">
+        <p class="ar-eyebrow">Warm paper · opt-in</p>
+        <h1>Harbor warm theme lab</h1>
+        <p>
+          Ivory paper, warm ink, one muted accent. Default Harbor is unchanged. Open with
+          <code>?palette=warm</code> (ink default) or <code>&amp;accent=clay|sage</code>.
+        </p>
+      </div>
+
+      <div class="ar-btn-row" role="group" aria-label="Warm accent">
+        {
+          accents.map((accent) => (
+            <button type="button" class="ar-btn ar-btn--secondary ar-btn--sm warm-accent-btn" data-warm-accent={accent.id}>
+              {accent.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="ar-btn-row" id="button-row">
+        <ar-button>
+          <button type="button">Primary</button>
+        </ar-button>
+        <ar-button class="ar-button--secondary">
+          <button type="button" class="ar-button--secondary">Secondary</button>
+        </ar-button>
+        <ar-button class="ar-button--ghost">
+          <button type="button" class="ar-button--ghost">Ghost</button>
+        </ar-button>
+        <ar-button class="ar-button--danger">
+          <button type="button" class="ar-button--danger">Destructive</button>
+        </ar-button>
+        <ar-button disabled>
+          <button type="button" disabled>Disabled</button>
+        </ar-button>
+      </div>
+
+      <div class="ar-stack" id="field-row">
+        <ar-field name="district">
+          <ar-field-label>District name</ar-field-label>
+          <ar-input>
+            <input class="ar-input" name="district" placeholder="e.g. River District" />
+          </ar-input>
+        </ar-field>
+        <ar-field name="seats">
+          <ar-field-label>Seat count</ar-field-label>
+          <ar-input>
+            <input class="ar-input" name="seats" aria-invalid="true" value="abc" />
+          </ar-input>
+          <ar-field-error>Enter a whole number of seats.</ar-field-error>
+        </ar-field>
+      </div>
+
+      <div class="warm-lab-shell">
+        <aside class="warm-lab-nav" aria-label="Sidebar">
+          <p class="ar-eyebrow">AdminRemix</p>
+          <nav class="warm-lab-nav__list">
+            <a class="warm-lab-nav__link" href="#licenses" aria-current="page">Licenses</a>
+            <a class="warm-lab-nav__link" href="#button-row">Devices</a>
+            <a class="warm-lab-nav__link" href="#overlays">Billing</a>
+            <a class="warm-lab-nav__link" href="#toasts">Settings</a>
+          </nav>
+        </aside>
+        <div class="ar-stack" id="licenses">
+          <div class="ar-section-head">
+            <h2>Licenses</h2>
+            <p>Sample list page for AssetRemix / AdminRemix parity review.</p>
+          </div>
+          <div class="ar-table-wrap" tabindex="0" aria-label="Licenses table">
+            <table class="ar-table">
+              <thead class="ar-table__header">
+                <tr class="ar-table__row">
+                  <th class="ar-table__head" scope="col">License</th>
+                  <th class="ar-table__head" scope="col">Seats</th>
+                  <th class="ar-table__head" scope="col">Status</th>
+                  <th class="ar-table__head" scope="col">Renews</th>
+                </tr>
+              </thead>
+              <tbody class="ar-table__body">
+                {
+                  licenses.map((row) => (
+                    <tr class="ar-table__row">
+                      <td class="ar-table__cell">{row.name}</td>
+                      <td class="ar-table__cell">{row.seats}</td>
+                      <td class="ar-table__cell">
+                        <span class="ar-badge">{row.status}</span>
+                      </td>
+                      <td class="ar-table__cell">{row.renews}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="ar-btn-row" id="overlays">
+        <ar-dialog>
+          <ar-dialog-trigger>
+            <button type="button" class={buttonClass('secondary')}>Open dialog</button>
+          </ar-dialog-trigger>
+          <ar-dialog-backdrop hidden />
+          <ar-dialog-content keep-mounted hidden>
+            <ar-dialog-title>Confirm seat change</ar-dialog-title>
+            <ar-dialog-description>
+              Adds 40 seats to River District fleet. Destructive actions stay red.
+            </ar-dialog-description>
+            <ar-dialog-close>
+              <button type="button" class={buttonClass('ghost')}>Cancel</button>
+            </ar-dialog-close>
+          </ar-dialog-content>
+        </ar-dialog>
+        <ar-button id="warm-toast">
+          <button type="button" class={buttonClass('secondary')}>Show toast</button>
+        </ar-button>
+      </div>
+      <div id="toasts" class="ar-fine">Toast region is bottom-end on this page.</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .warm-lab-shell {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .warm-lab-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+  .warm-lab-nav {
+    padding: 1rem;
+    border: 1px solid var(--ar-border);
+    border-radius: var(--ar-radius-md);
+    background: var(--ar-surface);
+  }
+  .warm-lab-nav__list {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .warm-lab-nav a.warm-lab-nav__link {
+    display: block;
+    padding: 0.4rem 0.35rem;
+    border-radius: var(--ar-radius-sm);
+    color: var(--ar-text);
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .warm-lab-nav a.warm-lab-nav__link:hover {
+    background: var(--ar-surface-sunken);
+    color: var(--ar-text);
+  }
+  .warm-lab-nav a.warm-lab-nav__link[aria-current='page'] {
+    background: var(--ar-accent-soft);
+    color: var(--ar-accent-soft-text);
+  }
+  .warm-accent-btn[aria-pressed='true'] {
+    background: var(--ar-accent);
+    color: var(--ar-accent-on);
+    border-color: var(--ar-accent);
+    box-shadow: 0 0 0 1px var(--ar-accent);
+  }
+  .warm-accent-btn[aria-pressed='true']:hover {
+    background: var(--ar-accent-hover);
+    color: var(--ar-accent-on);
+  }
+</style>
+
+<script>
+  import { toast } from '@adminremix/design-system/web/toast';
+  import { syncWarmThemeLink } from '../scripts/register.ts';
+
+  function syncAccentButtons() {
+    const current = document.documentElement.dataset.accent || 'ink';
+    document.querySelectorAll<HTMLButtonElement>('.warm-accent-btn').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.warmAccent === current ? 'true' : 'false');
+    });
+  }
+
+  document.documentElement.dataset.palette = 'warm';
+  if (!document.documentElement.dataset.accent) {
+    document.documentElement.dataset.accent = 'ink';
+  }
+  syncAccentButtons();
+  syncWarmThemeLink();
+
+  document.querySelectorAll('.warm-accent-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = (btn as HTMLElement).dataset.warmAccent;
+      if (!id) return;
+      document.documentElement.dataset.palette = 'warm';
+      document.documentElement.dataset.accent = id;
+      const url = new URL(location.href);
+      url.searchParams.set('palette', 'warm');
+      url.searchParams.set('accent', id);
+      history.replaceState({}, '', url);
+      syncAccentButtons();
+      syncWarmThemeLink();
+    });
+  });
+
+  document.querySelector('#warm-toast')?.addEventListener('action', () => {
+    toast('Draft saved', { description: 'Warm paper toast on the selected accent.' });
+  });
+</script>

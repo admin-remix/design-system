@@ -2,6 +2,8 @@
 
 Harbor is AdminRemix’s shared look: the **Shuffle** brand (Night Vinyl ink, Coral Ink actions, Ultraviolet–Apricot–Coral mesh), Bricolage Grotesque + Inter, and product accents with light/dark mode. This package is the **only** place apps should import for UI. Under the hood, Harbor styles sit on [UI SDK](https://ui-sdk.dev/docs) behaviors (keyboard, focus, ARIA, agent actions). **Do not import `@ui-sdk/*` from an app or site** — change UI SDK or Harbor here once, and every consumer picks it up.
 
+**Warm paper (opt-in, not default):** set `data-palette="warm"` on `<html>` (or `?palette=warm`). Default accent is **ink** (charcoal); optional `data-accent="clay" | "sage"`. Same ivory neutrals for all three accents; red stays on destructive only. Optional heading serif lives at `--ar-font-serif` (Literata / Source Serif 4); Inter remains the default body and display stack unless an app re-points `--ar-font-display`. Preview lab: `/warm`.
+
 Brand kit (logo, favicons, OFL fonts): see [`docs/BRAND.md`](docs/BRAND.md).
 
 UI SDK is **beta**. This package pins exact versions (`0.1.0-beta.5`). Expect occasional breaking changes when we bump the pin.
@@ -30,7 +32,7 @@ Local monorepo / marketing site workspace:
 
 or `"file:../design-system"` while developing against a sibling clone.
 
-Do **not** add `@ui-sdk/core`, `@ui-sdk/web`, or `@ui-sdk/vue` to the app — they are dependencies of this package.
+Do **not** add `@ui-sdk/core`, `@ui-sdk/web`, `@ui-sdk/vue`, or `@ui-sdk/react` to the app — they are dependencies of this package.
 
 Do **not** shim or override this package’s `sideEffects` to CSS-only (`["*.css"]`). Vite production builds will drop `import '@adminremix/design-system/web'` / `/client` and no `ar-*` elements will register. Keep our published `sideEffects` (CSS + `web/**` + `vue/**`).
 
@@ -92,6 +94,20 @@ import { Accordion, AccordionItem, AccordionHeader, AccordionTrigger, AccordionP
 
 Agent bridge: `@adminremix/design-system/vue/agent`.
 
+## AssetRemix (React / Next.js)
+
+```ts
+import '@adminremix/design-system/styles.css'
+import { Button } from '@adminremix/design-system/react/button'
+import { Field, FieldLabel } from '@adminremix/design-system/react/field'
+import { Input } from '@adminremix/design-system/react/input'
+import { createAgent } from '@adminremix/design-system/react/agent'
+```
+
+Prefer per-component entries (`./react/button`, `./react/dialog`, …) for tree-shaking. `./react/table` is Harbor CSS + React wrappers (no UI SDK table). Entries include `'use client'` for App Router.
+
+Agent bridge: `@adminremix/design-system/react/agent`.
+
 ## Theming
 
 | Attribute | Values | Effect |
@@ -118,9 +134,15 @@ GitHub Actions jobs use the org variable `CI_RUNNER`.
 - Unset (default): Blacksmith (`blacksmith-2vcpu-ubuntu-2404`).
 - Set to `ubuntu-latest` (or another GitHub-hosted label): GitHub-hosted runners.
 
-Heavy jobs may use `CI_RUNNER_LARGE` (default `blacksmith-4vcpu-ubuntu-2404`). Prefer the 2-vCPU default when the job fits, because larger runners spend free minutes faster.
+Default jobs use `${{ vars.CI_RUNNER || 'blacksmith-2vcpu-ubuntu-2404' }}`.
+
+Large jobs must use `${{ vars.CI_RUNNER_LARGE || vars.CI_RUNNER || 'blacksmith-4vcpu-ubuntu-2404' }}` so setting `CI_RUNNER` alone moves every job (including large ones) back to GitHub-hosted. Prefer the 2-vCPU default when the job fits, because larger runners spend free minutes faster.
+
+This repo does not call `admin-remix/quality-gates` today. If a workflow starts using those reusable workflows, do not pin `@v1` while that tag still hard-codes `ubuntu-latest`. Pin the Blacksmith fix instead (`admin-remix/quality-gates` @ `6ce9a50b51a9c262d9fa534a7183bd431023318d`, from [quality-gates#9](https://github.com/admin-remix/quality-gates/pull/9)) until `v1` moves.
 
 Blacksmith transparent cache covers `actions/setup-node` and `actions/cache` on Blacksmith runners, so those stay on the upstream actions.
+
+Docs-only pull requests (paths limited to `*.md`, `docs/`, `.agents/`, `.cursor/`) skip the heavy `test` job. Push to `main` and every `v*` tag always run the full `test` job (so release tags still lint, test, `npm pack`, and check tag vs `package.json`). Empty or unknown diffs are treated as heavy. The always-running `ci` job fails if change detection fails or cancels, or if the change is heavy and `test` did not succeed. Prefer requiring the `ci` check rather than `test`.
 
 ## Release
 

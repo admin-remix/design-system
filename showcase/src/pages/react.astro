@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { ReactShowcase } from '../components/react/ReactShowcase.tsx';
+import { buttonClass } from '../content.ts';
+---
+
+<Base>
+  <section class="ar-hero ar-hero--compact">
+    <div class="ar-mesh ar-mesh--static" aria-hidden="true">
+      <span class="ar-mesh__blob ar-mesh__blob--a"></span>
+      <span class="ar-mesh__blob ar-mesh__blob--b"></span>
+      <span class="ar-mesh__blob ar-mesh__blob--c"></span>
+    </div>
+    <div class="ar-container">
+      <div class="ar-hero__inner ar-reveal">
+        <p class="ar-eyebrow ar-eyebrow--pill">React lab</p>
+        <h1 class="ar-hero__title">Harbor <em>React</em> parts</h1>
+        <p class="ar-hero__lede">
+          UI SDK behaviors under Harbor tokens — apps import only `@adminremix/design-system/react/*`.
+        </p>
+        <div class="ar-hero__actions">
+          <a class={buttonClass('secondary')} href="/components">Web components lab</a>
+          <a class={buttonClass('ghost')} href="/">Back to landing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ReactShowcase client:only="react" />
+</Base>
