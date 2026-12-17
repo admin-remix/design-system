@@ -1,7 +1,7 @@
 import * as react from 'react';
 import { ReactNode } from 'react';
 import { Toaster as Toaster$1 } from '@ui-sdk/react/toast';
-export { createToaster, toast } from '@ui-sdk/react/toast';
+export { Toast, ToastAction, ToastClose, ToastDescription, ToastRegion, ToastTitle, createToaster, toast } from '@ui-sdk/react/toast';
 
 type Toaster = Toaster$1<ReactNode>;
 type ToastPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';

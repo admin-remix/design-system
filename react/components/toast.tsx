@@ -117,4 +117,13 @@ export function useToast(): Toaster {
   return useContext(ToasterContext);
 }
 
-export { createToaster, globalToast as toast };
+export {
+  createToaster,
+  globalToast as toast,
+  UiToast as Toast,
+  UiToastAction as ToastAction,
+  UiToastClose as ToastClose,
+  UiToastDescription as ToastDescription,
+  UiToastRegion as ToastRegion,
+  UiToastTitle as ToastTitle,
+};

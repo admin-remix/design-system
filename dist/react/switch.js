@@ -1,9 +1,11 @@
 'use client';
 "use client";
 import {
-  Switch
-} from "./chunk-X32QELIV.js";
+  Switch,
+  SwitchThumb
+} from "./chunk-COFRDEZH.js";
 import "./chunk-VEA7N46C.js";
 export {
-  Switch
+  Switch,
+  SwitchThumb
 };

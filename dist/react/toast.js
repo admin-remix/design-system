@@ -82,7 +82,13 @@ function useToast() {
   return useContext(ToasterContext);
 }
 export {
+  UiToast as Toast,
+  UiToastAction as ToastAction,
+  UiToastClose as ToastClose,
+  UiToastDescription as ToastDescription,
   ToastProvider,
+  UiToastRegion as ToastRegion,
+  UiToastTitle as ToastTitle,
   ToastViewport,
   createToaster,
   globalToast as toast,

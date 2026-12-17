@@ -14,8 +14,8 @@ import {
   CheckboxIndicator
 } from "@ui-sdk/react/checkbox";
 import { jsx, jsxs } from "react/jsx-runtime";
-function Checkbox({ label, description, className, ...props }) {
-  const control = /* @__PURE__ */ jsx(UiCheckbox, { "data-slot": "checkbox", className: cn("ar-r-checkbox", !label && className), ...props, children: /* @__PURE__ */ jsx(CheckboxIndicator, { className: "ar-r-checkbox__indicator", children: (state) => state.indeterminate ? /* @__PURE__ */ jsx(MinusIcon, { width: 12, height: 12, strokeWidth: 2.75 }) : /* @__PURE__ */ jsx(CheckIcon, { width: 12, height: 12, strokeWidth: 2.75 }) }) });
+function Checkbox({ label, description, className, children, ...props }) {
+  const control = /* @__PURE__ */ jsx(UiCheckbox, { "data-slot": "checkbox", className: cn("ar-r-checkbox", !label && className), ...props, children: children ?? /* @__PURE__ */ jsx(CheckboxIndicator, { className: "ar-r-checkbox__indicator", children: (state) => state.indeterminate ? /* @__PURE__ */ jsx(MinusIcon, { width: 12, height: 12, strokeWidth: 2.75 }) : /* @__PURE__ */ jsx(CheckIcon, { width: 12, height: 12, strokeWidth: 2.75 }) }) });
   if (!label && !description) return control;
   return /* @__PURE__ */ jsxs("label", { className: cn("ar-r-choice", props.disabled && "ar-r-choice--disabled", className), children: [
     control,
@@ -46,6 +46,7 @@ function CheckboxGroup({
 }
 
 export {
+  CheckboxIndicator,
   Checkbox,
   CheckboxGroup
 };
