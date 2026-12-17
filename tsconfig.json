@@ -20,6 +20,8 @@
     "vue/**/*.ts",
     "react/**/*.ts",
     "react/**/*.tsx",
+    "stories/**/*.ts",
+    "stories/**/*.tsx",
     "scripts/**/*.ts",
     "scripts/**/*.mjs",
     "tests/**/*.ts",

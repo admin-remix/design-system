@@ -1,11 +1,13 @@
 import { getViteConfig } from 'astro/config';
+import react from '@vitejs/plugin-react';
 
 export default getViteConfig(
   {
+    plugins: [react()],
     test: {
-      include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
+      include: ['tests/**/*.test.{ts,tsx}'],
       exclude: ['tests/e2e/**', 'node_modules/**'],
-      setupFiles: ['tests/react/setup.ts'],
+      setupFiles: ['./tests/setup.ts', './tests/react/setup.ts'],
     },
   },
   { logLevel: 'error' },

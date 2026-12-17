@@ -173,6 +173,16 @@ const STATUS_SEEDS = {
   info: SHUFFLE.violet500,
 } as const;
 
+/**
+ * Product application action seeds (AssetRemix violet/purple family + info blue).
+ * Red/coral is strictly reserved for destructive actions (`status.danger`) and validation errors.
+ */
+export const APP_SEEDS = {
+  action: '#7957d5',
+  actionInfo: '#116fd6',
+} as const;
+
+
 export interface RoleSet {
   solid: string;
   hover: string;
@@ -186,10 +196,13 @@ export interface RoleSet {
 export interface SemanticColors {
   bg: string;
   bgSubtle: string;
+  bgApp: string;
   surface: string;
   surfaceSubtle: string;
+  surfaceMuted: string;
   surfaceSunken: string;
   border: string;
+  borderSubtle: string;
   borderStrong: string;
   borderInput: string;
   text: string;
@@ -203,6 +216,9 @@ export interface SemanticColors {
   inverseMuted: string;
   inverseBorder: string;
   focus: string;
+  appFocus: string;
+  action: RoleSet;
+  actionInfo: RoleSet;
   brand: RoleSet;
   products: Record<AccentId, RoleSet>;
   status: Record<keyof typeof STATUS_SEEDS, RoleSet>;
@@ -288,20 +304,45 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
   const canvas = seed.canvas;
   const bg = light ? paper : canvas;
   const bgSubtle = light ? mix(paper, 0.55, SHUFFLE.white) : neutral(seed, 0.18, 1.4);
+  const harborApp = seed.id === 'harbor';
+  // Harbor product chrome: Linear/Attio zinc neutrals. Warm/other palettes keep paper-tinted surfaces.
+  const bgApp = harborApp
+    ? (light ? '#fafafa' : '#120e22')
+    : (light ? mix(paper, 0.2, SHUFFLE.white) : neutral(seed, 0.16, 1.4));
   const surface = light ? SHUFFLE.white : neutral(seed, 0.2, 1.4);
-  const surfaceSubtle = light ? mix(paper, 0.35, SHUFFLE.white) : neutral(seed, 0.225, 1.4);
+  const surfaceSubtle = harborApp
+    ? (light ? '#f4f4f5' : neutral(seed, 0.225, 1.4))
+    : (light ? mix(paper, 0.35, SHUFFLE.white) : neutral(seed, 0.225, 1.4));
+  const surfaceMuted = harborApp
+    ? (light ? '#f4f4f5' : neutral(seed, 0.24, 1.3))
+    : (light ? mix(paper, 0.45, SHUFFLE.white) : neutral(seed, 0.24, 1.3));
   const sunkenMix = seed.id === 'harbor' ? SHUFFLE.apricot300 : seed.mesh.cyan;
   const surfaceSunken = light ? mix(sunkenMix, 0.12, paper) : neutral(seed, 0.145, 1.4);
-  const border = light ? neutral(seed, 0.88) : neutral(seed, 0.3, 1.4);
-  const borderStrong = light ? neutral(seed, 0.8) : neutral(seed, 0.4, 1.4);
-  const borderInput = ensureContrast(light ? neutral(seed, 0.68) : neutral(seed, 0.5, 1.3), surface, 3);
+  const border = harborApp
+    ? (light ? '#e4e4e7' : neutral(seed, 0.3, 1.4))
+    : (light ? neutral(seed, 0.88) : neutral(seed, 0.3, 1.4));
+  const borderSubtle = harborApp
+    ? (light ? '#f4f4f5' : neutral(seed, 0.25, 1.2))
+    : (light ? neutral(seed, 0.92) : neutral(seed, 0.25, 1.2));
+  const borderStrong = harborApp
+    ? (light ? '#d4d4d8' : neutral(seed, 0.4, 1.4))
+    : (light ? neutral(seed, 0.8) : neutral(seed, 0.4, 1.4));
+  const borderInput = ensureContrast(
+    harborApp
+      ? (light ? '#d4d4d8' : neutral(seed, 0.5, 1.3))
+      : (light ? neutral(seed, 0.68) : neutral(seed, 0.5, 1.3)),
+    surface,
+    3,
+  );
   const text = light ? seed.ink : paper;
   let textMuted = ensureContrast(light ? neutral(seed, 0.42, 1.6) : neutral(seed, 0.78, 1.0), bgSubtle, 4.5);
   textMuted = ensureContrast(textMuted, surfaceSunken, 4.5);
+  textMuted = ensureContrast(textMuted, surfaceMuted, 4.5);
   let textSubtle = ensureContrast(light ? neutral(seed, 0.5, 1.6) : neutral(seed, 0.7, 1.0), bgSubtle, 4.5);
   textSubtle = ensureContrast(textSubtle, surfaceSunken, 4.5);
+  textSubtle = ensureContrast(textSubtle, surfaceMuted, 4.5);
   let textDisabled = ensureContrast(light ? neutral(seed, 0.55, 1.2) : neutral(seed, 0.62, 1.0), surface, 4.5);
-  textDisabled = [bg, bgSubtle, surfaceSubtle, surfaceSunken].reduce(
+  textDisabled = [bg, bgSubtle, bgApp, surfaceSubtle, surfaceMuted, surfaceSunken].reduce(
     (color, next) => ensureContrast(color, next, 4.5),
     textDisabled,
   );
@@ -320,7 +361,9 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
   const glowBase = seed.mesh.indigo;
   const glowAlpha = light ? 0.26 : 0.34;
   const glowPeak = mix(glowBase, glowAlpha, bg);
-  const roleSurfaces = [bgSubtle, surface, surfaceSubtle, surfaceSunken, bg];
+  const roleSurfaces = [bgSubtle, bgApp, surface, surfaceSubtle, surfaceMuted, surfaceSunken, bg];
+  const action = roleSet(APP_SEEDS.action, mode, roleSurfaces, seed.ink);
+  const actionInfo = roleSet(APP_SEEDS.actionInfo, mode, roleSurfaces, seed.ink);
   const brand = buildBrand(seed, mode, roleSurfaces, glowPeak);
   const products = {
     adminremix: brand,
@@ -336,10 +379,13 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
   return {
     bg,
     bgSubtle,
+    bgApp,
     surface,
     surfaceSubtle,
+    surfaceMuted,
     surfaceSunken,
     border,
+    borderSubtle,
     borderStrong,
     borderInput,
     text,
@@ -352,6 +398,9 @@ export function semanticColors(seed: PaletteSeed, mode: Mode): SemanticColors {
     inverseMuted,
     inverseBorder,
     focus: brand.text,
+    appFocus: action.text,
+    action,
+    actionInfo,
     brand,
     products,
     status,
@@ -489,22 +538,26 @@ export const space = {
   32: '8rem',
 } as const;
 
+/** 6–8px product radius scale (Linear / Attio / shadcn-adjacent). */
 export const radius = {
   xs: '4px',
-  sm: '8px',
-  md: '10px',
-  lg: '14px',
-  xl: '18px',
-  '2xl': '24px',
+  sm: '6px',
+  md: '8px',
+  lg: '10px',
+  xl: '12px',
+  '2xl': '16px',
   full: '9999px',
 } as const;
 
+/** Product UI motion: 150ms ease for interactive chrome. */
 export const motion = {
-  duration: { fast: '140ms', base: '220ms', slow: '380ms', drift: '18s' },
+  duration: { fast: '150ms', base: '150ms', slow: '250ms', drift: '18s' },
   ease: {
     out: 'cubic-bezier(0.16, 1, 0.3, 1)',
     inOut: 'cubic-bezier(0.65, 0, 0.35, 1)',
     spring: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    /** Alias used by app chrome transitions. */
+    ease: 'ease',
   },
 } as const;
 
@@ -529,13 +582,14 @@ function roleVars(prefix: string, role: RoleSet): string[] {
 }
 
 function layeredShadow(color: string, mode: Mode): Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', string> {
-  const a = (n: number) => withAlpha(color, mode === 'light' ? n : n * 1.6);
+  // Minimal elevation — hairline borders carry hierarchy more than shadows.
+  const a = (n: number) => withAlpha(color, mode === 'light' ? n : n * 1.5);
   return {
-    xs: `0 1px 1px ${a(0.04)}, 0 1px 2px ${a(0.04)}`,
-    sm: `0 1px 2px ${a(0.05)}, 0 4px 12px ${a(0.06)}`,
-    md: `0 2px 4px ${a(0.04)}, 0 8px 24px ${a(0.08)}, 0 16px 40px ${a(0.06)}`,
-    lg: `0 4px 8px ${a(0.05)}, 0 16px 40px ${a(0.1)}, 0 32px 64px ${a(0.08)}`,
-    xl: `0 8px 16px ${a(0.06)}, 0 24px 48px ${a(0.12)}, 0 48px 80px ${a(0.1)}`,
+    xs: `0 1px 2px ${a(0.04)}`,
+    sm: `0 1px 2px ${a(0.05)}`,
+    md: `0 2px 8px ${a(0.06)}`,
+    lg: `0 4px 16px ${a(0.08)}`,
+    xl: `0 8px 24px ${a(0.1)}`,
   };
 }
 
@@ -559,10 +613,13 @@ function colorVars(colors: SemanticColors, mode: Mode): string[] {
     ...shuffleVars(),
     `--ar-bg: ${colors.bg};`,
     `--ar-bg-subtle: ${colors.bgSubtle};`,
+    `--ar-bg-app: ${colors.bgApp};`,
     `--ar-surface: ${colors.surface};`,
     `--ar-surface-subtle: ${colors.surfaceSubtle};`,
+    `--ar-surface-muted: ${colors.surfaceMuted};`,
     `--ar-surface-sunken: ${colors.surfaceSunken};`,
     `--ar-border: ${colors.border};`,
+    `--ar-border-subtle: ${colors.borderSubtle};`,
     `--ar-border-strong: ${colors.borderStrong};`,
     `--ar-border-input: ${colors.borderInput};`,
     `--ar-text: ${colors.text};`,
@@ -575,7 +632,10 @@ function colorVars(colors: SemanticColors, mode: Mode): string[] {
     `--ar-inverse-muted: ${colors.inverseMuted};`,
     `--ar-inverse-border: ${colors.inverseBorder};`,
     `--ar-focus: ${colors.focus};`,
+    `--ar-app-focus: ${colors.appFocus};`,
     ...roleVars('--ar-brand', colors.brand),
+    ...roleVars('--ar-action', colors.action),
+    ...roleVars('--ar-action-info', colors.actionInfo),
     ...ACCENTS.flatMap((id) => roleVars(`--ar-product-${id}`, colors.products[id])),
     ...Object.entries(colors.status).flatMap(([key, role]) => roleVars(`--ar-${key}`, role)),
     `--ar-glow-a: ${colors.glowA};`,
@@ -620,10 +680,15 @@ export function renderTokensCss(): string {
     `--ar-ease-out: ${motion.ease.out};`,
     `--ar-ease-in-out: ${motion.ease.inOut};`,
     `--ar-ease-spring: ${motion.ease.spring};`,
+    `--ar-ease: ${motion.ease.ease};`,
     `--ar-container: 1160px;`,
     `--ar-container-narrow: 720px;`,
     `--ar-gutter: 1.5rem;`,
-    `--ar-header-height: 64px;`,
+    `--ar-header-height: 52px;`,
+    `--ar-sidebar-width: 240px;`,
+    `--ar-sidebar-collapsed: 56px;`,
+    `--ar-topbar-height: 52px;`,
+    `--ar-drawer-max-width: 420px;`,
   ];
   const parts = [
     '/* Generated by scripts/build-tokens.ts from src/tokens.ts. Do not edit by hand. */\n',
@@ -728,8 +793,10 @@ function pushContrastChecks(
   for (const [name, bg] of Object.entries({
     bg: c.bg,
     bgSubtle: c.bgSubtle,
+    bgApp: c.bgApp,
     surface: c.surface,
     surfaceSubtle: c.surfaceSubtle,
+    surfaceMuted: c.surfaceMuted,
     surfaceSunken: c.surfaceSunken,
   })) {
     add(`text on ${name}`, c.text, bg);
@@ -737,6 +804,7 @@ function pushContrastChecks(
     add(`textSubtle on ${name}`, c.textSubtle, bg);
     add(`textDisabled on ${name}`, c.textDisabled, bg);
     add(`focus on ${name}`, c.focus, bg, 3);
+    add(`appFocus on ${name}`, c.appFocus, bg, 3);
     add(`brand.text (link) on ${name}`, c.brand.text, bg);
   }
   add('borderInput on surface', c.borderInput, c.surface, 3);
@@ -747,6 +815,9 @@ function pushContrastChecks(
   add('inverseMuted on inverseBg', c.inverseMuted, c.inverseBg);
   add('inverseMuted on inverseSurface', c.inverseMuted, c.inverseSurface);
   const roles: [string, RoleSet][] = [
+    ...(palette === 'harbor'
+      ? ([['action', c.action], ['actionInfo', c.actionInfo]] as [string, RoleSet][])
+      : []),
     ['brand', c.brand],
     ...extraRoles,
     ...Object.entries(c.status),
@@ -757,7 +828,9 @@ function pushContrastChecks(
     add(`${name}.text on surface`, role.text, c.surface);
     add(`${name}.text on bg`, role.text, c.bg);
     add(`${name}.text on bgSubtle`, role.text, c.bgSubtle);
+    add(`${name}.text on bgApp`, role.text, c.bgApp);
     add(`${name}.text on surfaceSubtle`, role.text, c.surfaceSubtle);
+    add(`${name}.text on surfaceMuted`, role.text, c.surfaceMuted);
     add(`${name}.text on surfaceSunken`, role.text, c.surfaceSunken);
     add(`${name}.text on ${name}.soft`, role.text, role.soft, softFloor);
     add(`${name}.softText on ${name}.soft`, role.softText, role.soft, softFloor);

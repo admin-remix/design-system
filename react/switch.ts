@@ -1,3 +1,4 @@
 'use client'
 
-export * from '@ui-sdk/react/switch'
+export * from './components/switch.tsx'
+export { SwitchThumb } from '@ui-sdk/react/switch'

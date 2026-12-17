@@ -12,7 +12,7 @@ import {
   AccordionTrigger,
 } from '../../react/accordion.ts'
 import { Button } from '../../react/button.ts'
-import { Checkbox, CheckboxIndicator } from '../../react/checkbox.ts'
+import { Checkbox } from '../../react/checkbox.ts'
 import {
   Collapsible,
   CollapsiblePanel,
@@ -46,7 +46,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '../../react/select.ts'
-import { Switch, SwitchThumb } from '../../react/switch.ts'
+import { Switch } from '../../react/switch.ts'
 import {
   Table,
   TableBody,
@@ -100,14 +100,7 @@ describe('Harbor React components', () => {
 
   it('checks a checkbox with Space', async () => {
     const user = userEvent.setup()
-    render(
-      <label>
-        <Checkbox aria-label="Accept terms">
-          <CheckboxIndicator aria-hidden="true">✓</CheckboxIndicator>
-        </Checkbox>
-        Accept terms
-      </label>,
-    )
+    render(<Checkbox aria-label="Accept terms" />)
     const box = screen.getByRole('checkbox', { name: 'Accept terms' })
     expect(box.getAttribute('aria-checked')).toBe('false')
     box.focus()
@@ -117,14 +110,7 @@ describe('Harbor React components', () => {
 
   it('toggles a switch with Space', async () => {
     const user = userEvent.setup()
-    render(
-      <label>
-        Weekly digest
-        <Switch aria-label="Weekly digest">
-          <SwitchThumb />
-        </Switch>
-      </label>,
-    )
+    render(<Switch aria-label="Weekly digest" />)
     const control = screen.getByRole('switch', { name: 'Weekly digest' })
     expect(control.getAttribute('aria-checked')).toBe('false')
     control.focus()

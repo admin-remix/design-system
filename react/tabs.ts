@@ -1,3 +1,3 @@
 'use client'
 
-export * from '@ui-sdk/react/tabs'
+export * from './components/tabs.tsx'

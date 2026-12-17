@@ -1,3 +1,3 @@
 'use client'
 
-export * from '@ui-sdk/react/input'
+export * from './components/input.tsx'

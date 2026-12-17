@@ -1,3 +1,3 @@
 'use client'
 
-export * from '@ui-sdk/react/toast'
+export * from './components/toast.tsx'

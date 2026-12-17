@@ -1,3 +1,3 @@
 'use client'
 
-export * from '@ui-sdk/react/combobox'
+export * from './components/combobox.tsx'

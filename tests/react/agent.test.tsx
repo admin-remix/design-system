@@ -6,7 +6,7 @@ import { createAgent } from '../../react/agent.ts'
 import { Button } from '../../react/button.ts'
 import { Field, FieldLabel } from '../../react/field.ts'
 import { Input } from '../../react/input.ts'
-import { Switch, SwitchThumb } from '../../react/switch.ts'
+import { Switch } from '../../react/switch.ts'
 
 function AgentLab() {
   return (
@@ -17,9 +17,7 @@ function AgentLab() {
       </Field>
       <label>
         Weekly digest
-        <Switch aria-label="Weekly digest">
-          <SwitchThumb />
-        </Switch>
+        <Switch aria-label="Weekly digest" />
       </label>
       <Button>Publish project</Button>
     </div>

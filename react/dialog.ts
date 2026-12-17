@@ -1,3 +1,3 @@
 'use client'
 
-export * from '@ui-sdk/react/dialog'
+export * from './components/dialog.tsx'

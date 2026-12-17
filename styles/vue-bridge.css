@@ -1,0 +1,485 @@
+/*
+ * Harbor Legacy Vue Theme Bridge (Bulma / Buefy 0.9.x)
+ *
+ * Import AFTER `buefy/dist/buefy.css` and `@adminremix/design-system/tokens.css`
+ * so legacy Vue 2.7 pages running inside the React AppShell (`/__legacy/*`)
+ * inherit Harbor typography, surfaces, borders, radii, violet primary actions,
+ * red-only destructive styling, and crisp keyboard focus rings.
+ */
+
+body,
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: var(--ar-font-sans);
+}
+
+.ar-embedded-shell {
+  background-color: var(--ar-bg-app);
+  color: var(--ar-text);
+  min-height: 100%;
+}
+
+.ar-embedded-shell .section {
+  background-color: transparent;
+  padding: var(--ar-space-6);
+}
+
+/* Hide legacy Vue chrome when embedded inside the single React AppShell */
+.ar-embedded-shell .navbar,
+.ar-embedded-shell .b-sidebar,
+.ar-embedded-shell .legacy-sidebar {
+  display: none !important;
+}
+
+/* Typography & headings */
+.title,
+.subtitle {
+  color: var(--ar-text);
+  font-family: var(--ar-font-sans);
+  letter-spacing: -0.015em;
+}
+
+.subtitle {
+  color: var(--ar-text-muted);
+}
+
+.label {
+  color: var(--ar-text);
+  font-size: var(--ar-text-sm);
+  font-weight: 500;
+  margin-bottom: var(--ar-space-1);
+}
+
+.help {
+  color: var(--ar-text-muted);
+  font-size: var(--ar-text-xs);
+}
+
+.help.is-danger {
+  color: var(--ar-danger-text);
+}
+
+/* Surfaces: cards, boxes, modals, dropdowns */
+.card,
+.box {
+  background-color: var(--ar-surface);
+  color: var(--ar-text);
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-lg);
+  box-shadow: var(--ar-shadow-xs);
+}
+
+.card-header {
+  border-bottom: 1px solid var(--ar-border-subtle);
+  box-shadow: none;
+}
+
+.card-header-title {
+  color: var(--ar-text);
+  font-weight: 600;
+}
+
+.card-footer {
+  border-top: 1px solid var(--ar-border-subtle);
+}
+
+/* Buttons — primary stays in the violet/purple action family; red is destructive only */
+.button {
+  font-family: var(--ar-font-sans);
+  font-size: var(--ar-text-sm);
+  font-weight: 500;
+  border-radius: var(--ar-radius-sm);
+  border-color: var(--ar-border);
+  background-color: var(--ar-surface);
+  color: var(--ar-text);
+  box-shadow: var(--ar-shadow-xs);
+  transition:
+    background-color var(--ar-duration-fast) var(--ar-ease-out),
+    border-color var(--ar-duration-fast) var(--ar-ease-out),
+    color var(--ar-duration-fast) var(--ar-ease-out),
+    box-shadow var(--ar-duration-fast) var(--ar-ease-out);
+}
+
+.button:hover:not(:disabled) {
+  background-color: var(--ar-surface-muted);
+  border-color: var(--ar-border-strong);
+  color: var(--ar-text);
+}
+
+.button:focus-visible,
+.input:focus-visible,
+.textarea:focus-visible,
+.select select:focus-visible,
+.pagination-link:focus-visible,
+.pagination-previous:focus-visible,
+.pagination-next:focus-visible,
+.tabs a:focus-visible,
+.dropdown-item:focus-visible {
+  outline: 2px solid var(--ar-app-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.button.is-primary {
+  background-color: var(--ar-action);
+  border-color: transparent;
+  color: var(--ar-action-on);
+}
+
+.button.is-primary:hover:not(:disabled),
+.button.is-primary.is-hovered {
+  background-color: var(--ar-action-hover);
+  color: var(--ar-action-on);
+}
+
+.button.is-primary.is-outlined {
+  background-color: transparent;
+  border-color: var(--ar-action);
+  color: var(--ar-action-text);
+}
+
+.button.is-primary.is-outlined:hover:not(:disabled) {
+  background-color: var(--ar-action-soft);
+  color: var(--ar-action-soft-text);
+}
+
+.button.is-info {
+  background-color: var(--ar-action-info);
+  border-color: transparent;
+  color: var(--ar-action-info-on);
+}
+
+.button.is-info:hover:not(:disabled) {
+  background-color: var(--ar-action-info-hover);
+  color: var(--ar-action-info-on);
+}
+
+.button.is-danger {
+  background-color: var(--ar-danger);
+  border-color: transparent;
+  color: var(--ar-danger-on);
+}
+
+.button.is-danger:hover:not(:disabled) {
+  background-color: var(--ar-danger-hover);
+  color: var(--ar-danger-on);
+}
+
+.button.is-danger.is-outlined {
+  background-color: transparent;
+  border-color: var(--ar-danger-border);
+  color: var(--ar-danger-text);
+}
+
+.button.is-danger.is-outlined:hover:not(:disabled) {
+  background-color: var(--ar-danger-soft);
+  color: var(--ar-danger-soft-text);
+}
+
+.button.is-success {
+  background-color: var(--ar-success);
+  border-color: transparent;
+  color: var(--ar-success-on);
+}
+
+.button.is-success:hover:not(:disabled) {
+  background-color: var(--ar-success-hover);
+  color: var(--ar-success-on);
+}
+
+.button.is-ghost,
+.button.is-text {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ar-text-muted);
+}
+
+.button.is-ghost:hover:not(:disabled),
+.button.is-text:hover:not(:disabled) {
+  background-color: var(--ar-surface-muted);
+  color: var(--ar-text);
+  text-decoration: none;
+}
+
+/* Inputs, textareas, selects */
+.input,
+.textarea,
+.select select {
+  background-color: var(--ar-surface);
+  border-color: var(--ar-border-input);
+  border-radius: var(--ar-radius-sm);
+  color: var(--ar-text);
+  font-size: var(--ar-text-sm);
+  box-shadow: none;
+  transition:
+    border-color var(--ar-duration-fast) var(--ar-ease-out),
+    box-shadow var(--ar-duration-fast) var(--ar-ease-out);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--ar-text-subtle);
+}
+
+.input:hover:not(:disabled),
+.textarea:hover:not(:disabled),
+.select select:hover:not(:disabled) {
+  border-color: var(--ar-border-strong);
+}
+
+.input:focus,
+.textarea:focus,
+.select select:focus {
+  border-color: var(--ar-app-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ar-action) 18%, transparent);
+}
+
+.input.is-danger,
+.textarea.is-danger,
+.select.is-danger select {
+  border-color: var(--ar-danger);
+}
+
+.select:not(.is-multiple):not(.is-loading)::after {
+  border-color: var(--ar-text-muted);
+}
+
+/* Buefy checkboxes, radios, switches */
+.b-checkbox.checkbox input[type='checkbox']:checked + .check,
+.b-radio.radio input[type='radio']:checked + .check,
+.switch input[type='checkbox']:checked + .check {
+  background-color: var(--ar-action);
+  border-color: var(--ar-action);
+}
+
+.b-radio.radio input[type='radio'] + .check::before {
+  background-color: var(--ar-action);
+}
+
+/* Tables (.b-table & .table) */
+.b-table .table-wrapper {
+  background-color: var(--ar-surface);
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-lg);
+  overflow-x: auto;
+}
+
+.table {
+  background-color: var(--ar-surface);
+  color: var(--ar-text);
+  font-size: var(--ar-text-sm);
+}
+
+.table thead th {
+  background-color: var(--ar-surface-muted);
+  color: var(--ar-text-muted);
+  border-bottom: 1px solid var(--ar-border);
+  font-size: var(--ar-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  border-bottom: 1px solid var(--ar-border-subtle);
+  color: var(--ar-text);
+  vertical-align: middle;
+}
+
+.table.is-hoverable tbody tr:not(.is-selected):hover {
+  background-color: var(--ar-surface-muted);
+}
+
+.table tbody tr.is-selected {
+  background-color: var(--ar-action-soft);
+  color: var(--ar-action-soft-text);
+}
+
+.table a {
+  color: var(--ar-action-text);
+  font-weight: 500;
+}
+
+.table a:hover {
+  text-decoration: underline;
+}
+
+/* Tags / Badges */
+.tag {
+  border-radius: var(--ar-radius-full);
+  font-size: var(--ar-text-xs);
+  font-weight: 500;
+  background-color: var(--ar-surface-muted);
+  color: var(--ar-text-muted);
+  border: 1px solid var(--ar-border);
+}
+
+.tag.is-primary {
+  background-color: var(--ar-action-soft);
+  color: var(--ar-action-soft-text);
+  border-color: var(--ar-action-border);
+}
+
+.tag.is-success {
+  background-color: var(--ar-success-soft);
+  color: var(--ar-success-soft-text);
+  border-color: var(--ar-success-border);
+}
+
+.tag.is-warning {
+  background-color: var(--ar-warning-soft);
+  color: var(--ar-warning-soft-text);
+  border-color: var(--ar-warning-border);
+}
+
+.tag.is-danger {
+  background-color: var(--ar-danger-soft);
+  color: var(--ar-danger-soft-text);
+  border-color: var(--ar-danger-border);
+}
+
+.tag.is-info {
+  background-color: var(--ar-action-info-soft);
+  color: var(--ar-action-info-soft-text);
+  border-color: var(--ar-action-info-border);
+}
+
+/* Tabs */
+.tabs ul {
+  border-bottom-color: var(--ar-border);
+}
+
+.tabs a {
+  color: var(--ar-text-muted);
+  font-size: var(--ar-text-sm);
+  font-weight: 500;
+  border-bottom-width: 2px;
+}
+
+.tabs a:hover {
+  color: var(--ar-text);
+  border-bottom-color: var(--ar-border-strong);
+}
+
+.tabs li.is-active a {
+  color: var(--ar-action-text);
+  border-bottom-color: var(--ar-action);
+}
+
+/* Modals & Dropdowns */
+.modal-background {
+  background-color: var(--ui-overlay, color-mix(in oklab, #17122b 48%, transparent));
+  backdrop-filter: blur(2px);
+}
+
+.modal-card {
+  border-radius: var(--ar-radius-xl);
+  border: 1px solid var(--ar-border);
+  box-shadow: var(--ar-shadow-lg);
+  overflow: hidden;
+}
+
+.modal-card-head,
+.modal-card-foot {
+  background-color: var(--ar-surface);
+  border-color: var(--ar-border-subtle);
+}
+
+.modal-card-title {
+  color: var(--ar-text);
+  font-size: var(--ar-text-lg);
+  font-weight: 600;
+}
+
+.modal-card-body {
+  background-color: var(--ar-surface);
+  color: var(--ar-text);
+}
+
+.dropdown-content {
+  background-color: var(--ar-surface);
+  border: 1px solid var(--ar-border);
+  border-radius: var(--ar-radius-md);
+  box-shadow: var(--ar-shadow-md);
+  padding: var(--ar-space-1);
+}
+
+.dropdown-item {
+  border-radius: var(--ar-radius-xs);
+  color: var(--ar-text);
+  font-size: var(--ar-text-sm);
+}
+
+.dropdown-item:hover {
+  background-color: var(--ar-surface-muted);
+  color: var(--ar-text);
+}
+
+.dropdown-item.is-active {
+  background-color: var(--ar-action-soft);
+  color: var(--ar-action-soft-text);
+}
+
+/* Pagination */
+.pagination-link,
+.pagination-previous,
+.pagination-next {
+  border-color: var(--ar-border);
+  border-radius: var(--ar-radius-sm);
+  background-color: var(--ar-surface);
+  color: var(--ar-text);
+  font-size: var(--ar-text-sm);
+}
+
+.pagination-link.is-current {
+  background-color: var(--ar-action);
+  border-color: var(--ar-action);
+  color: var(--ar-action-on);
+}
+
+/* Notifications & Toasts */
+.notification,
+.notices .toast {
+  border-radius: var(--ar-radius-md);
+  border: 1px solid var(--ar-border);
+  box-shadow: var(--ar-shadow-md);
+  font-size: var(--ar-text-sm);
+}
+
+.notices .toast.is-success {
+  background-color: var(--ar-success);
+  color: var(--ar-success-on);
+  border-color: transparent;
+}
+
+.notices .toast.is-danger {
+  background-color: var(--ar-danger);
+  color: var(--ar-danger-on);
+  border-color: transparent;
+}
+
+.notices .toast.is-warning {
+  background-color: var(--ar-warning);
+  color: var(--ar-warning-on);
+  border-color: transparent;
+}
+
+.notices .toast.is-info {
+  background-color: var(--ar-action-info);
+  color: var(--ar-action-info-on);
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .input,
+  .textarea,
+  .select select {
+    transition: none !important;
+  }
+}

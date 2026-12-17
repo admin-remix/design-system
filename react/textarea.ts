@@ -1,3 +1,3 @@
 'use client'
 
-export * from '@ui-sdk/react/textarea'
+export * from './components/textarea.tsx'

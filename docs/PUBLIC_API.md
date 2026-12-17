@@ -29,13 +29,25 @@ Apps and sites import **only** from `@adminremix/design-system`. They never impo
 | `@adminremix/design-system/vue` | AssetRemix (Vue) | Harbor-named Vue parts for interactive components |
 | `@adminremix/design-system/vue/<name>` | AssetRemix (Vue) | One interactive component |
 | `@adminremix/design-system/vue/agent` | AssetRemix (Vue) | Vue `createAgent` bridge |
-| `@adminremix/design-system/react` | AssetRemix (React / Next.js) | Harbor-named React parts for interactive components |
-| `@adminremix/design-system/react/<name>` | AssetRemix (React / Next.js) | One interactive component (button, field, dialog, …) |
+| `@adminremix/design-system/react` | AssetRemix (React / Next.js) | Optional barrel of Harbor React parts + agent/table |
+| `@adminremix/design-system/react/<name>` | AssetRemix (React / Next.js) | Preferred tree-shakeable entry (Harbor `dist/` or thin agent/table/extras) |
 | `@adminremix/design-system/react/agent` | AssetRemix (React / Next.js) | React `createAgent` bridge |
 | `@adminremix/design-system/react/table` | AssetRemix (React / Next.js) | Table styling primitives (`Table`, `TableRow`, …) |
+| `@adminremix/design-system/react.css` | React apps | Harbor fonts, tokens, UI bridge, UI SDK web CSS, React component classes |
+| `@adminremix/design-system/vue-bridge.css` | Embedded legacy Vue | Theme bridge for Buefy/Bulma inside `.ar-embedded-shell` |
 | `@adminremix/design-system/components/*` | Astro sites | Static Astro marketing components (see below) |
 
 Static marketing pieces are **CSS classes** under the `ar-` prefix, with optional Astro wrappers under `components/`. No framework import required beyond the stylesheet for class-only usage.
+
+## React 19 library (additive)
+
+- **ESM only** under `dist/react/*.js` with matching `.d.ts`.
+- **Per-component subpath exports** — prefer `@adminremix/design-system/react/button` (and peers) for tree-shaking; `./react` barrel remains for convenience.
+- **RSC-safe** entries omit `'use client'` (`badge`, `card`, `kbd`, `truncated`, `skeleton`, `empty-state`, `error-state`, `page-header`, `breadcrumbs`, `cn`).
+- **Client** entries stamp `'use client'` only where interactivity requires it.
+- Heavy deps stay behind `date-picker`, `data-table`, and `schema-form`.
+- Bundle budgets: `.size-limit.json` (CI `npm run size`).
+- Usage: `docs/USAGE_GUIDE.md`. Design bar: `docs/DESIGN_BAR.md`.
 
 ## Astro marketing components (additive)
 

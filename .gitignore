@@ -6,3 +6,4 @@ showcase/.astro
 *.log
 test-results/
 playwright-report/
+storybook-static/

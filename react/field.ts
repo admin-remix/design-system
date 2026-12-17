@@ -1,3 +1,3 @@
 'use client'
 
-export * from '@ui-sdk/react/field'
+export * from './components/field.tsx'

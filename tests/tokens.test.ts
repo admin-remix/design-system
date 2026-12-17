@@ -161,12 +161,48 @@ describe('design tokens', () => {
         const rel = relative(packageRoot, file).replaceAll('\\', '/');
         return /^(web|vue|react|styles|tests)\//.test(rel);
       }
+      // React library, Storybook stories, and React tests may import approved React runtime/UI deps.
+      const rel = relative(packageRoot, file).replaceAll('\\', '/');
+      if (/^(react|stories|\.storybook|tests|scripts|tsup\.config|vitest\.config|playwright\..*config|tailwind\.react\.config)/.test(rel)) {
+        const reactAllowed = [
+          'react',
+          'react-dom',
+          '@tanstack/react-table',
+          '@tanstack/react-virtual',
+          'react-hook-form',
+          '@hookform/resolvers',
+          'zod',
+          'class-variance-authority',
+          'clsx',
+          'tailwind-merge',
+          'lucide-react',
+          '@testing-library/',
+          '@storybook/',
+          '@axe-core/playwright',
+          '@vitejs/plugin-react',
+          'tsup',
+          'tailwindcss',
+        ];
+        if (reactAllowed.some((pkg) => source === pkg || source.startsWith(`${pkg}/`) || (pkg.endsWith('/') && source.startsWith(pkg)))) {
+          return true;
+        }
+
+      }
       return false;
     };
     const files: string[] = [];
     const walk = (dir: string) => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
-        if (entry.name === 'node_modules' || entry.name === 'showcase' || entry.name === '.agents' || entry.name === '.cursor') continue;
+        if (
+          entry.name === 'node_modules' ||
+          entry.name === 'showcase' ||
+          entry.name === 'dist' ||
+          entry.name === 'storybook-static' ||
+          entry.name === '.agents' ||
+          entry.name === '.cursor'
+        ) {
+          continue;
+        }
         const path = resolve(dir, entry.name);
         if (entry.isDirectory()) walk(path);
         else if (/\.(astro|css|js|mjs|ts|tsx)$/.test(entry.name)) files.push(path);
@@ -187,20 +223,23 @@ describe('design tokens', () => {
     expect(outside).toEqual([]);
   });
 
-  it('ships polished radii, tight display tracking, and multi-layer shadows', () => {
-    for (const key of ['sm', 'md', 'lg'] as const) {
-      const px = Number.parseFloat(radius[key]);
-      expect(px).toBeGreaterThanOrEqual(6);
-      expect(px).toBeLessThanOrEqual(16);
-    }
+  it('ships 6–8px product radii, tight display tracking, and minimal shadows', () => {
+    expect(Number.parseFloat(radius.sm)).toBe(6);
+    expect(Number.parseFloat(radius.md)).toBe(8);
+    expect(Number.parseFloat(radius.lg)).toBeGreaterThanOrEqual(8);
+    expect(Number.parseFloat(radius.lg)).toBeLessThanOrEqual(12);
     expect(Number.parseFloat(radius['2xl'])).toBeGreaterThanOrEqual(16);
     expect(Number.parseFloat(radius['2xl'])).toBeLessThanOrEqual(28);
     const css = renderTokensCss();
     const tracking = Number(css.match(/--ar-tracking-tight:\s*(-?\d+(?:\.\d+)?)em/)?.[1]);
     expect(tracking).toBeLessThanOrEqual(-0.032);
-    for (const name of ['sm', 'md', 'lg', 'xl']) {
+    expect(css).toContain('--ar-duration-fast: 150ms');
+    expect(css).toContain('--ar-ease:');
+    for (const name of ['xs', 'sm', 'md']) {
       const layer = css.match(new RegExp(`--ar-shadow-${name}:\\s*([^;]+);`))?.[1] ?? '';
-      expect(layer).toContain(',');
+      expect(layer.length).toBeGreaterThan(0);
+      // Minimal elevation — single soft layer, not stacked multi-shadow stacks.
+      expect(layer.split(',').length).toBeLessThanOrEqual(2);
     }
     for (const token of [
       '--ar-mesh-indigo',
