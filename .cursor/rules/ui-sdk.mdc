@@ -3,4 +3,9 @@ description: Use the vendored ui-sdk skill for any interactive Harbor component 
 alwaysApply: true
 ---
 
-Before building or changing interactive UI in this repo, follow `.agents/skills/ui-sdk/SKILL.md`. Read `node_modules/@ui-sdk/<framework>/docs/llms.txt` for the installed version, then only the pages you need. Apps consume `@adminremix/design-system` only — never `@ui-sdk/*` from an app. See `docs/PUBLIC_API.md`.
+Before building or changing interactive UI in this repo, follow `.agents/skills/ui-sdk/SKILL.md`.
+Read `node_modules/@ui-sdk/<framework>/docs/llms.txt` for the installed version, then only the pages you need.
+
+Consumer apps import `@adminremix/design-system` only — never `@ui-sdk/*` (enforced by
+`qg-vue/no-direct-ui-sdk-import` and `qg-frontend/no-direct-ui-sdk-import` in quality-gates).
+This package may use `@ui-sdk/*` internally. See `docs/PUBLIC_API.md`.

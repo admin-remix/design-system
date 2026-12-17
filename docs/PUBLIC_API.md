@@ -84,7 +84,9 @@ Utility classes: `.ar-text-gradient`, `.ar-section--angled`, `.ar-card--glass`, 
 
 ## Rules that keep the seal
 
-1. No public export path re-exports a `@ui-sdk/*` module specifier for apps to copy.
+1. **Consumers never import `@ui-sdk/*`.** Enforced in apps by quality-gates
+   `qg-vue/no-direct-ui-sdk-import` and `qg-frontend/no-direct-ui-sdk-import`.
+   No public export path of this package re-exports a `@ui-sdk/*` module specifier for apps to copy.
 2. Web tags are Harbor-prefixed (`ar-accordion`, `ar-dialog`, …), not `ui-*`.
 3. Vue and React exports use Harbor names (`Accordion`, `Dialog`, …) from our package paths only.
 4. `@ui-sdk/core`, `@ui-sdk/web`, `@ui-sdk/vue`, and `@ui-sdk/react` are dependencies of this package. Consumers do not add them.
